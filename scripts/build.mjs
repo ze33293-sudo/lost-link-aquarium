@@ -11,6 +11,7 @@ const publicFiles = [
   "index.html",
   "styles.css",
   "core.js",
+  "ecosystem.js",
   "aquarium-scene.js",
   "script.js",
 ];

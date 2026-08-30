@@ -2,8 +2,10 @@
   "use strict";
 
   const core = globalObject.AquariumCore;
+  const ecosystemCore = globalObject.AquariumEcosystem;
   const TAU = Math.PI * 2;
   const DRAG_THRESHOLD = 8;
+  const LONG_PRESS_MS = 460;
   const OVERSCROLL = 48;
   const OBSIDIAN = 0x05070b;
   const PEARL = 0xf4f1ea;
@@ -52,6 +54,8 @@
       dragOffsetX: 0,
       dragOffsetY: 0,
       dragging: false,
+      ecoState: "cruise",
+      ecoTimer: 0,
       id: fish.id,
       patrolY: y,
       phase: traits.phase,
@@ -81,6 +85,7 @@
           alpha,
           color,
           height: lerp(minHeight, maxHeight, seededUnit(`${key}-height`)),
+          id: key,
           kind: "kelp",
           phase: seededUnit(`${key}-phase`) * TAU,
           sway: lerp(0.025, 0.075, seededUnit(`${key}-sway`)),
@@ -98,6 +103,7 @@
         const rock = {
           alpha,
           color,
+          id: key,
           kind: "rock",
           radius,
           skew: lerp(0.68, 1.32, seededUnit(`${key}-skew`)),
@@ -122,6 +128,7 @@
         alpha: 0.32,
         color: index % 2 ? VIOLET : CORAL,
         height: lerp(54, 112, seededUnit(`${key}-height`)),
+        id: key,
         kind: "coral",
         phase: seededUnit(`${key}-phase`) * TAU,
         width: lerp(30, 60, seededUnit(`${key}-width`)),
@@ -136,13 +143,14 @@
   function buildWildlifeData(worldWidth, worldHeight, mobile) {
     const wildlife = [];
     const counts = mobile
-      ? { jelly: 2, ray: 1, school: 1, seahorse: 1 }
-      : { jelly: 3, ray: 1, school: 2, seahorse: 2 };
+      ? { crab: 1, jelly: 2, plankton: 1, ray: 1, school: 1, seahorse: 1, shrimp: 1 }
+      : { crab: 1, jelly: 3, plankton: 1, ray: 1, school: 2, seahorse: 2, shrimp: 3 };
 
     for (let index = 0; index < counts.jelly; index += 1) {
       const key = `moon-jelly-${index}`;
       wildlife.push({
         alpha: lerp(0.28, 0.44, seededUnit(`${key}-alpha`)),
+        id: key,
         kind: "jelly",
         phase: seededUnit(`${key}-phase`) * TAU,
         size: lerp(0.72, 1.16, seededUnit(`${key}-size`)),
@@ -157,6 +165,7 @@
       wildlife.push({
         alpha: 0.2,
         direction: seededUnit(`${key}-direction`) > 0.5 ? 1 : -1,
+        id: key,
         kind: "ray",
         phase: seededUnit(`${key}-phase`) * TAU,
         size: lerp(0.86, 1.14, seededUnit(`${key}-size`)),
@@ -171,6 +180,7 @@
         alpha: lerp(0.18, 0.28, seededUnit(`${key}-alpha`)),
         count: mobile ? 5 : 7,
         direction: index % 2 ? -1 : 1,
+        id: key,
         kind: "school",
         phase: seededUnit(`${key}-phase`) * TAU,
         size: lerp(0.72, 1.06, seededUnit(`${key}-size`)),
@@ -183,6 +193,7 @@
       const key = `kelp-seahorse-${index}`;
       wildlife.push({
         alpha: lerp(0.3, 0.42, seededUnit(`${key}-alpha`)),
+        id: key,
         kind: "seahorse",
         phase: seededUnit(`${key}-phase`) * TAU,
         size: lerp(0.7, 1.04, seededUnit(`${key}-size`)),
@@ -191,40 +202,114 @@
       });
     }
 
+    for (let index = 0; index < counts.shrimp; index += 1) {
+      const key = `cleaner-shrimp-${index}`;
+      wildlife.push({
+        alpha: lerp(0.34, 0.5, seededUnit(`${key}-alpha`)),
+        id: key,
+        kind: "shrimp",
+        phase: seededUnit(`${key}-phase`) * TAU,
+        size: lerp(0.74, 1.04, seededUnit(`${key}-size`)),
+        x: worldWidth * lerp(0.12, 0.88, seededUnit(`${key}-x`)),
+        y: worldHeight * lerp(0.7, 0.86, seededUnit(`${key}-y`)),
+      });
+    }
+
+    for (let index = 0; index < counts.crab; index += 1) {
+      const key = `abyssal-crab-${index}`;
+      wildlife.push({
+        alpha: 0.42,
+        direction: seededUnit(`${key}-direction`) > 0.5 ? 1 : -1,
+        id: key,
+        kind: "crab",
+        phase: seededUnit(`${key}-phase`) * TAU,
+        size: lerp(0.8, 1.08, seededUnit(`${key}-size`)),
+        speed: lerp(4, 8, seededUnit(`${key}-speed`)),
+        x: worldWidth * lerp(0.16, 0.84, seededUnit(`${key}-x`)),
+        y: worldHeight * 0.9,
+      });
+    }
+
+    for (let index = 0; index < counts.plankton; index += 1) {
+      const key = `plankton-cloud-${index}`;
+      wildlife.push({
+        alpha: 0.34,
+        count: mobile ? 12 : 20,
+        id: key,
+        kind: "plankton",
+        phase: seededUnit(`${key}-phase`) * TAU,
+        size: lerp(0.82, 1.12, seededUnit(`${key}-size`)),
+        x: worldWidth * lerp(0.2, 0.8, seededUnit(`${key}-x`)),
+        y: worldHeight * lerp(0.24, 0.62, seededUnit(`${key}-y`)),
+      });
+    }
+
     return wildlife;
   }
 
-  function wildlifePose(item, elapsed, worldWidth, worldHeight, reducedMotion) {
+  function wildlifePose(item, elapsed, worldWidth, worldHeight, reducedMotion, ecosystem) {
     const time = elapsed * (reducedMotion ? 0.14 : 1);
+    let pose;
     if (item.kind === "jelly") {
-      return {
+      pose = {
         pulse: 0.94 + Math.sin(time * 0.82 + item.phase) * 0.06,
         rotation: Math.sin(time * 0.17 + item.phase) * 0.055,
         x: item.x + Math.sin(time * 0.11 + item.phase) * worldWidth * 0.026,
         y: item.y + Math.sin(time * item.speed + item.phase) * worldHeight * 0.025,
       };
-    }
-    if (item.kind === "ray" || item.kind === "school") {
+    } else if (item.kind === "ray" || item.kind === "school") {
       const margin = item.kind === "ray" ? 210 : 140;
       const span = worldWidth + margin * 2;
       const travel = (time * item.speed + item.phase / TAU * span) % span - margin;
       const x = item.direction > 0 ? travel : worldWidth - travel;
-      return {
+      pose = {
         pulse: 1,
         rotation: Math.sin(time * 0.21 + item.phase) * (item.kind === "ray" ? 0.06 : 0.025),
         x,
         y: item.y + Math.sin(time * 0.3 + item.phase) * worldHeight * (item.kind === "ray" ? 0.045 : 0.025),
       };
+    } else if (item.kind === "crab") {
+      const span = worldWidth * 0.22;
+      pose = {
+        pulse: 1,
+        rotation: Math.sin(time * 0.7 + item.phase) * 0.025,
+        x: item.x + Math.sin(time * item.speed / 44 + item.phase) * span,
+        y: item.y + Math.abs(Math.sin(time * 1.2 + item.phase)) * 3,
+      };
+    } else if (item.kind === "shrimp") {
+      pose = {
+        pulse: 1 + Math.sin(time * 1.7 + item.phase) * 0.035,
+        rotation: Math.sin(time * 0.7 + item.phase) * 0.12,
+        x: item.x + Math.sin(time * 0.46 + item.phase) * 26,
+        y: item.y + Math.sin(time * 0.83 + item.phase) * 13,
+      };
+    } else if (item.kind === "plankton") {
+      pose = {
+        pulse: 0.96 + Math.sin(time * 0.36 + item.phase) * 0.08,
+        rotation: time * 0.018,
+        x: item.x + Math.sin(time * 0.17 + item.phase) * worldWidth * 0.035,
+        y: item.y + Math.cos(time * 0.13 + item.phase) * worldHeight * 0.035,
+      };
+    } else {
+      pose = {
+        pulse: 1,
+        rotation: Math.sin(time * 0.24 + item.phase) * 0.08,
+        x: item.x + Math.sin(time * 0.19 + item.phase) * 9,
+        y: item.y + Math.sin(time * 0.27 + item.phase) * 7,
+      };
     }
-    return {
-      pulse: 1,
-      rotation: Math.sin(time * 0.24 + item.phase) * 0.08,
-      x: item.x + Math.sin(time * 0.19 + item.phase) * 9,
-      y: item.y + Math.sin(time * 0.27 + item.phase) * 7,
-    };
+
+    const flow = ecosystem ? ecosystem.sampleFlow(pose.x, pose.y) : { x: 0, y: 0 };
+    const reaction = ecosystem ? ecosystem.getWildlifeReaction(item.id) : 0;
+    const reactionDirection = item.direction || (seededUnit(`${item.id}-reaction`) > 0.5 ? 1 : -1);
+    pose.x += flow.x * (item.kind === "plankton" ? 0.9 : 0.16) + reaction * reactionDirection * 46;
+    pose.y += flow.y * (item.kind === "plankton" ? 0.9 : 0.16) - reaction * (item.kind === "crab" ? 2 : 18);
+    pose.rotation += reaction * reactionDirection * (item.kind === "school" ? 0.08 : 0.22);
+    pose.reaction = reaction;
+    return pose;
   }
 
-  function updateFishMotion({ fish, states, obstacles, worldWidth, worldHeight, selectedId, elapsed, dt, reducedMotion, camera, viewportWidth, viewportHeight, mobile }) {
+  function updateFishMotion({ ecosystem, fish, states, obstacles, worldWidth, worldHeight, selectedId, elapsed, dt, reducedMotion, camera, viewportWidth, viewportHeight, mobile }) {
     const margin = 94;
     const maxDt = Math.min(dt, 0.045);
 
@@ -255,6 +340,52 @@
           const waveSpeed = profile === "dive" ? 0.62 : 0.34;
           const targetY = state.patrolY + Math.sin(elapsed * waveSpeed + state.phase) * verticalStrength;
           ay += (targetY - state.y) * (profile === "dive" ? 0.2 : 0.11) - state.vy * 0.54;
+        }
+
+        if (ecosystem) {
+          const flow = ecosystem.sampleFlow(state.x, state.y);
+          const pulse = ecosystem.rippleForce(state.x, state.y);
+          const nearbyFood = ecosystem.nearestFood(state.x, state.y, 420);
+          state.ecoTimer = Math.max(0, state.ecoTimer - maxDt);
+          ax += flow.x * 0.38;
+          ay += flow.y * 0.32;
+
+          if (pulse.strength > 0.025) {
+            state.ecoState = "flee";
+            state.ecoTimer = Math.max(state.ecoTimer, reducedMotion ? 0.28 : 1.2);
+            ax += pulse.x * 260;
+            ay += pulse.y * 220;
+          } else if (item.id === selectedId) {
+            state.ecoState = "inspect";
+          } else if (state.ecoTimer > 0 && state.ecoState === "flee") {
+            ax += state.direction * desiredSpeed * 0.34;
+          } else if (nearbyFood) {
+            state.ecoState = "forage";
+            const foodDx = nearbyFood.x - state.x;
+            const foodDy = nearbyFood.y - state.y;
+            const foodDistance = Math.max(nearbyFood.distance, 1);
+            ax += foodDx / foodDistance * desiredSpeed * 1.18 - state.vx * 0.12;
+            ay += foodDy / foodDistance * desiredSpeed * 1.08 - state.vy * 0.12;
+            if (foodDistance < 25 + item.size * 9) {
+              ecosystem.consumeFood(nearbyFood.id, item.id);
+              state.ecoState = "rejoin";
+              state.ecoTimer = reducedMotion ? 0.18 : 0.72;
+            }
+          } else if (ecosystem.getTwilight() > 0.74) {
+            const shelter = ecosystem.nearestPlant(state.x, state.y, 460);
+            if (shelter) {
+              state.ecoState = "shelter";
+              const shelterDistance = Math.max(shelter.distance, 1);
+              ax += (shelter.x - state.x) / shelterDistance * desiredSpeed * 0.22;
+              ay += (shelter.y + 34 - state.y) / shelterDistance * desiredSpeed * 0.18;
+            } else {
+              state.ecoState = "cruise";
+            }
+          } else if (state.ecoTimer > 0) {
+            state.ecoState = "rejoin";
+          } else {
+            state.ecoState = "cruise";
+          }
         }
 
         if (profile === "school" && fish.length > 1) {
@@ -427,20 +558,34 @@
 
   function createKelpGraphic(PIXI, item) {
     const container = new PIXI.Container();
-    const graphic = new PIXI.Graphics();
-    graphic.moveTo(0, 2)
-      .bezierCurveTo(-item.width * 0.3, -item.height * 0.34, item.width * 0.55, -item.height * 0.68, 0, -item.height)
-      .stroke({ color: item.color, width: item.width, alpha: item.alpha, cap: "round" });
-    const leafCount = 3 + Math.round(item.height / 70);
-    for (let index = 1; index <= leafCount; index += 1) {
-      const ratio = index / (leafCount + 1);
-      const y = -item.height * ratio;
-      const side = index % 2 ? -1 : 1;
-      const length = item.width * (2.8 + (1 - ratio) * 1.5);
-      graphic.poly([0, y, side * length, y - item.width * 1.1, side * item.width * 0.45, y + item.width * 0.7])
-        .fill({ color: item.color, alpha: Math.min(0.72, item.alpha * 1.25) });
+    const segments = [];
+    const segmentCount = 5;
+    const segmentHeight = item.height / segmentCount;
+    let parent = container;
+    for (let index = 0; index < segmentCount; index += 1) {
+      const segment = new PIXI.Container();
+      const graphic = new PIXI.Graphics()
+        .moveTo(0, 2)
+        .bezierCurveTo(-item.width * 0.18, -segmentHeight * 0.36, item.width * 0.2, -segmentHeight * 0.7, 0, -segmentHeight)
+        .stroke({ color: item.color, width: item.width * (1 - index * 0.07), alpha: item.alpha, cap: "round" });
+      if (index > 0) {
+        const side = index % 2 ? -1 : 1;
+        const leafLength = item.width * (3.7 - index * 0.35);
+        graphic.poly([0, -segmentHeight * 0.42, side * leafLength, -segmentHeight * 0.62, side * item.width * 0.45, -segmentHeight * 0.22])
+          .fill({ color: item.color, alpha: Math.min(0.72, item.alpha * 1.25) });
+      }
+      segment.addChild(graphic);
+      parent.addChild(segment);
+      segments.push(segment);
+      parent = segment;
+      if (index < segmentCount - 1) {
+        const joint = new PIXI.Container();
+        joint.position.set(0, -segmentHeight);
+        segment.addChild(joint);
+        parent = joint;
+      }
     }
-    container.addChild(graphic);
+    container.ecoSegments = segments;
     container.position.set(item.x, item.y);
     return container;
   }
@@ -558,18 +703,91 @@
     return { container, detail: fins, kind: item.kind };
   }
 
+  function createShrimpGraphic(PIXI, item) {
+    const container = new PIXI.Container();
+    const antennae = new PIXI.Graphics()
+      .moveTo(9, -4).bezierCurveTo(32, -19, 46, -12, 58, -23)
+      .stroke({ color: CYAN, width: 0.7, alpha: item.alpha * 0.72 })
+      .moveTo(8, 0).bezierCurveTo(34, 7, 46, 1, 62, 9)
+      .stroke({ color: VIOLET, width: 0.65, alpha: item.alpha * 0.64 });
+    const body = new PIXI.Graphics()
+      .poly([-30, 2, -21, -10, 2, -13, 18, -6, 9, 8, -14, 12])
+      .fill({ color: 0xc6fff5, alpha: item.alpha * 0.34 })
+      .stroke({ color: PEARL, width: 0.75, alpha: item.alpha })
+      .poly([-30, 2, -43, -8, -40, 4, -46, 14])
+      .fill({ color: VIOLET, alpha: item.alpha * 0.25 });
+    const legs = new PIXI.Graphics();
+    [-13, -4, 5].forEach((x, index) => {
+      legs.moveTo(x, 8).lineTo(x - 4 + index * 3, 20).stroke({ color: CYAN, width: 0.7, alpha: item.alpha * 0.68 });
+    });
+    const eye = new PIXI.Graphics().circle(12, -8, 1.7).fill({ color: PEARL, alpha: 0.9 });
+    container.addChild(antennae, legs, body, eye);
+    container.alpha = 0.82;
+    return { container, detail: antennae, kind: item.kind };
+  }
+
+  function createCrabGraphic(PIXI, item) {
+    const container = new PIXI.Container();
+    const legs = new PIXI.Graphics();
+    [-1, 1].forEach((side) => {
+      [0, 1, 2].forEach((index) => {
+        const y = -3 + index * 6;
+        legs.moveTo(side * 17, y).lineTo(side * (29 + index * 4), y + 8).lineTo(side * (38 + index * 3), y + 5)
+          .stroke({ color: side > 0 ? CORAL : VIOLET, width: 1.1, alpha: item.alpha * 0.72 });
+      });
+    });
+    const body = new PIXI.Graphics()
+      .ellipse(0, 0, 24, 14)
+      .fill({ color: 0x7f615f, alpha: item.alpha * 0.66 })
+      .stroke({ color: PEARL, width: 0.7, alpha: item.alpha * 0.7 });
+    const claws = new PIXI.Graphics()
+      .poly([-20, -5, -38, -17, -47, -9, -39, 0])
+      .fill({ color: VIOLET, alpha: item.alpha * 0.42 })
+      .poly([20, -5, 38, -17, 47, -9, 39, 0])
+      .fill({ color: CORAL, alpha: item.alpha * 0.42 });
+    const eyes = new PIXI.Graphics()
+      .moveTo(-8, -10).lineTo(-10, -17).moveTo(8, -10).lineTo(10, -17)
+      .stroke({ color: PEARL, width: 0.8, alpha: 0.7 })
+      .circle(-10, -18, 1.6).circle(10, -18, 1.6)
+      .fill({ color: CYAN, alpha: 0.85 });
+    container.addChild(legs, claws, body, eyes);
+    return { container, detail: claws, kind: item.kind };
+  }
+
+  function createPlanktonGraphic(PIXI, item) {
+    const container = new PIXI.Container();
+    const members = [];
+    for (let index = 0; index < item.count; index += 1) {
+      const angle = seededUnit(`${item.id}-dot-${index}-angle`) * TAU;
+      const radius = 12 + seededUnit(`${item.id}-dot-${index}-radius`) * 58;
+      const dot = new PIXI.Graphics()
+        .circle(0, 0, 0.8 + (index % 4) * 0.35)
+        .fill({ color: index % 5 ? CYAN : VIOLET, alpha: item.alpha * (0.46 + (index % 3) * 0.12) });
+      dot.position.set(Math.cos(angle) * radius, Math.sin(angle) * radius * 0.58);
+      dot.ecologyBaseX = dot.x;
+      dot.ecologyBaseY = dot.y;
+      members.push(dot);
+      container.addChild(dot);
+    }
+    return { container, detail: members, kind: item.kind };
+  }
+
   function createWildlifeGraphic(PIXI, item) {
     if (item.kind === "jelly") return createJellyGraphic(PIXI, item);
     if (item.kind === "ray") return createRayGraphic(PIXI, item);
     if (item.kind === "school") return createSchoolGraphic(PIXI, item);
-    return createSeahorseGraphic(PIXI, item);
+    if (item.kind === "seahorse") return createSeahorseGraphic(PIXI, item);
+    if (item.kind === "shrimp") return createShrimpGraphic(PIXI, item);
+    if (item.kind === "crab") return createCrabGraphic(PIXI, item);
+    return createPlanktonGraphic(PIXI, item);
   }
 
   async function createPixiRenderer(options, onContextLost) {
     const PIXI = globalObject.PIXI;
     if (!PIXI || !PIXI.Application) throw new Error("PixiJS 不可用");
+    if (!ecosystemCore || typeof ecosystemCore.create !== "function") throw new Error("生态仿真模块不可用");
 
-    const { host, onSelect, reducedMotion } = options;
+    const { host, onEcoEvent, onSelect, reducedMotion } = options;
     const mobile = isMobileViewport();
     const interactionTarget = host.closest(".aquarium-panel") || host;
     const app = new PIXI.Application();
@@ -595,18 +813,22 @@
     const midLayer = new PIXI.Container();
     const wildlifeLayer = new PIXI.Container();
     const fishLayer = new PIXI.Container();
+    const foodLayer = new PIXI.Graphics();
     const frontLayer = new PIXI.Container();
     const particleLayer = new PIXI.Container();
+    const rippleLayer = new PIXI.Graphics();
     backdrop.zIndex = 0;
     rayLayer.zIndex = 1;
     farLayer.zIndex = 2;
     midLayer.zIndex = 3;
     wildlifeLayer.zIndex = 3.5;
     fishLayer.zIndex = 4;
+    foodLayer.zIndex = 4.5;
     frontLayer.zIndex = 5;
     particleLayer.zIndex = 6;
+    rippleLayer.zIndex = 7;
     fishLayer.sortableChildren = true;
-    app.stage.addChild(backdrop, rayLayer, farLayer, midLayer, wildlifeLayer, fishLayer, frontLayer, particleLayer);
+    app.stage.addChild(backdrop, rayLayer, farLayer, midLayer, wildlifeLayer, fishLayer, foodLayer, frontLayer, particleLayer, rippleLayer);
 
     let fish = options.fish || [];
     let selectedId = options.selectedId || null;
@@ -616,6 +838,13 @@
     let metrics = worldMetrics(width, height);
     let environment = buildEnvironmentData(metrics.width, metrics.height, mobile);
     let wildlife = buildWildlifeData(metrics.width, metrics.height, mobile);
+    const ecosystem = ecosystemCore.create({
+      height: metrics.height,
+      mobile,
+      onEvent: onEcoEvent,
+      reducedMotion,
+      width: metrics.width,
+    });
     let elapsed = 0;
     const camera = {
       vx: 0,
@@ -629,6 +858,66 @@
     const particles = [];
     const wildlifeViews = [];
     let gesture = null;
+    let holdTimer = 0;
+    let displacementTexture = null;
+    let displacementSprite = null;
+    let displacementFilter = null;
+    let displacementContext = null;
+    let displacementImage = null;
+    let filterAccumulator = 0;
+
+    function setupWaterFilter() {
+      if (reducedMotion || !PIXI.DisplacementFilter || !PIXI.Texture || !PIXI.Sprite) return;
+      try {
+        const mapCanvas = document.createElement("canvas");
+        mapCanvas.width = mobile ? 40 : 64;
+        mapCanvas.height = mobile ? 24 : 36;
+        displacementContext = mapCanvas.getContext("2d", { alpha: false });
+        if (!displacementContext) return;
+        displacementImage = displacementContext.createImageData(mapCanvas.width, mapCanvas.height);
+        displacementTexture = PIXI.Texture.from(mapCanvas);
+        displacementSprite = new PIXI.Sprite(displacementTexture);
+        displacementSprite.position.set(0, 0);
+        displacementSprite.width = width;
+        displacementSprite.height = height;
+        app.stage.addChild(displacementSprite);
+        displacementFilter = new PIXI.DisplacementFilter({
+          resolution: mobile ? 0.5 : 0.75,
+          scale: { x: mobile ? 2.6 : 4.2, y: mobile ? 2.1 : 3.4 },
+          sprite: displacementSprite,
+        });
+        app.stage.filterArea = new PIXI.Rectangle(0, 0, width, height);
+        app.stage.filters = [displacementFilter];
+      } catch {
+        displacementFilter = null;
+      }
+    }
+
+    function updateWaterFilter(dt) {
+      if (!displacementFilter || !displacementContext || !displacementImage || !displacementTexture) return;
+      filterAccumulator += dt;
+      if (filterAccumulator < 0.05) return;
+      filterAccumulator = 0;
+      const imageWidth = displacementImage.width;
+      const imageHeight = displacementImage.height;
+      const data = displacementImage.data;
+      const twilight = ecosystem.getTwilight();
+      for (let row = 0; row < imageHeight; row += 1) {
+        for (let column = 0; column < imageWidth; column += 1) {
+          const worldX = camera.x + column / Math.max(imageWidth - 1, 1) * width;
+          const worldY = camera.y + row / Math.max(imageHeight - 1, 1) * height;
+          const flow = ecosystem.sampleFlow(worldX, worldY);
+          const caustic = Math.sin(column * 0.46 + elapsed * 0.68) * Math.cos(row * 0.51 - elapsed * 0.42) * (2.8 + twilight * 2.2);
+          const pixel = (row * imageWidth + column) * 4;
+          data[pixel] = clamp(128 + flow.x * 1.9 + caustic, 0, 255);
+          data[pixel + 1] = clamp(128 + flow.y * 2.2 - caustic, 0, 255);
+          data[pixel + 2] = 128 + Math.round(caustic * 0.5);
+          data[pixel + 3] = 255;
+        }
+      }
+      displacementContext.putImageData(displacementImage, 0, 0);
+      displacementTexture.source.update();
+    }
 
     function drawBackdrop() {
       backdrop.clear()
@@ -649,7 +938,7 @@
       layer.removeChildren().forEach((child) => child.destroy({ children: true }));
     }
 
-    function populateEnvironmentLayer(layer, items, groundColor, groundY) {
+    function populateEnvironmentLayer(layer, items, groundColor, groundY, parallax) {
       const ground = new PIXI.Graphics()
         .rect(0, groundY, metrics.width, metrics.height - groundY + 60)
         .fill({ color: groundColor, alpha: 0.78 });
@@ -660,7 +949,7 @@
         else if (item.kind === "coral") display = createCoralGraphic(PIXI, item);
         else display = createRockGraphic(PIXI, item);
         layer.addChild(display);
-        if (item.kind !== "rock") plants.push({ display, item });
+        if (item.kind === "kelp") plants.push({ display, item, parallax });
       });
     }
 
@@ -669,9 +958,10 @@
       clearLayer(farLayer);
       clearLayer(midLayer);
       clearLayer(frontLayer);
-      populateEnvironmentLayer(farLayer, environment.far, 0x07161b, metrics.height * 0.9);
-      populateEnvironmentLayer(midLayer, environment.mid, 0x071115, metrics.height * 0.94);
-      populateEnvironmentLayer(frontLayer, environment.front, 0x03090c, metrics.height * 0.975);
+      populateEnvironmentLayer(farLayer, environment.far, 0x07161b, metrics.height * 0.9, 0.24);
+      populateEnvironmentLayer(midLayer, environment.mid, 0x071115, metrics.height * 0.94, 0.63);
+      populateEnvironmentLayer(frontLayer, environment.front, 0x03090c, metrics.height * 0.975, 1.04);
+      ecosystem.setPlants([...environment.far, ...environment.mid, ...environment.front]);
     }
 
     function buildWildlife() {
@@ -690,7 +980,7 @@
     function seedParticles() {
       clearLayer(particleLayer);
       particles.length = 0;
-      const count = reducedMotion ? 12 : mobile ? 24 : 52;
+      const count = reducedMotion ? 12 : mobile ? 32 : 64;
       for (let index = 0; index < count; index += 1) {
         const hash = core.hashString(`eco-particle-${index}`);
         const radius = 0.6 + (hash % 22) / 10;
@@ -708,6 +998,29 @@
         particles.push(particle);
         particleLayer.addChild(graphic);
       }
+    }
+
+    function drawEcosystemLayers() {
+      foodLayer.clear();
+      ecosystem.getFood().forEach((item, index) => {
+        const life = Math.max(0, 1 - item.age / item.maxAge);
+        const color = index % 3 === 0 ? VIOLET : index % 2 ? CYAN : PEARL;
+        foodLayer.circle(item.x, item.y, item.radius * (0.88 + Math.sin(elapsed * 2.1 + index) * 0.12))
+          .fill({ color, alpha: 0.28 + life * 0.48 });
+        foodLayer.circle(item.x, item.y, item.radius * 2.7)
+          .stroke({ color, width: 0.45, alpha: life * 0.18 });
+      });
+
+      rippleLayer.clear();
+      ecosystem.getRipples().forEach((ripple) => {
+        const progress = clamp(ripple.age / ripple.maxAge, 0, 1);
+        const radius = ripple.maxRadius * progress;
+        const alpha = (1 - progress) * ripple.strength;
+        rippleLayer.circle(ripple.x, ripple.y, radius)
+          .stroke({ color: CYAN, width: 1.1, alpha: alpha * 0.32 });
+        rippleLayer.circle(ripple.x, ripple.y, Math.max(0, radius - 12))
+          .stroke({ color: VIOLET, width: 0.65, alpha: alpha * 0.18 });
+      });
     }
 
     function rebuildFish() {
@@ -734,7 +1047,9 @@
       midLayer.position.set(-camera.x * 0.63, -camera.y * 0.58);
       wildlifeLayer.position.set(-camera.x * 0.82, -camera.y * 0.78);
       fishLayer.position.set(-camera.x, -camera.y);
+      foodLayer.position.set(-camera.x, -camera.y);
       frontLayer.position.set(-camera.x * 1.04, -camera.y * 1.02);
+      rippleLayer.position.set(-camera.x, -camera.y);
       const cameraX = String(Math.round(camera.x));
       const cameraY = String(Math.round(camera.y));
       if (host.dataset.cameraX !== cameraX) host.dataset.cameraX = cameraX;
@@ -773,11 +1088,13 @@
       if (destroyed || document.hidden) return;
       const dt = Math.min(ticker.deltaMS, 45) / 1000;
       elapsed += dt;
+      ecosystem.step(dt);
       updateCamera(dt);
       updateFishMotion({
         camera,
         dt,
         elapsed,
+        ecosystem,
         fish,
         mobile,
         obstacles: environment.obstacles,
@@ -791,11 +1108,20 @@
       });
 
       plants.forEach(({ display, item }) => {
-        display.rotation = Math.sin(elapsed * (reducedMotion ? 0.16 : 0.42) + item.phase) * item.sway * (reducedMotion ? 0.22 : 1);
+        const pose = ecosystem.getPlantPose(item.id);
+        const totalAngle = Math.atan2(pose.bendX, Math.max(item.height - pose.bendY, 1));
+        const segments = display.ecoSegments || [];
+        segments.forEach((segment, segmentIndex) => {
+          const ratio = (segmentIndex + 1) / Math.max(segments.length, 1);
+          segment.rotation = totalAngle / Math.max(segments.length, 1) * (0.7 + ratio * 0.8);
+        });
+        display.scale.y = 1 - clamp(pose.bendY / Math.max(item.height, 1), -0.2, 0.24) * 0.12;
+        display.alpha = pose.dragging ? 1 : 0.88;
       });
 
       wildlifeViews.forEach((view) => {
-        const pose = wildlifePose(view.item, elapsed, metrics.width, metrics.height, reducedMotion);
+        const pose = wildlifePose(view.item, elapsed, metrics.width, metrics.height, reducedMotion, ecosystem);
+        view.pose = pose;
         const direction = view.item.direction || 1;
         const scale = view.item.size * pose.pulse;
         view.container.position.set(pose.x, pose.y);
@@ -809,14 +1135,25 @@
           view.detail.forEach((member, index) => {
             member.y = member.ecologyBaseY + Math.sin(elapsed * 1.1 + view.item.phase + index * 0.8) * (reducedMotion ? 0.35 : 2.4);
           });
-        } else {
+        } else if (view.kind === "seahorse" || view.kind === "shrimp") {
           view.detail.rotation = Math.sin(elapsed * 1.5 + view.item.phase) * (reducedMotion ? 0.015 : 0.12);
+        } else if (view.kind === "crab") {
+          view.detail.rotation = Math.sin(elapsed * 2.4 + view.item.phase) * 0.05 + pose.reaction * 0.12;
+        } else if (view.kind === "plankton") {
+          view.detail.forEach((member, index) => {
+            const spread = 1 + pose.reaction * 0.85;
+            member.x = member.ecologyBaseX * spread + Math.sin(elapsed * 0.8 + index) * 1.6;
+            member.y = member.ecologyBaseY * spread + Math.cos(elapsed * 0.7 + index * 0.6) * 1.4;
+          });
         }
+        view.container.alpha = clamp(0.42 + ecosystem.getTwilight() * 0.28 + pose.reaction * 0.3, 0.32, 1);
       });
 
       particles.forEach((particle) => {
+        const flow = ecosystem.sampleFlow(camera.x + particle.x, camera.y + particle.y);
         particle.y -= particle.speed * dt;
-        particle.x += Math.sin(elapsed * 0.44 + particle.phase) * particle.drift * dt;
+        particle.x += Math.sin(elapsed * 0.44 + particle.phase) * particle.drift * dt + flow.x * dt * 0.055;
+        particle.y += flow.y * dt * 0.035;
         if (particle.y < -8) {
           particle.y = height + 8;
           particle.x = (particle.x + width * 0.31) % width;
@@ -835,6 +1172,7 @@
           if (host.dataset.selectedFishX !== selectedX) host.dataset.selectedFishX = selectedX;
           if (host.dataset.selectedFishY !== selectedY) host.dataset.selectedFishY = selectedY;
           host.dataset.selectedFishId = item.id;
+          host.dataset.selectedFishEcoState = state.ecoState || "cruise";
         }
         const depthScale = 0.62 + state.traits.depth * 0.54;
         const velocityRatio = clamp(Math.hypot(state.vx, state.vy) / Math.max(state.baseSpeed, 1), 0.25, 1.8);
@@ -848,6 +1186,12 @@
         view.fins.rotation = Math.sin(elapsed * 1.35 + state.phase) * state.traits.finAmplitude * 0.14;
         view.aura.alpha = state.dragging ? 1 : isSelected ? 0.72 : 0.32;
       });
+      drawEcosystemLayers();
+      host.dataset.ecoFoodCount = String(ecosystem.getFood().length);
+      host.dataset.ecoRippleCount = String(ecosystem.getRipples().length);
+      host.dataset.ecoTwilight = ecosystem.getTwilight().toFixed(3);
+      rayLayer.alpha = 0.54 + (1 - ecosystem.getTwilight()) * 0.46;
+      updateWaterFilter(dt);
       applyCamera();
     }
 
@@ -868,21 +1212,68 @@
       }) || null;
     }
 
+    function plantAtPoint(point) {
+      let nearest = null;
+      let nearestDistance = 44;
+      plants.forEach((entry) => {
+        const pose = ecosystem.getPlantPose(entry.item.id);
+        const tipX = entry.item.x - camera.x * entry.parallax + pose.bendX;
+        const tipY = entry.item.y - camera.y * entry.parallax - entry.item.height + pose.bendY;
+        const distance = Math.hypot(point.x - tipX, point.y - tipY);
+        if (distance >= nearestDistance) return;
+        nearest = entry;
+        nearestDistance = distance;
+      });
+      return nearest;
+    }
+
+    function wildlifeAtPoint(point) {
+      return [...wildlifeViews].reverse().find((view) => {
+        const pose = view.pose || wildlifePose(view.item, elapsed, metrics.width, metrics.height, reducedMotion, ecosystem);
+        const screenX = pose.x - camera.x * 0.82;
+        const screenY = pose.y - camera.y * 0.78;
+        const radius = view.kind === "ray" ? 78 : view.kind === "school" || view.kind === "plankton" ? 62 : 46;
+        return Math.hypot(point.x - screenX, point.y - screenY) <= radius * view.item.size;
+      }) || null;
+    }
+
+    function clearHoldTimer() {
+      if (!holdTimer) return;
+      globalObject.clearTimeout(holdTimer);
+      holdTimer = 0;
+    }
+
+    function feedAt(nx = 0.5, ny = 0.18) {
+      return ecosystem.feedAt(camera.x + clamp(nx, 0, 1) * width, camera.y + clamp(ny, 0, 1) * height, mobile ? 5 : 7);
+    }
+
+    function pulseAt(nx = 0.5, ny = 0.52) {
+      return ecosystem.pulseAt(camera.x + clamp(nx, 0, 1) * width, camera.y + clamp(ny, 0, 1) * height, 1);
+    }
+
     function handlePointerDown(event) {
       if (event.button !== 0 || gesture) return;
       const point = screenPoint(event);
       const hit = fishAtPoint(point);
+      const plantHit = hit ? null : plantAtPoint(point);
+      const wildlifeHit = hit || plantHit ? null : wildlifeAtPoint(point);
       const now = Date.now();
+      const type = hit ? "fish" : plantHit ? "plant" : wildlifeHit ? "wildlife" : "camera";
       gesture = {
         fishId: hit?.id || null,
+        plantId: plantHit?.item.id || null,
+        plantParallax: plantHit?.parallax || 1,
+        wildlifeId: wildlifeHit?.item.id || null,
+        wildlifeKind: wildlifeHit?.item.kind || null,
         lastTime: now,
         lastX: point.x,
         lastY: point.y,
+        longPressed: false,
         moved: false,
         pointerId: event.pointerId,
         startX: point.x,
         startY: point.y,
-        type: hit ? "fish" : "camera",
+        type,
       };
       if (hit) {
         const state = states.get(hit.id);
@@ -892,9 +1283,21 @@
         state.dragging = true;
         state.vx = 0;
         state.vy = 0;
+      } else if (plantHit) {
+        const pose = ecosystem.getPlantPose(plantHit.item.id);
+        ecosystem.dragPlant(plantHit.item.id, pose.bendX, pose.bendY);
       } else {
         camera.vx = 0;
         camera.vy = 0;
+      }
+      if (type === "camera") {
+        const pointerId = event.pointerId;
+        holdTimer = globalObject.setTimeout(() => {
+          if (!gesture || gesture.pointerId !== pointerId || gesture.moved) return;
+          gesture.longPressed = true;
+          ecosystem.feedAt(camera.x + gesture.startX, camera.y + gesture.startY, mobile ? 5 : 7);
+          host.dataset.interaction = "feeding";
+        }, LONG_PRESS_MS);
       }
       host.setPointerCapture(event.pointerId);
       interactionTarget.focus({ preventScroll: true });
@@ -907,7 +1310,9 @@
       const totalDistance = Math.hypot(point.x - gesture.startX, point.y - gesture.startY);
       if (!gesture.moved && totalDistance >= DRAG_THRESHOLD) {
         gesture.moved = true;
-        host.dataset.interaction = gesture.type === "fish" ? "dragging-fish" : "panning";
+        clearHoldTimer();
+        if (gesture.type === "wildlife") gesture.type = "camera";
+        host.dataset.interaction = gesture.type === "fish" ? "dragging-fish" : gesture.type === "plant" ? "dragging-plant" : "panning";
       }
       const now = Date.now();
       const dt = Math.max(16, now - gesture.lastTime) / 1000;
@@ -919,7 +1324,8 @@
           camera.y -= dy;
           camera.vx = clamp(-dx / dt, -900, 900);
           camera.vy = clamp(-dy / dt, -900, 900);
-        } else {
+          ecosystem.injectWake(camera.x + point.x, camera.y + point.y, dx / dt, dy / dt, mobile ? 112 : 158);
+        } else if (gesture.type === "fish") {
           const state = states.get(gesture.fishId);
           if (state) {
             state.x = clamp(point.x + camera.x + state.dragOffsetX, 28, metrics.width - 28);
@@ -927,6 +1333,13 @@
             state.vx = clamp(dx / dt, -780, 780);
             state.vy = clamp(dy / dt, -780, 780);
             if (Math.abs(state.vx) > 2) state.visualDirection = state.vx < 0 ? -1 : 1;
+          }
+        } else if (gesture.type === "plant") {
+          const plant = plants.find((entry) => entry.item.id === gesture.plantId);
+          if (plant) {
+            const rootX = plant.item.x - camera.x * plant.parallax;
+            const idealTipY = plant.item.y - camera.y * plant.parallax - plant.item.height;
+            ecosystem.dragPlant(plant.item.id, point.x - rootX, point.y - idealTipY);
           }
         }
       }
@@ -938,6 +1351,7 @@
 
     function finishGesture(event, cancelled = false) {
       if (!gesture || gesture.pointerId !== event.pointerId) return;
+      clearHoldTimer();
       const finished = gesture;
       host.dataset.lastGesture = finished.type;
       host.dataset.lastGestureMoved = String(finished.moved && !cancelled);
@@ -959,9 +1373,18 @@
           }
         }
         if (!finished.moved && !cancelled) onSelect(finished.fishId);
-      } else if (reducedMotion) {
-        camera.vx = 0;
-        camera.vy = 0;
+      } else if (finished.type === "plant") {
+        ecosystem.releasePlant(finished.plantId);
+      } else if (finished.type === "wildlife") {
+        if (!finished.moved && !cancelled) ecosystem.interactWildlife(finished.wildlifeId, finished.wildlifeKind);
+      } else {
+        if (!finished.moved && !finished.longPressed && !cancelled) {
+          ecosystem.pulseAt(camera.x + finished.startX, camera.y + finished.startY, 1);
+        }
+        if (reducedMotion) {
+          camera.vx = 0;
+          camera.vy = 0;
+        }
       }
       gesture = null;
       delete host.dataset.interaction;
@@ -970,6 +1393,16 @@
     }
 
     function handleKeyDown(event) {
+      if (event.key === " " || event.code === "Space") {
+        pulseAt();
+        event.preventDefault();
+        return;
+      }
+      if (event.key === "f" || event.key === "F") {
+        feedAt();
+        event.preventDefault();
+        return;
+      }
       const amount = event.shiftKey ? 160 : 64;
       const moves = {
         ArrowDown: [0, amount],
@@ -1010,6 +1443,7 @@
       width = nextWidth;
       height = nextHeight;
       metrics = nextMetrics;
+      ecosystem.resize(metrics.width, metrics.height, isMobileViewport());
       camera.x = clamp(cameraRatioX * Math.max(metrics.width - width, 0), 0, Math.max(metrics.width - width, 0));
       camera.y = clamp(cameraRatioY * Math.max(metrics.height - height, 0), 0, Math.max(metrics.height - height, 0));
       environment = buildEnvironmentData(metrics.width, metrics.height, isMobileViewport());
@@ -1018,6 +1452,11 @@
       host.dataset.worldHeight = String(Math.round(metrics.height));
       host.dataset.environmentCount = String(environment.far.length + environment.mid.length + environment.front.length);
       app.renderer.resize(width, height);
+      if (displacementSprite) {
+        displacementSprite.width = width;
+        displacementSprite.height = height;
+      }
+      if (app.stage.filterArea) app.stage.filterArea = new PIXI.Rectangle(0, 0, width, height);
       drawBackdrop();
       buildEnvironment();
       buildWildlife();
@@ -1060,6 +1499,7 @@
     function destroy() {
       if (destroyed) return;
       destroyed = true;
+      clearHoldTimer();
       host.removeEventListener("pointerdown", handlePointerDown);
       host.removeEventListener("pointermove", handlePointerMove);
       host.removeEventListener("pointerup", finishGesture);
@@ -1068,6 +1508,7 @@
       document.removeEventListener("visibilitychange", pauseWhenHidden);
       globalObject.removeEventListener("resize", resize);
       app.canvas.removeEventListener("webglcontextlost", contextLost);
+      if (displacementTexture && !displacementTexture.destroyed) displacementTexture.destroy(true);
       app.destroy(true, { children: true });
     }
 
@@ -1081,6 +1522,7 @@
     seedParticles();
     rebuildFish();
     applyCamera();
+    setupWaterFilter();
     host.addEventListener("pointerdown", handlePointerDown);
     host.addEventListener("pointermove", handlePointerMove);
     host.addEventListener("pointerup", finishGesture);
@@ -1091,11 +1533,12 @@
     app.canvas.addEventListener("webglcontextlost", contextLost);
     app.ticker.add(update);
 
-    return { destroy, focusFish, mode: "webgl", panBy, resize, setFish };
+    return { destroy, feedAt, focusFish, mode: "webgl", panBy, pulseAt, resize, setFish };
   }
 
   function createCanvasRenderer(options) {
-    const { host, onSelect, reducedMotion } = options;
+    if (!ecosystemCore || typeof ecosystemCore.create !== "function") throw new Error("生态仿真模块不可用");
+    const { host, onEcoEvent, onSelect, reducedMotion } = options;
     const interactionTarget = host.closest(".aquarium-panel") || host;
     const canvas = document.createElement("canvas");
     canvas.className = "aquarium-surface fallback-canvas";
@@ -1112,11 +1555,19 @@
     let metrics = worldMetrics(width, height);
     let environment = buildEnvironmentData(metrics.width, metrics.height, isMobileViewport());
     let wildlife = buildWildlifeData(metrics.width, metrics.height, isMobileViewport());
+    const ecosystem = ecosystemCore.create({
+      height: metrics.height,
+      mobile: isMobileViewport(),
+      onEvent: onEcoEvent,
+      reducedMotion,
+      width: metrics.width,
+    });
     let lastFrame = 0;
     let elapsed = 0;
     let frameId = 0;
     let destroyed = false;
     let gesture = null;
+    let holdTimer = 0;
     const camera = { vx: 0, vy: 0, x: 0, y: 0 };
     const states = new Map();
     const bubbles = Array.from({ length: reducedMotion ? 10 : isMobileViewport() ? 20 : 38 }, (_, index) => {
@@ -1147,6 +1598,7 @@
       width = Math.max(host.clientWidth, 1);
       height = Math.max(host.clientHeight, 1);
       metrics = worldMetrics(width, height);
+      ecosystem.resize(metrics.width, metrics.height, isMobileViewport());
       dpr = Math.min(globalObject.devicePixelRatio || 1, isMobileViewport() ? 1.5 : 2);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
@@ -1163,6 +1615,7 @@
       camera.y = clamp(camera.y || (metrics.height - height) * 0.5, 0, Math.max(metrics.height - height, 0));
       environment = buildEnvironmentData(metrics.width, metrics.height, isMobileViewport());
       wildlife = buildWildlifeData(metrics.width, metrics.height, isMobileViewport());
+      ecosystem.setPlants([...environment.far, ...environment.mid, ...environment.front]);
       host.dataset.worldWidth = String(Math.round(metrics.width));
       host.dataset.worldHeight = String(Math.round(metrics.height));
       host.dataset.environmentCount = String(environment.far.length + environment.mid.length + environment.front.length);
@@ -1210,14 +1663,16 @@
     function drawKelp(item, parallax) {
       const x = item.x - camera.x * parallax;
       const y = item.y - camera.y * parallax;
-      const sway = Math.sin(elapsed * (reducedMotion ? 0.16 : 0.42) + item.phase) * item.height * item.sway * (reducedMotion ? 0.2 : 1);
-      context.globalAlpha = item.alpha;
+      const pose = ecosystem.getPlantPose(item.id);
+      const tipX = x + pose.bendX;
+      const tipY = y - item.height + pose.bendY;
+      context.globalAlpha = pose.dragging ? Math.min(1, item.alpha * 1.55) : item.alpha;
       context.strokeStyle = `#${item.color.toString(16).padStart(6, "0")}`;
       context.lineWidth = item.width;
       context.lineCap = "round";
       context.beginPath();
       context.moveTo(x, y);
-      context.bezierCurveTo(x - sway * 0.3, y - item.height * 0.34, x + sway * 0.6, y - item.height * 0.7, x + sway, y - item.height);
+      context.bezierCurveTo(x - pose.bendX * 0.12, y - item.height * 0.34, x + pose.bendX * 0.56, y - item.height * 0.7 + pose.bendY * 0.35, tipX, tipY);
       context.stroke();
       context.globalAlpha = 1;
     }
@@ -1264,7 +1719,7 @@
 
     function drawWildlife() {
       wildlife.forEach((item) => {
-        const pose = wildlifePose(item, elapsed, metrics.width, metrics.height, reducedMotion);
+        const pose = wildlifePose(item, elapsed, metrics.width, metrics.height, reducedMotion, ecosystem);
         const x = pose.x - camera.x * 0.82;
         const y = pose.y - camera.y * 0.78;
         const direction = item.direction || 1;
@@ -1272,6 +1727,7 @@
         context.translate(x, y);
         context.rotate(pose.rotation);
         context.scale(item.size * pose.pulse * direction, item.size * pose.pulse);
+        context.globalAlpha = clamp(0.52 + ecosystem.getTwilight() * 0.28 + pose.reaction * 0.2, 0.42, 1);
         context.lineCap = "round";
         context.lineJoin = "round";
 
@@ -1311,7 +1767,7 @@
             polygon([[-8, 0], [0, -4], [9, 0], [0, 4]], "#f4f1ea", null, item.alpha * 0.42);
             context.restore();
           }
-        } else {
+        } else if (item.kind === "seahorse") {
           context.beginPath();
           context.moveTo(2, -32);
           context.bezierCurveTo(-12, -23, -10, 2, 1, 13);
@@ -1330,6 +1786,44 @@
           context.strokeStyle = "rgba(244,241,234,.5)";
           context.lineWidth = 1;
           context.stroke();
+        } else if (item.kind === "shrimp") {
+          polygon([[-30, 2], [-21, -10], [2, -13], [18, -6], [9, 8], [-14, 12]], "rgba(198,255,245,.26)", "rgba(244,241,234,.62)", item.alpha + 0.26);
+          context.beginPath();
+          context.moveTo(9, -4);
+          context.bezierCurveTo(32, -19, 46, -12, 58, -23);
+          context.moveTo(8, 0);
+          context.bezierCurveTo(34, 7, 46, 1, 62, 9);
+          context.strokeStyle = "rgba(101,241,225,.52)";
+          context.lineWidth = 0.7;
+          context.stroke();
+        } else if (item.kind === "crab") {
+          [-1, 1].forEach((side) => {
+            [0, 1, 2].forEach((legIndex) => {
+              const legY = -3 + legIndex * 6;
+              context.beginPath();
+              context.moveTo(side * 17, legY);
+              context.lineTo(side * (29 + legIndex * 4), legY + 8);
+              context.lineTo(side * (38 + legIndex * 3), legY + 5);
+              context.strokeStyle = side > 0 ? "rgba(255,128,106,.48)" : "rgba(141,125,255,.48)";
+              context.lineWidth = 1.1;
+              context.stroke();
+            });
+          });
+          context.beginPath();
+          context.ellipse(0, 0, 24, 14, 0, 0, TAU);
+          context.fillStyle = "rgba(127,97,95,.46)";
+          context.fill();
+          context.strokeStyle = "rgba(244,241,234,.48)";
+          context.stroke();
+        } else if (item.kind === "plankton") {
+          for (let index = 0; index < item.count; index += 1) {
+            const angle = seededUnit(`${item.id}-dot-${index}-angle`) * TAU;
+            const radius = (12 + seededUnit(`${item.id}-dot-${index}-radius`) * 58) * (1 + pose.reaction * 0.85);
+            context.beginPath();
+            context.arc(Math.cos(angle) * radius, Math.sin(angle) * radius * 0.58, 0.9 + (index % 4) * 0.35, 0, TAU);
+            context.fillStyle = index % 5 ? "rgba(101,241,225,.42)" : "rgba(141,125,255,.5)";
+            context.fill();
+          }
         }
         context.restore();
       });
@@ -1374,6 +1868,56 @@
       context.restore();
     }
 
+    function drawCaustics() {
+      const twilight = ecosystem.getTwilight();
+      context.save();
+      context.globalCompositeOperation = "screen";
+      context.globalAlpha = reducedMotion ? 0.025 : 0.025 + (1 - twilight) * 0.035;
+      context.strokeStyle = "#65f1e1";
+      context.lineWidth = 1;
+      const count = isMobileViewport() ? 4 : 7;
+      for (let index = 0; index < count; index += 1) {
+        const x = (index + 0.5) / count * width + Math.sin(elapsed * 0.18 + index) * 42;
+        const y = height * (0.16 + (index % 3) * 0.18) + Math.cos(elapsed * 0.21 + index) * 24;
+        context.beginPath();
+        context.ellipse(x, y, 82 + index * 9, 18 + (index % 2) * 8, Math.sin(elapsed * 0.08 + index) * 0.22, 0, TAU);
+        context.stroke();
+      }
+      context.restore();
+    }
+
+    function drawFood() {
+      ecosystem.getFood().forEach((item, index) => {
+        const x = item.x - camera.x;
+        const y = item.y - camera.y;
+        const life = Math.max(0, 1 - item.age / item.maxAge);
+        context.globalAlpha = 0.28 + life * 0.52;
+        context.fillStyle = index % 3 === 0 ? "#8d7dff" : index % 2 ? "#65f1e1" : "#f4f1ea";
+        context.beginPath();
+        context.arc(x, y, item.radius, 0, TAU);
+        context.fill();
+      });
+      context.globalAlpha = 1;
+    }
+
+    function drawRipples() {
+      ecosystem.getRipples().forEach((ripple) => {
+        const progress = clamp(ripple.age / ripple.maxAge, 0, 1);
+        const radius = ripple.maxRadius * progress;
+        const alpha = (1 - progress) * ripple.strength;
+        context.beginPath();
+        context.arc(ripple.x - camera.x, ripple.y - camera.y, radius, 0, TAU);
+        context.strokeStyle = `rgba(101,241,225,${alpha * 0.34})`;
+        context.lineWidth = 1.1;
+        context.stroke();
+        context.beginPath();
+        context.arc(ripple.x - camera.x, ripple.y - camera.y, Math.max(0, radius - 12), 0, TAU);
+        context.strokeStyle = `rgba(141,125,255,${alpha * 0.2})`;
+        context.lineWidth = 0.7;
+        context.stroke();
+      });
+    }
+
     function render(timestamp) {
       if (destroyed) return;
       frameId = globalObject.requestAnimationFrame(render);
@@ -1383,6 +1927,7 @@
       const dt = Math.min(timestamp - lastFrame || 16.67, 45) / 1000;
       lastFrame = timestamp;
       elapsed += dt;
+      ecosystem.step(dt);
       updateCamera(dt);
       const cameraX = String(Math.round(camera.x));
       const cameraY = String(Math.round(camera.y));
@@ -1392,6 +1937,7 @@
         camera,
         dt,
         elapsed,
+        ecosystem,
         fish,
         mobile: isMobileViewport(),
         obstacles: environment.obstacles,
@@ -1411,6 +1957,7 @@
       gradient.addColorStop(1, "#03090d");
       context.fillStyle = gradient;
       context.fillRect(0, 0, width, height);
+      drawCaustics();
       drawEnvironmentLayer(environment.far, 0.24, 0.9, "#07161b");
       drawEnvironmentLayer(environment.mid, 0.63, 0.94, "#071115");
       drawWildlife();
@@ -1423,13 +1970,17 @@
           if (host.dataset.selectedFishX !== selectedX) host.dataset.selectedFishX = selectedX;
           if (host.dataset.selectedFishY !== selectedY) host.dataset.selectedFishY = selectedY;
           host.dataset.selectedFishId = item.id;
+          host.dataset.selectedFishEcoState = state.ecoState || "cruise";
         }
         drawFish(item, state);
       });
+      drawFood();
       drawEnvironmentLayer(environment.front, 1.04, 0.975, "#03090c");
 
       bubbles.forEach((bubble) => {
+        const flow = ecosystem.sampleFlow(camera.x + bubble.x * width, camera.y + bubble.y * height);
         bubble.y -= bubble.speed * dt * 60;
+        bubble.x = (bubble.x + flow.x * dt / Math.max(width, 1) * 0.08 + 1) % 1;
         if (bubble.y < -0.03) bubble.y = 1.03;
         context.globalAlpha = 0.16;
         context.fillStyle = bubble.r > 2 ? "#8d7dff" : "#65f1e1";
@@ -1437,6 +1988,10 @@
         context.arc(bubble.x * width + Math.sin(elapsed + bubble.phase) * 7, bubble.y * height, bubble.r, 0, TAU);
         context.fill();
       });
+      drawRipples();
+      host.dataset.ecoFoodCount = String(ecosystem.getFood().length);
+      host.dataset.ecoRippleCount = String(ecosystem.getRipples().length);
+      host.dataset.ecoTwilight = ecosystem.getTwilight().toFixed(3);
       context.globalAlpha = 1;
     }
 
@@ -1454,20 +2009,74 @@
       }) || null;
     }
 
+    function plantEntries() {
+      return [
+        ...environment.far.filter((item) => item.kind === "kelp").map((item) => ({ item, parallax: 0.24 })),
+        ...environment.mid.filter((item) => item.kind === "kelp").map((item) => ({ item, parallax: 0.63 })),
+        ...environment.front.filter((item) => item.kind === "kelp").map((item) => ({ item, parallax: 1.04 })),
+      ];
+    }
+
+    function plantAtPoint(point) {
+      let nearest = null;
+      let nearestDistance = 44;
+      plantEntries().forEach((entry) => {
+        const pose = ecosystem.getPlantPose(entry.item.id);
+        const tipX = entry.item.x - camera.x * entry.parallax + pose.bendX;
+        const tipY = entry.item.y - camera.y * entry.parallax - entry.item.height + pose.bendY;
+        const distance = Math.hypot(point.x - tipX, point.y - tipY);
+        if (distance >= nearestDistance) return;
+        nearest = entry;
+        nearestDistance = distance;
+      });
+      return nearest;
+    }
+
+    function wildlifeAtPoint(point) {
+      return [...wildlife].reverse().find((item) => {
+        const pose = wildlifePose(item, elapsed, metrics.width, metrics.height, reducedMotion, ecosystem);
+        const screenX = pose.x - camera.x * 0.82;
+        const screenY = pose.y - camera.y * 0.78;
+        const radius = item.kind === "ray" ? 78 : item.kind === "school" || item.kind === "plankton" ? 62 : 46;
+        return Math.hypot(point.x - screenX, point.y - screenY) <= radius * item.size;
+      }) || null;
+    }
+
+    function clearHoldTimer() {
+      if (!holdTimer) return;
+      globalObject.clearTimeout(holdTimer);
+      holdTimer = 0;
+    }
+
+    function feedAt(nx = 0.5, ny = 0.18) {
+      return ecosystem.feedAt(camera.x + clamp(nx, 0, 1) * width, camera.y + clamp(ny, 0, 1) * height, isMobileViewport() ? 5 : 7);
+    }
+
+    function pulseAt(nx = 0.5, ny = 0.52) {
+      return ecosystem.pulseAt(camera.x + clamp(nx, 0, 1) * width, camera.y + clamp(ny, 0, 1) * height, 1);
+    }
+
     function handlePointerDown(event) {
       if (event.button !== 0 || gesture) return;
       const point = screenPoint(event);
       const hit = fishAtPoint(point);
+      const plantHit = hit ? null : plantAtPoint(point);
+      const wildlifeHit = hit || plantHit ? null : wildlifeAtPoint(point);
+      const type = hit ? "fish" : plantHit ? "plant" : wildlifeHit ? "wildlife" : "camera";
       gesture = {
         fishId: hit?.id || null,
+        plantId: plantHit?.item.id || null,
+        wildlifeId: wildlifeHit?.id || null,
+        wildlifeKind: wildlifeHit?.kind || null,
         lastTime: Date.now(),
         lastX: point.x,
         lastY: point.y,
+        longPressed: false,
         moved: false,
         pointerId: event.pointerId,
         startX: point.x,
         startY: point.y,
-        type: hit ? "fish" : "camera",
+        type,
       };
       if (hit) {
         const state = states.get(hit.id);
@@ -1477,9 +2086,21 @@
         state.releaseTimer = 0;
         state.vx = 0;
         state.vy = 0;
+      } else if (plantHit) {
+        const pose = ecosystem.getPlantPose(plantHit.item.id);
+        ecosystem.dragPlant(plantHit.item.id, pose.bendX, pose.bendY);
       } else {
         camera.vx = 0;
         camera.vy = 0;
+      }
+      if (type === "camera") {
+        const pointerId = event.pointerId;
+        holdTimer = globalObject.setTimeout(() => {
+          if (!gesture || gesture.pointerId !== pointerId || gesture.moved) return;
+          gesture.longPressed = true;
+          ecosystem.feedAt(camera.x + gesture.startX, camera.y + gesture.startY, isMobileViewport() ? 5 : 7);
+          host.dataset.interaction = "feeding";
+        }, LONG_PRESS_MS);
       }
       canvas.setPointerCapture(event.pointerId);
       interactionTarget.focus({ preventScroll: true });
@@ -1491,7 +2112,9 @@
       const point = screenPoint(event);
       if (!gesture.moved && Math.hypot(point.x - gesture.startX, point.y - gesture.startY) >= DRAG_THRESHOLD) {
         gesture.moved = true;
-        host.dataset.interaction = gesture.type === "fish" ? "dragging-fish" : "panning";
+        clearHoldTimer();
+        if (gesture.type === "wildlife") gesture.type = "camera";
+        host.dataset.interaction = gesture.type === "fish" ? "dragging-fish" : gesture.type === "plant" ? "dragging-plant" : "panning";
       }
       const now = Date.now();
       const dt = Math.max(16, now - gesture.lastTime) / 1000;
@@ -1503,7 +2126,8 @@
           camera.y -= dy;
           camera.vx = clamp(-dx / dt, -900, 900);
           camera.vy = clamp(-dy / dt, -900, 900);
-        } else {
+          ecosystem.injectWake(camera.x + point.x, camera.y + point.y, dx / dt, dy / dt, isMobileViewport() ? 112 : 158);
+        } else if (gesture.type === "fish") {
           const state = states.get(gesture.fishId);
           if (state) {
             state.x = clamp(point.x + camera.x + state.dragOffsetX, 28, metrics.width - 28);
@@ -1511,6 +2135,13 @@
             state.vx = clamp(dx / dt, -780, 780);
             state.vy = clamp(dy / dt, -780, 780);
             if (Math.abs(state.vx) > 2) state.visualDirection = state.vx < 0 ? -1 : 1;
+          }
+        } else if (gesture.type === "plant") {
+          const plant = plantEntries().find((entry) => entry.item.id === gesture.plantId);
+          if (plant) {
+            const rootX = plant.item.x - camera.x * plant.parallax;
+            const idealTipY = plant.item.y - camera.y * plant.parallax - plant.item.height;
+            ecosystem.dragPlant(plant.item.id, point.x - rootX, point.y - idealTipY);
           }
         }
       }
@@ -1522,6 +2153,7 @@
 
     function finishGesture(event, cancelled = false) {
       if (!gesture || gesture.pointerId !== event.pointerId) return;
+      clearHoldTimer();
       const finished = gesture;
       host.dataset.lastGesture = finished.type;
       host.dataset.lastGestureMoved = String(finished.moved && !cancelled);
@@ -1534,9 +2166,18 @@
           state.patrolY = clamp(state.y, metrics.height * 0.14, metrics.height * 0.82);
         }
         if (!finished.moved && !cancelled) onSelect(finished.fishId);
-      } else if (reducedMotion) {
-        camera.vx = 0;
-        camera.vy = 0;
+      } else if (finished.type === "plant") {
+        ecosystem.releasePlant(finished.plantId);
+      } else if (finished.type === "wildlife") {
+        if (!finished.moved && !cancelled) ecosystem.interactWildlife(finished.wildlifeId, finished.wildlifeKind);
+      } else {
+        if (!finished.moved && !finished.longPressed && !cancelled) {
+          ecosystem.pulseAt(camera.x + finished.startX, camera.y + finished.startY, 1);
+        }
+        if (reducedMotion) {
+          camera.vx = 0;
+          camera.vy = 0;
+        }
       }
       gesture = null;
       delete host.dataset.interaction;
@@ -1556,6 +2197,16 @@
     }
 
     function handleKeyDown(event) {
+      if (event.key === " " || event.code === "Space") {
+        pulseAt();
+        event.preventDefault();
+        return;
+      }
+      if (event.key === "f" || event.key === "F") {
+        feedAt();
+        event.preventDefault();
+        return;
+      }
       const amount = event.shiftKey ? 160 : 64;
       const moves = { ArrowDown: [0, amount], ArrowLeft: [-amount, 0], ArrowRight: [amount, 0], ArrowUp: [0, -amount] };
       if (!moves[event.key]) return;
@@ -1587,6 +2238,7 @@
     function destroy() {
       if (destroyed) return;
       destroyed = true;
+      clearHoldTimer();
       globalObject.cancelAnimationFrame(frameId);
       globalObject.removeEventListener("resize", resize);
       canvas.removeEventListener("pointerdown", handlePointerDown);
@@ -1608,15 +2260,17 @@
     canvas.addEventListener("pointercancel", handlePointerCancel);
     interactionTarget.addEventListener("keydown", handleKeyDown);
     frameId = globalObject.requestAnimationFrame(render);
-    return { destroy, focusFish, mode: "canvas", panBy, resize, setFish };
+    return { destroy, feedAt, focusFish, mode: "canvas", panBy, pulseAt, resize, setFish };
   }
 
   async function mount(options) {
     if (!options || !options.host) throw new TypeError("AquariumScene.mount 需要 host 元素");
+    if (!ecosystemCore || typeof ecosystemCore.create !== "function") throw new Error("生态仿真模块不可用");
     const normalized = {
       fish: Array.isArray(options.fish) ? options.fish.slice(0, 12) : [],
       forceCanvas: Boolean(options.forceCanvas),
       host: options.host,
+      onEcoEvent: typeof options.onEcoEvent === "function" ? options.onEcoEvent : () => {},
       onSelect: typeof options.onSelect === "function" ? options.onSelect : () => {},
       reducedMotion: Boolean(options.reducedMotion),
       selectedId: options.selectedId || null,
@@ -1680,6 +2334,10 @@
         destroyed = true;
         if (active) active.destroy();
       },
+      feedAt(nx, ny) {
+        if (active) return active.feedAt(nx, ny);
+        return 0;
+      },
       focusFish(id) {
         normalized.selectedId = id || null;
         if (active) active.focusFish(normalized.selectedId);
@@ -1689,6 +2347,10 @@
       },
       panBy(dx, dy) {
         if (active) active.panBy(dx, dy);
+      },
+      pulseAt(nx, ny) {
+        if (active) return active.pulseAt(nx, ny);
+        return null;
       },
       resize() {
         if (active) active.resize();

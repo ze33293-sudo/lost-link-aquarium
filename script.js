@@ -34,6 +34,7 @@
     fishList: document.querySelector("#fish-list"),
     fishPersonality: document.querySelector("#fish-personality"),
     fishRarity: document.querySelector("#fish-rarity"),
+    feedButton: document.querySelector("#feed-button"),
     form: document.querySelector("#url-form"),
     formError: document.querySelector("#url-error"),
     headerCount: document.querySelector("#header-count"),
@@ -45,6 +46,7 @@
     preloaderLabel: document.querySelector("#preloader-label"),
     preloaderPercent: document.querySelector("#preloader-percent"),
     preloaderProgress: document.querySelector("#preloader-progress"),
+    pulseButton: document.querySelector("#pulse-button"),
     randomButton: document.querySelector("#random-button"),
     releaseButton: document.querySelector("#release-button"),
     rescueButton: document.querySelector("#rescue-button"),
@@ -69,6 +71,7 @@
   let sharedArrival = null;
   let lastFocus = null;
   let sidebarBeforeSpecimen = false;
+  let lastEcoAnnouncement = 0;
 
   function selectedFish() {
     return fish.find((item) => item.id === selectedId) || null;
@@ -76,6 +79,15 @@
 
   function announce(text) {
     elements.message.textContent = text;
+  }
+
+  function announceEcoEvent(event) {
+    if (!event?.label) return;
+    const now = performance.now();
+    const alwaysAnnounce = event.type === "feed" || event.type === "food-eaten" || event.type === "plant-release";
+    if (!alwaysAnnounce && now - lastEcoAnnouncement < 1200) return;
+    lastEcoAnnouncement = now;
+    announce(event.label);
   }
 
   function setFormError(text = "") {
@@ -410,6 +422,7 @@
       fish,
       forceCanvas: new URLSearchParams(globalThis.location.search).get("renderer") === "canvas",
       host: elements.sceneHost,
+      onEcoEvent: announceEcoEvent,
       onSelect: (id) => selectFish(id, { openSpecimen: true }),
       reducedMotion,
       selectedId,
@@ -486,6 +499,8 @@
   elements.skipLink.addEventListener("click", focusComposer);
   elements.randomButton.addEventListener("click", rescueRandomFish);
   elements.rescueButton.addEventListener("click", rescueRandomFish);
+  elements.feedButton.addEventListener("click", () => scene?.feedAt(0.5, 0.18));
+  elements.pulseButton.addEventListener("click", () => scene?.pulseAt(0.5, 0.52));
   elements.shareButton.addEventListener("click", copyShareLink);
   elements.releaseButton.addEventListener("click", releaseSelectedFish);
   elements.drawerClose.addEventListener("click", () => closeSpecimen());

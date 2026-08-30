@@ -29,8 +29,10 @@ test("local server returns the aquarium page", async (context) => {
   assert.match(html, /id="control-panel"/);
   assert.match(html, /id="aquarium-panel"/);
   assert.match(html, /id="resident-dock-count"/);
+  assert.match(html, /id="feed-button"/);
+  assert.match(html, /id="pulse-button"/);
 
-  const resources = ["/vendor/pixi.min.js", "/aquarium-scene.js", "/script.js"];
+  const resources = ["/vendor/pixi.min.js", "/ecosystem.js", "/aquarium-scene.js", "/script.js"];
   for (const resource of resources) {
     const asset = await fetch(`http://127.0.0.1:4173${resource}`);
     assert.equal(asset.status, 200, `${resource} should be available`);

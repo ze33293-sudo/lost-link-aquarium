@@ -59,9 +59,9 @@ test("ambient wildlife is deterministic and keeps a restrained species mix", () 
   const desktop = deriveAmbientWildlife(2000, 900, false);
   const mobile = deriveAmbientWildlife(720, 520, true);
   assert.deepEqual(desktop, deriveAmbientWildlife(2000, 900, false));
-  assert.equal(desktop.length, 8);
-  assert.equal(mobile.length, 5);
-  assert.deepEqual([...new Set(desktop.map((item) => item.kind))].sort(), ["jelly", "ray", "school", "seahorse"]);
+  assert.equal(desktop.length, 13);
+  assert.equal(mobile.length, 8);
+  assert.deepEqual([...new Set(desktop.map((item) => item.kind))].sort(), ["crab", "jelly", "plankton", "ray", "school", "seahorse", "shrimp"]);
   desktop.forEach((item) => {
     assert.ok(item.size >= 0.7 && item.size <= 1.16);
     assert.ok(Number.isFinite(item.phase));

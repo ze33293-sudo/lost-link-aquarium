@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
-    "test": "node --test tests/core.test.mjs tests/server.test.mjs",
-    "check": "node --check core.js && node --check aquarium-scene.js && node --check script.js"
+    "test": "node --test tests/core.test.mjs tests/ecosystem.test.mjs tests/server.test.mjs",
+    "check": "node --check core.js && node --check ecosystem.js && node --check aquarium-scene.js && node --check script.js"
   }
 }

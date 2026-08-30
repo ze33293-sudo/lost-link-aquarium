@@ -9,11 +9,12 @@
       content="输入任意 URL，把失效链接变成一条独一无二、可以互动的抽象玻璃鱼。"
     />
     <title>404 Aquarium｜可探索的链接深海</title>
-  <link rel="stylesheet" href="styles.css?v=20260830-full" />
+    <link rel="stylesheet" href="styles.css?v=20260830-eco" />
     <script src="core.js" defer></script>
-  <script src="vendor/pixi.min.js?v=20260830-full" defer></script>
-  <script src="aquarium-scene.js?v=20260830-full" defer></script>
-    <script src="script.js?v=20260830-intro" defer></script>
+    <script src="ecosystem.js?v=20260830-eco" defer></script>
+    <script src="vendor/pixi.min.js?v=20260830-full" defer></script>
+    <script src="aquarium-scene.js?v=20260830-eco" defer></script>
+    <script src="script.js?v=20260830-eco" defer></script>
   </head>
   <body class="is-booting">
     <a class="skip-link" href="#url-input">跳到链接输入框</a>
@@ -158,6 +159,7 @@
             role="region"
             aria-label="可拖动的深海水族箱"
             aria-describedby="drag-help"
+            aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Shift+ArrowUp Shift+ArrowDown Shift+ArrowLeft Shift+ArrowRight Space F"
             tabindex="0"
           >
             <div id="scene-host" class="scene-host" aria-hidden="true"></div>
@@ -169,13 +171,21 @@
             </div>
           </section>
 
-          <nav class="resident-dock" aria-label="水族箱居民">
+          <section class="resident-dock" aria-label="水族箱居民与生态操作">
             <div class="dock-meta">
               <p><span>RESIDENT INDEX</span><b id="resident-dock-count">0 / 12</b></p>
-              <p id="drag-help">空白处拖动水域 · 拖动鱼互动 · 方向键探索</p>
+              <p id="drag-help">轻点造波 · 长按投喂 · 拖动探索 · F / Space 键互动</p>
             </div>
             <div id="fish-list" class="fish-list"></div>
-          </nav>
+            <div class="eco-actions" aria-label="生态操作">
+              <button id="feed-button" class="eco-action" type="button" aria-label="向水族箱中央投喂" title="投喂（F）">
+                <i class="feed-icon" aria-hidden="true"></i><span>投喂</span>
+              </button>
+              <button id="pulse-button" class="eco-action" type="button" aria-label="在水族箱中央产生水体脉冲" title="脉冲（空格）">
+                <i class="pulse-icon" aria-hidden="true"></i><span>脉冲</span>
+              </button>
+            </div>
+          </section>
         </section>
       </div>
     </main>
