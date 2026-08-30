@@ -1,0 +1,14 @@
+{
+  "name": "404-aquarium-independent",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "pixi.js": "8.19.0"
+  },
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/core.test.mjs tests/server.test.mjs",
+    "check": "node --check core.js && node --check aquarium-scene.js && node --check script.js"
+  }
+}

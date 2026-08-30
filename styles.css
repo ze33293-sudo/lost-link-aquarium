@@ -1,0 +1,785 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, "Microsoft YaHei UI", "PingFang SC", ui-sans-serif, system-ui, sans-serif;
+  color: #f4f1ea;
+  background: #05070b;
+  font-synthesis: none;
+  --obsidian: #05070b;
+  --ink: #f4f1ea;
+  --muted: #a9acb8;
+  --cyan: #7fd9cf;
+  --violet: #9188d7;
+  --coral: #ff806a;
+  --glass: rgba(8, 12, 18, 0.86);
+  --glass-strong: rgba(5, 8, 12, 0.96);
+  --line: rgba(229, 232, 226, 0.13);
+  --focus: #f6d77a;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--obsidian);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100svh;
+  overflow: hidden;
+  margin: 0;
+  color: var(--ink);
+  background: linear-gradient(145deg, #07090d 0%, var(--obsidian) 48%, #030508 100%);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.38;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 12px;
+  z-index: 200;
+  padding: 11px 15px;
+  border-radius: 999px;
+  color: #10131a;
+  background: var(--focus);
+  font-weight: 800;
+  text-decoration: none;
+  transform: translateY(-160%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.topbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 66px;
+  padding: max(8px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left));
+  background: linear-gradient(180deg, rgba(5, 7, 11, 0.95), rgba(5, 7, 11, 0));
+}
+
+.brand {
+  color: var(--ink);
+  font-size: 0.76rem;
+  font-weight: 850;
+  letter-spacing: 0.16em;
+  text-decoration: none;
+}
+
+.brand span {
+  margin-right: 8px;
+  color: var(--coral);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.live-count {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  color: #c4c5cf;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.67rem;
+  letter-spacing: 0.08em;
+}
+
+.live-count i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 15px rgba(101, 241, 225, 0.8);
+}
+
+.quiet-button,
+.secondary-button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: #d7d7df;
+  background: rgba(5, 7, 11, 0.3);
+  font-size: 0.74rem;
+  font-weight: 760;
+  transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease, opacity 160ms ease;
+}
+
+.quiet-button:hover,
+.secondary-button:hover,
+.quiet-button:focus-visible,
+.secondary-button:focus-visible {
+  border-color: rgba(101, 241, 225, 0.42);
+  color: var(--ink);
+  background: rgba(101, 241, 225, 0.09);
+}
+
+.app-main {
+  height: 100svh;
+  padding: 72px max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+}
+
+.workspace {
+  display: flex;
+  gap: 12px;
+  height: 100%;
+  min-height: 0;
+}
+
+.control-panel {
+  position: relative;
+  z-index: 10;
+  flex: 0 0 380px;
+  width: 380px;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: linear-gradient(160deg, rgba(14, 18, 24, 0.97), rgba(5, 8, 12, 0.96) 64%);
+  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.3), inset 0 1px rgba(255, 255, 255, 0.035);
+  transition: flex-basis 620ms var(--ease-out), width 620ms var(--ease-out), border-radius 420ms ease;
+}
+
+.control-panel[data-collapsed="true"] {
+  flex-basis: 76px;
+  width: 76px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  padding: 10px 12px 9px 20px;
+  border-bottom: 1px solid rgba(244, 241, 234, 0.09);
+}
+
+.panel-heading {
+  min-width: 0;
+  overflow: hidden;
+  opacity: 1;
+  white-space: nowrap;
+  transition: opacity 180ms ease;
+}
+
+.panel-heading span,
+.panel-heading b {
+  display: block;
+}
+
+.panel-heading span {
+  margin-bottom: 4px;
+  color: #7f8290;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+}
+
+.panel-heading b {
+  font-size: 0.84rem;
+  letter-spacing: 0.02em;
+}
+
+.sidebar-toggle {
+  position: relative;
+  flex: 0 0 46px;
+  width: 46px;
+  min-height: 46px;
+  border: 1px solid rgba(244, 241, 234, 0.16);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.035);
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.sidebar-toggle:hover,
+.sidebar-toggle:focus-visible {
+  border-color: rgba(101, 241, 225, 0.48);
+  background: rgba(101, 241, 225, 0.08);
+}
+
+.sidebar-toggle i,
+.sidebar-toggle i::before,
+.sidebar-toggle i::after {
+  position: absolute;
+  display: block;
+  background: #d7d8df;
+  content: "";
+}
+
+.sidebar-toggle i {
+  top: 14px;
+  left: 15px;
+  width: 15px;
+  height: 16px;
+  border: 1px solid rgba(244, 241, 234, 0.4);
+  border-radius: 4px;
+  background: transparent;
+}
+
+.sidebar-toggle i::before {
+  top: 2px;
+  bottom: 2px;
+  left: 4px;
+  width: 1px;
+  opacity: 0.58;
+}
+
+.sidebar-toggle i::after {
+  top: 7px;
+  left: 17px;
+  width: 5px;
+  height: 1px;
+  box-shadow: 3px -3px 0 -0.1px #d7d8df, 3px 3px 0 -0.1px #d7d8df;
+  transition: transform 320ms var(--ease-out);
+}
+
+.control-panel[data-collapsed="true"] .sidebar-toggle i::after {
+  transform: rotate(180deg) translateX(-2px);
+}
+
+.control-panel[data-collapsed="true"] .panel-head {
+  justify-content: center;
+  padding-inline: 14px;
+}
+
+.control-panel[data-collapsed="true"] .panel-heading {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.panel-body {
+  height: calc(100% - 68px);
+  overflow: hidden auto;
+  padding: 25px 24px 22px;
+  scrollbar-color: rgba(141, 125, 255, 0.35) transparent;
+  scrollbar-width: thin;
+  transition: opacity 220ms ease, transform 520ms var(--ease-out), visibility 0s;
+}
+
+.control-panel[data-collapsed="true"] .panel-body {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(-14px);
+  pointer-events: none;
+  transition: opacity 140ms ease, transform 300ms ease, visibility 0s 180ms;
+}
+
+.compose-view,
+.specimen-view {
+  min-height: 100%;
+}
+
+.control-panel[data-view="compose"] .specimen-view,
+.control-panel[data-view="specimen"] .compose-view {
+  display: none;
+}
+
+.hero-copy {
+  position: relative;
+  padding: 3px 0 25px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 12px;
+  color: #91bdb7;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.59rem;
+  font-weight: 720;
+  letter-spacing: 0.14em;
+}
+
+.eyebrow::before {
+  width: 25px;
+  height: 1px;
+  background: currentColor;
+  content: "";
+  opacity: 0.7;
+}
+
+.eyebrow b {
+  margin-left: auto;
+  color: #737781;
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+}
+
+.hero-copy h1 {
+  margin: 0;
+  font-size: clamp(2.85rem, 4.5vw, 4.65rem);
+  font-weight: 760;
+  line-height: 0.87;
+  letter-spacing: -0.075em;
+  text-wrap: balance;
+}
+
+.hero-copy h1 > span,
+.hero-copy h1 em {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+}
+
+.hero-copy h1 em {
+  position: relative;
+  margin-top: 0.08em;
+  color: #e6e2d9;
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: -0.085em;
+}
+
+.hero-copy h1 em::after {
+  position: absolute;
+  right: -0.2em;
+  bottom: 0.15em;
+  width: 0.13em;
+  height: 0.13em;
+  border-radius: 50%;
+  background: var(--coral);
+  box-shadow: 0 0 0 4px rgba(255, 128, 106, 0.08);
+  content: "";
+}
+
+.hero-copy > p:last-child {
+  max-width: 300px;
+  margin: 21px 0 0;
+}
+
+.hero-description span,
+.hero-description strong {
+  display: block;
+}
+
+.hero-description span {
+  margin-bottom: 5px;
+  color: #727783;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.6rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+
+.hero-description strong {
+  max-width: 280px;
+  color: #b9bbc3;
+  font-size: 0.86rem;
+  font-weight: 460;
+  line-height: 1.62;
+}
+
+.composer {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid rgba(244, 241, 234, 0.14);
+  border-radius: 18px;
+  background: rgba(3, 6, 10, 0.68);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.03);
+}
+
+.composer > label {
+  color: #d7d7df;
+  font-size: 0.72rem;
+  font-weight: 760;
+}
+
+.composer-field {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  min-height: 52px;
+  padding: 0 13px;
+  border: 1px solid rgba(244, 241, 234, 0.15);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.composer-arrow {
+  color: var(--cyan);
+  font-size: 1.1rem;
+}
+
+.composer input {
+  min-width: 0;
+  height: 50px;
+  border: 0;
+  color: var(--ink);
+  background: transparent;
+  font-size: 0.85rem;
+  outline: 0;
+}
+
+.composer input::placeholder {
+  color: #777b88;
+}
+
+.url-hint,
+.input-error {
+  margin: -2px 2px 0;
+  font-size: 0.65rem;
+  line-height: 1.45;
+}
+
+.url-hint {
+  color: #898c98;
+}
+
+.input-error {
+  color: #ffad9e;
+  font-weight: 760;
+}
+
+.composer.has-error,
+.composer.has-error .composer-field {
+  border-color: rgba(255, 128, 106, 0.58);
+}
+
+.primary-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 50px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px;
+  color: #0a0d10;
+  background: #e5e8e2;
+  font-size: 0.82rem;
+  font-weight: 900;
+  transition: background-color 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+}
+
+.primary-button:hover,
+.primary-button:focus-visible {
+  background: #aee6df;
+  box-shadow: 0 10px 30px rgba(127, 217, 207, 0.12);
+}
+
+.text-button {
+  justify-self: end;
+  min-height: 44px;
+  padding: 0 3px;
+  border: 0;
+  color: #b8b3ec;
+  background: transparent;
+  font-size: 0.69rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.stage-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 13px;
+}
+
+.stage-actions .danger-button:hover,
+.stage-actions .danger-button:focus-visible {
+  border-color: rgba(255, 128, 106, 0.5);
+  color: #ffc1b6;
+  background: rgba(255, 128, 106, 0.09);
+}
+
+.panel-feedback {
+  padding: 18px 2px 0;
+}
+
+.panel-feedback p {
+  margin: 0;
+  color: #979aa7;
+  font-size: 0.69rem;
+  line-height: 1.55;
+}
+
+.panel-feedback .compatibility-note {
+  margin-top: 7px;
+  color: #ffd1c9;
+}
+
+.aquarium-column {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-rows: minmax(0, 1fr) 68px;
+  gap: 10px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.aquarium-panel {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid rgba(244, 241, 234, 0.15);
+  border-radius: 24px;
+  background: #071018;
+  box-shadow: 0 32px 96px rgba(0, 0, 0, 0.38), inset 0 1px rgba(255, 255, 255, 0.035);
+  isolation: isolate;
+}
+
+.aquarium-panel:focus-visible {
+  outline-offset: 1px;
+}
+
+.scene-host,
+.water-vignette,
+.aquarium-frame {
+  position: absolute;
+  inset: 0;
+}
+
+.scene-host {
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 52% 12%, rgba(127, 217, 207, 0.075), transparent 31%),
+    linear-gradient(180deg, #0a151e, #041018 70%, #02070a);
+}
+
+.scene-host canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.scene-host[data-interaction="panning"] canvas,
+.scene-host[data-interaction="dragging-fish"] canvas {
+  cursor: grabbing;
+}
+
+.water-vignette {
+  z-index: 2;
+  background:
+    repeating-linear-gradient(96deg, transparent 0 3px, rgba(255, 255, 255, 0.004) 4px),
+    linear-gradient(180deg, rgba(2, 4, 8, 0.28), transparent 18%, transparent 72%, rgba(1, 5, 8, 0.45)),
+    radial-gradient(ellipse at center, transparent 48%, rgba(1, 3, 7, 0.46) 100%);
+  pointer-events: none;
+}
+
+.aquarium-frame {
+  z-index: 3;
+  pointer-events: none;
+}
+
+.aquarium-frame i,
+.aquarium-frame b,
+.aquarium-frame em,
+.aquarium-frame span {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border-color: rgba(244, 241, 234, 0.28);
+  border-style: solid;
+}
+
+.aquarium-frame i {
+  top: 18px;
+  left: 18px;
+  border-width: 1px 0 0 1px;
+  border-radius: 8px 0 0;
+}
+
+.aquarium-frame b {
+  top: 18px;
+  right: 18px;
+  border-width: 1px 1px 0 0;
+  border-radius: 0 8px 0 0;
+}
+
+.aquarium-frame em {
+  bottom: 18px;
+  left: 18px;
+  border-width: 0 0 1px 1px;
+  border-radius: 0 0 0 8px;
+}
+
+.aquarium-frame span {
+  right: 18px;
+  bottom: 18px;
+  border-width: 0 1px 1px 0;
+  border-radius: 0 0 8px;
+}
+
+.empty-state {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 4;
+  color: #8e919e;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.empty-state span {
+  display: block;
+  width: 78px;
+  height: 1px;
+  margin: 0 auto 18px;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  box-shadow: 0 0 20px rgba(101, 241, 225, 0.4);
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.7;
+}
+
+.resident-dock {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  align-items: center;
+  min-width: 0;
+  padding: 7px 10px 7px 16px;
+  border: 1px solid rgba(244, 241, 234, 0.12);
+  border-radius: 16px;
+  background: rgba(5, 8, 12, 0.9);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.03);
+}
+
+.dock-meta {
+  min-width: 0;
+}
+
+.dock-meta > p {
+  margin: 0;
+}
+
+.dock-meta > p:first-child {
+  color: #8f929e;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.57rem;
+  letter-spacing: 0.08em;
+}
+
+.dock-meta > p:first-child span,
+.dock-meta > p:first-child b {
+  display: block;
+}
+
+.dock-meta > p:first-child b {
+  margin-top: 3px;
+  color: #d6d7df;
+}
+
+#drag-help {
+  overflow: hidden;
+  margin-top: 5px;
+  color: #696d7a;
+  font-size: 0.58rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fish-list {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  min-width: 0;
+  padding: 1px 2px 2px;
+  scrollbar-width: none;
+}
+
+.fish-list::-webkit-scrollbar {
+  display: none;
+}
+
+.fish-chip {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: #a7a9b5;
+  background: rgba(255, 255, 255, 0.035);
+  font-size: 0.68rem;
+  white-space: nowrap;
+  transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+.fish-chip i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 12px currentColor;
+}
+
+.fish-chip:hover,
+.fish-chip:focus-visible {
+  border-color: rgba(101, 241, 225, 0.28);
+  color: #e5e4e8;
+  background: rgba(101, 241, 225, 0.07);
+}
+
+.fish-chip[aria-pressed="true"] {
+  border-color: rgba(127, 217, 207, 0.42);
+  col×N¶¶‰žËkºwµçIÕÑÑ½¸ì(€‰½É‘•Èè€Àì(€½±½Èè€ŒÀÜÄÐÄÈì(€‰…­É½Õ¹èÙ…È ´µå…¸¤ì)ô((¹É•±•…Í”µ‰ÕÑÑ½¸ì(€‰½É‘•Èè€ÅÁàÍ½±¥É‰„ ÈÔÔ°€ÄÈà°€ÄÀØ°€À¸Èà¤ì(€½±½Èè€™™ŒÅˆØì(€‰…­É½Õ¹èÉ‰„ ÈÔÔ°€ÄÈà°€ÄÀØ°€À¸ÀÜ¤ì)ô((¹…‰½ÕÐµ‘¥…±½œì(€Ý¥‘Ñ èµ¥¸ ØÈÁÁà°…±Œ ÄÀÀ”€´€ÈáÁà¤¤ì(€µ…àµ¡•¥¡Ðèµ¥¸ ÜÐÁÁà°…±Œ ÄÀÁÍÙ €´€ÈáÁà¤¤ì(€Á…‘‘¥¹œè€ÈÑÁà€ÈáÁà€ÈáÁàì(€‰½É‘•Èè€ÅÁàÍ½±¥É‰„ ÈÐÐ°€ÈÐÄ°€ÈÌÐ°€À¸ÄÜ¤ì(€‰½É‘•ÈµÉ…‘¥ÕÌè€ÈáÁàì(€½±½ÈèÙ…È ´µ¥¹¬¤ì(€‰…­É½Õ¹è(€€€É…‘¥…°µÉ…‘¥•¹Ð¡¥É±”…Ð€àØ”€À°É‰„ ÄÐÄ°€ÄÈÔ°€ÈÔÔ°€À¸Äà¤°ÑÉ…¹ÍÁ…É•¹Ð€ÈÉÉ•´¤°(€€€€ŒÁ„Á˜Äàì(€‰½àµÍ¡…‘½Üè€À€ÐÁÁà€ÄÄÁÁàÉ‰„ À°€À°€À°€À¸Ôà¤ì)ô((¹…‰½ÕÐµ‘¥…±½œèé‰…­‘É½Àì(€‰…­É½Õ¹èÉ‰„ È°€Ð°€à°€À¸ÜÈ¤ì(€‰…­‘É½Àµ™¥±Ñ•Èè‰±ÕÈ ÄÉÁà¤ì)ô((¹…‰½ÕÐµ‘¥…±½œ€ø€¹•å•‰É½Üì(€µ…É¥¸µÑ½Àè€ÌÉÁàì)ô((¹…‰½ÕÐµ‘¥…±½œ Èì(€µ…àµÝ¥‘Ñ è€ÔÈÁÁàì(€µ…É¥¸è€À€À€ÈÝÁàì(€™½¹ÐµÍ¥é”è±…µÀ ÉÉ•´°€ÕÙÜ°€Ì¸ÕÉ•´¤ì(€±¥¹”µ¡•¥¡Ðè€À¸äàì(€±•ÑÑ•ÈµÍÁ…¥¹œè€´À¸ÀÕ•´ì)ô((¹…‰½ÕÐµ‘¥…±½œ½°ì(€Á…‘‘¥¹œè€Àì(€µ…É¥¸è€Àì(€±¥ÍÐµÍÑå±”è¹½¹”ì)ô((¹…‰½ÕÐµ‘¥…±½œ±¤ì(€‘¥ÍÁ±…äèÉ¥ì(€É¥µÑ•µÁ±…Ñ”µ½±Õµ¹Ìè€ÐÉÁà€Å™Èì(€…Àè€ÄÉÁàì(€Á…‘‘¥¹œè€ÄÕÁà€Àì(€‰½É‘•ÈµÑ½Àè€ÅÁàÍ½±¥É‰„ ÈÐÐ°€ÈÐÄ°€ÈÌÐ°€À¸Ä¤ì)ô((¹…‰½ÕÐµ‘¥…±½œ±¤€øÍÁ…¸ì(€½±½ÈèÙ…È ´µÙ¥½±•Ð¤ì(€™½¹Ðµ™…µ¥±äèÕ¤µµ½¹½ÍÁ…”°M5½¹¼µI•Õ±…È°½¹Í½±…Ì°µ½¹½ÍÁ…”ì(€™½¹ÐµÍ¥é”è€À¸ØÍÉ•´ì)ô((¹…‰½ÕÐµ‘¥…±½œÍÑÉ½¹œ°(¹…‰½ÕÐµ‘¥…±½œ±¤Àì(€™½¹ÐµÍ¥é”è€À¸ÜÙÉ•´ì)ô((¹…‰½ÕÐµ‘¥…±½œ±¤Àì(€µ…É¥¸è€ÕÁà€À€Àì(€½±½Èè€ŒäÈäÕ„Äì(€±¥¹”µ¡•¥¡Ðè€Ä¸ÔÔì)ô((¹ÍÑ…ÑÌì(€‘¥ÍÁ±…äèÉ¥ì(€É¥µÑ•µÁ±…Ñ”µ½±Õµ¹ÌèÉ•Á•…Ð Ì°€Å™È¤ì(€µ…É¥¸µÑ½Àè€ÈÑÁàì(€Á…‘‘¥¹œµÑ½Àè€ÈÁÁàì(€‰½É‘•ÈµÑ½Àè€ÅÁàÍ½±¥É‰„ ÈÐÐ°€ÈÐÄ°€ÈÌÐ°€À¸Ä¤ì(€Ñ•áÐµ…±¥¸è•¹Ñ•Èì)ô((¹ÍÑ…ÑÌ€ø‘¥Ø€¬‘¥Øì(€‰½É‘•Èµ±•™Ðè€ÅÁàÍ½±¥É‰„ ÈÐÐ°€ÈÐÄ°€ÈÌÐ°€À¸Ä¤ì)ô((¹ÍÑ…ÑÌÍÑÉ½¹œ°(¹ÍÑ…ÑÌÍÁ…¸ì(€‘¥ÍÁ±…äè‰±½¬ì)ô((¹ÍÑ…ÑÌÍÑÉ½¹œì(€µ…É¥¸µ‰½ÑÑ½´è€ÑÁàì(€™½¹ÐµÍ¥é”è€Ä¸ÔÕÉ•´ì)ô((¹ÍÑ…ÑÌÍÁ…¸ì(€½±½Èè€ŒäÈäÕ„Äì(€™½¹ÐµÍ¥é”è€À¸ØÙÉ•´ì)ô((¹ÁÉ•±½…‘•Èì(€Á½Í¥Ñ¥½¸è™¥á•ì(€¥¹Í•Ðè€Àì(€èµ¥¹‘•àè€ÄÀÀì(€‘¥ÍÁ±…äèÉ¥ì(€Á±…”µ¥Ñ•µÌè•¹Ñ•Èì(€½Ù•É™±½Üè¡¥‘‘•¸ì(€½±½ÈèÙ…È ´µ¥¹¬¤ì(€‰…­É½Õ¹è(€€€É…‘¥…°µÉ…‘¥•¹Ð¡¥É±”…Ð€ÔÌ”€ÔÈ”°É‰„ ÄÈÜ°€ÈÄÜ°€ÈÀÜ°€À¸ÀàÔ¤°ÑÉ…¹ÍÁ…É•¹Ð€ÈÉÉ•´¤°(€€€±¥¹•…ÈµÉ…‘¥•¹Ð ÄÔÕ‘•œ°É‰„ ÄÜ°€ÈÐ°€ÌÄ°€À¸ÌÈ¤°ÑÉ…¹ÍÁ…É•¹Ð€ÐÈ”¤°(€€€Ù…È ´µ½‰Í¥‘¥…¸¤ì(€±¥ÀµÁ…Ñ èÁ½±å½¸ À€À°€ÄÀÀ”€À°€ÄÀÀ”€ÄÀÀ”°€À€ÄÀÀ”¤ì(€ÑÉ…¹Í¥Ñ¥½¸è±¥ÀµÁ…Ñ €ÜØÁµÌÕ‰¥Œµ‰•é¥•È À¸ÜØ°€À°€À¸ÈÐ°€Ä¤°Ù¥Í¥‰¥±¥Ñä€ÁÌ€ÜØÁµÌì)ô((¹ÁÉ•±½…‘•È¹¥Ìµ±•…Ù¥¹œì(€Ù¥Í¥‰¥±¥Ñäè¡¥‘‘•¸ì(€±¥ÀµÁ…Ñ èÁ½±å½¸ À€À°€ÄÀÀ”€À°€ÄÀÀ”€À°€À€ÄØ”¤ì)ô((¹ÁÉ•±½…‘•Èèé‰•™½É”°(¹ÁÉ•±½…‘•Èèé…™Ñ•Èì(€Á½Í¥Ñ¥½¸è…‰Í½±ÕÑ”ì(€¥¹Í•Ðè€Àì(€½¹Ñ•¹Ðè€ˆˆì(€Á½¥¹Ñ•Èµ•Ù•¹ÑÌè¹½¹”ì)ô((¹ÁÉ•±½…‘•Èèé‰•™½É”ì(€‰…­É½Õ¹µ¥µ…”è(€€€±¥¹•…ÈµÉ…‘¥•¹Ð¡É‰„ ÈÐÐ°€ÈÐÄ°€ÈÌÐ°€À¸ÀÌÔ¤€ÅÁà°ÑÉ…¹ÍÁ…É•¹Ð€ÅÁà¤°(€€€±¥¹•…ÈµÉ…‘¥•¹Ð äÁ‘•œ°É‰„ ÈÐÐ°€ÈÐÄ°€ÈÌÐ°€À¸ÀÌÔ¤€ÅÁà°ÑÉ…¹ÍÁ…É•¹Ð€ÅÁà¤ì(€‰…­É½Õ¹µÍ¥é”è€ÜÉÁà€ÜÉÁàì(€µ…Í¬µ¥µ…”èÉ…‘¥…°µÉ…‘¥•¹Ð¡¥É±”…Ð•¹Ñ•È°€ŒÀÀÀ€À°ÑÉ…¹ÍÁ…É•¹Ð€Øà”¤ì(€½Á…¥Ñäè€À¸ÔÔì)ô((¹ÁÉ•±½…‘•Èèé…™Ñ•Èì(€‰…­É½Õ¹èÉ…‘¥…°µÉ…‘¥•¹Ð¡¥É±”…Ð€ÔÀ”€ÔÈ”°ÑÉ…¹ÍÁ…É•¹Ð€ÈÈ”°É‰„ È°€Ð°€Ü°€À¸ÜØ¤€ÄÀÀ”¤ì)ô((¹ÁÉ•±½…‘•Èµ‘•ÁÑ ì(€Á½Í¥Ñ¥½¸è…‰Í½±ÕÑ”ì(€¥¹Í•Ðè€Àì(€èµ¥¹‘•àè€Äì(€½Ù•É™±½Üè¡¥‘‘•¸ì(€Á½¥¹Ñ•Èµ•Ù•¹ÑÌè¹½¹”ì)ô((¹ÁÉ•±½…‘•Èµ‘•ÁÑ ¤ì(€Á½Í¥Ñ¥½¸è…‰Í½±ÕÑ”ì(€±•™Ðè€ÔÀ”ì(€Ý¥‘Ñ è€ÅÁàì(€¡•¥¡Ðè€ÜÉÙ ì(€‰…­É½Õ¹è±¥¹•…ÈµÉ…‘¥•¹Ð¡ÑÉ…¹ÍÁ…É•¹Ð°É‰„ ÄÈÜ°€ÈÄÜ°€ÈÀÜ°€À¸È¤°ÑÉ…¹ÍÁ…É•¹Ð¤ì(€ÑÉ…¹Í™½É´µ½É¥¥¸è€ÔÀ”€ÄÀÀ”ì)ô((¹ÁÉ•±½…‘•Èµ‘•ÁÑ ¤é¹Ñ µ¡¥± Ä¤ì(€Ñ½Àè€´Èà”ì(€ÑÉ…¹Í™½É´èÉ½Ñ…Ñ” ÌÑ‘•œ¤ì)ô((¹ÁÉ•±½…‘•Èµ‘•ÁÑ ¤é¹Ñ µ¡¥± È¤ì(€‰½ÑÑ½´è€´Èà”ì(€ÑÉ…¹Í™½É´èÉ½Ñ…Ñ” Üá‘•œ¤ì)ô((¹ÁÉ•±½…‘•Èµ‘•ÁÑ ¤é¹Ñ µ¡¥± Ì¤ì(€Ñ½Àè€´ÈÐ”ì(€ÑÉ…¹Í™½É´èÉ½Ñ…Ñ” ´ÔÉ‘•œ¤ì)ô((¹ÁÉ•±½…‘•Èµµ•Ñ„ì(€Á½Í¥Ñ¥½¸è…‰Í½±ÕÑ”ì(€Ñ½Àè€ÈÑÁàì(€É¥¡Ðè€ÈáÁàì(€±•™Ðè€ÈáÁàì(€èµ¥¹‘•àè€Ôì(€‘¥ÍÁ±…äè™±•àì(€©ÕÍÑ¥™äµ½¹Ñ•¹ÐèÍÁ…”µ‰•ÑÝ••¸ì(€½±½Èè€ŒäÈäÕ„Äì(€™½¹Ðµ™…µ¥±äèÕ¤µµ½¹½ÍÁ…”°M5½¹¼µI•Õ±…È°½¹Í½±…Ì°µ½¹½ÍÁ…”ì(€™½¹ÐµÍ¥é”è€À¸ØÑÉ•´ì(€±•ÑÑ•ÈµÍÁ…¥¹œè€À¸ÄÉ•´ì)ô((¹ÁÉ•±½…‘•Èµ½Áäì(€Á½Í¥Ñ¥½¸è…‰Í½±ÕÑ”ì(€‰½ÑÑ½´è€ÄÀÍÁàì(€±•™Ðè€ÈáÁàì(€èµ¥¹‘•àè€Ôì(€‘¥ÍÁ±…äèÉ¥ì(€…Àè€ÝÁàì)ô((¹ÁÉ•±½…‘•Èµ½ÁäÍÁ…¸ì(€½±½Èè€ŒÝ™……„Ôì(€™½¹Ðµ™…µ¥±äèÕ¤µµ½¹½ÍÁ…”°M5½¹¼µI•Õ±…È°½¹Í½±…Ì°µ½¹½ÍÁ…”ì(€™½¹ÐµÍ¥é”è€À¸ÔÙÉ•´ì(€±•ÑÑ•ÈµÍÁ…¥¹œè€À¸ÄÙ•´ì)ô((¹ÁÉ•±½…‘•Èµ½Áäˆì(€½±½Èè€åáÌì(€™½¹ÐµÍ¥é”è±…µÀ À¸ÜáÉ•´°€Ä¸ÉÙÜ°€ÅÉ•´¤ì(€™½¹ÐµÝ•¥¡Ðè€ÐàÀì(€±¥¹”µ¡•¥¡Ðè€Ä¸ÔÔì(€±•ÑÑ•ÈµÍÁ…¥¹œè€À¸ÀÍ•´ì)ô((¹ÁÉ•±½…‘•Èµµ…É¬ì(€Á½Í¥Ñ¥½¸èÉ•±…Ñ¥Ù”ì(€èµ¥¹‘•àè€Èì(€‘¥ÍÁ±…äè™±•àì(€…Àè€À¸ÀÉ•´ì(€™½¹ÐµÍ¥é”è±…µÀ ÝÉ•´°€ÈÕÙÜ°€ÈÍÉ•´¤ì(€™½¹ÐµÝ•¥¡Ðè€àÔÀì(€±¥¹”µ¡•¥¡Ðè€À¸ÜÈì(€±•ÑÑ•ÈµÍÁ…¥¹œè€´À¸ÄÅ•´ì(€Á•ÉÍÁ•Ñ¥Ù”è€äÀÁÁàì)ô((¹ÁÉ•±½…‘•Èµµ…É¬ÍÁ…¸ì(€‘¥ÍÁ±…äè‰±½¬ì(€½±½Èè€•••”Ôì(€Ñ•áÐµÍ¡…‘½Üè€À€À€ÜÁÁàÉ‰„ ÄÈÜ°€ÈÄÜ°€ÈÀÜ°€À¸Àä¤ì(€Ý¥±°µ¡…¹”èÑÉ…¹Í™½É´°½Á…¥Ñä°™¥±Ñ•Èì)ô((¹ÁÉ•±½…‘•Èµµ…É¬ÍÁ…¸é¹Ñ µ¡¥± È¤ì(€½±½ÈèÉ‰„ ÈÌà°€ÈÌØ°€ÈÈä°€À¸ÀÌÔ¤ì(€€µÝ•‰­¥ÐµÑ•áÐµÍÑÉ½­”è€ÅÁàÉ‰„ ÈÌà°€ÈÌØ°€ÈÈä°€À¸àÐ¤ì)ô((¹¥¹ÑÉ¼µÍ½¹…Èì(€Á½Í¥Ñ¥½¸è…‰Í½±ÕÑ”ì(€Ñ½Àè€ÔÀ”ì(€±•™Ðè€ÔÀ”ì(€èµ¥¹‘•àè€Äì(€Ý¥‘Ñ èµ¥¸ ÐÑÙÜ°€ÔÐÁÁà¤ì(€…ÍÁ•ÐµÉ…Ñ¥¼è€Äì(€ÑÉ…¹Í™½É´èÑÉ…¹Í±…Ñ” ´ÔÀ”°€´ÔÀ”¤ì)ô((¹¥¹ÑÉ¼µÍ½¹…È¤ì(€Á½Í¥Ñ¥½¸è…‰Í½±ÕÑ”ì(€¥¹Í•Ðè€Àì(€‰½É‘•Èè€ÅÁàÍ½±¥É‰„ ÄÈÜ°€ÈÄÜ°€ÈÀÜ°€À¸ÄÌ¤ì(€‰½É‘•ÈµÉ…‘¥ÕÌè€ÔÀ”ì(€½Á…¥Ñäè€Àì)ô((¹¥¹ÑÉ¼µÍ½¹…È¤é¹Ñ µ¡¥± È¤ì(€¥¹Í•Ðè€Äà”ì)ô((¹¥¹ÑÉ¼µÍ½¹…È¤é¹Ñ µ¡¥± Ì¤ì(€¥¹Í•Ðè€ÌØ”ì)ô((¹¥¹ÑÉ¼µ™¥Í ì(€Á½Í¥Ñ¥½¸è…‰Í½±ÕÑ”ì(€Ñ½Àè€ÔÀ”ì(€±•™Ðè€´ÈÈÁÁàì(€èµ¥¹‘•àè€Ðì(€Ý¥‘Ñ è€ÈÀáÁàì(€¡•¥¡Ðè€äáÁàì(€½Á…¥Ñäè€Àì(€™¥±Ñ•Èè‘É½ÀµÍ¡…‘½Ü À€À€ÌÑÁàÉ‰„ ÄÈÜ°€ÈÄÜ°€ÈÀÜ°€À¸Èà¤¤ì(€ÑÉ…¹Í™½É´èÑÉ…¹Í±…Ñ•d ´ÔÀ”¤ì)ô((¹¥¹ÑÉ¼µ™¥Í ¤ì(€Á½Í¥Ñ¥½¸è…‰Í½±ÕÑ”ì(€Ñ½Àè€áÁàì(€É¥¡Ðè€Àì(€Ý¥‘Ñ è€ÄÔÅÁàì(€¡•¥¡Ðè€àÉÁàì(€‰½É‘•Èè€ÅÁàÍ½±¥É‰„ ÄÈÜ°€ÈÄÜ°€ÈÀÜ°€À¸àÈ¤ì(€±¥ÀµÁ…Ñ èÁ½±å½¸ À€ÔÀ”°€ÈÀ”€à”°€ÜÈ”€À°€ÄÀÀ”€ÔÀ”°€ÜÈ”€ÄÀÀ”°€ÈÀ”€äÈ”¤ì(€‰…­É½Õ¹è(€€€±¥¹•…ÈµÉ…‘¥•¹Ð ÐÉ‘•œ°ÑÉ…¹ÍÁ…É•¹Ð€Ðà”°É‰„ ÈÐÐ°€ÈÐÄ°€ÈÌÐ°€À¸ÈÐ¤€Ðä”°ÑÉ…¹ÍÁ…É•¹Ð€ÔÄ”¤°(€€€±¥¹•…ÈµÉ…‘¥•¹Ð ÄÌÕ‘•œ°É‰„ ÄÈÜ°€ÈÄÜ°€ÈÀÜ°€À¸Ä¤°É‰„ ÄÐÔ°€ÄÌØ°€ÈÄÔ°€À¸È¤¤ì)ô((¹¥¹ÑÉ¼µ™¥Í ˆì(€Á½Í¥Ñ¥½¸è…‰Í½±ÕÑ”ì(€Ñ½Àè€ÄÁÁàì(€±•™Ðè€Àì(€Ý¥‘Ñ è€ÜáÁàì(€¡•¥¡Ðè€ÜÙÁàì(€‰½É‘•Èè€ÅÁàÍ½±¥É‰„ ÄÐÄ°€ÄÈÔ°€ÈÔÔ°€À¸Ü¤ì(€±¥ÀµÁ…Ñ èÁ½±å½¸ À€À°€ÄÀÀ”€ÔÀ”°€À€ÄÀÀ”°€ÈØ”€ÔÀ”¤ì(€‰…­É½Õ¹èÉ‰„ ÄÐÄ°€ÄÈÔ°€ÈÔÔ°€À¸ÄÄ¤ì)ô((¹¥¹ÑÉ¼µ™¥Í •´ì(€Á½Í¥Ñ¥½¸è…‰Í½±ÕÑ”ì(€É¥¡Ðè€ÌÕÁàì(€‰½ÑÑ½´è€´åÁàì(€Ý¥‘Ñ è€ÜÁÁàì(€¡•¥¡Ðè€ÈáÁàì(€‰½É‘•ÈµÑ½Àè€ÅÁàÍ½±¥É‰„ ÈÐÐ°€ÈÐÄ°€ÈÌÐ°€À¸ÐÈ¤ì(€ÑÉ…¹Í™½É´èÍ­•Ý` ´ÈÉ‘•œ¤ì)ô((¹¥¹ÑÉ¼µ™¥Í ÍÁ…¸ì(€Á½Í¥Ñ¥½¸è…‰Í½±ÕÑ”ì(€Ñ½Àè€ÐÍÁàì(€É¥¡Ðè€ÈÑÁàì(€Ý¥‘Ñ è€ÕÁàì(€¡•¥¡Ðè€ÕÁàì(€‰½É‘•ÈµÉ…‘¥ÕÌè€ÔÀ”ì(€‰…­É½Õ¹è€˜Ñ˜Å•„ì(€‰½àµÍ¡…‘½Üè€À€À€ÄÅÁàÉ‰„ ÄÈÜ°€ÈÄÜ°€ÈÀÜ°€À¸ä¤ì)ô((¹¥¹ÑÉ¼µ™¥Í èé‰•™½É”°(¹¥¹ÑÉ¼µ™¥Í èé…™Ñ•Èì(€Á½Í¥Ñ¥½¸è…‰Í½±ÕÑ”ì(€Ñ½Àè€Ðà”ì(€É¥¡Ðè€àÐ”ì(€Ý¥‘Ñ è€ÄàÁÁàì(€¡•¥¡Ðè€ÅÁàì(€‰…­É½Õ¹è±¥¹•…ÈµÉ…‘¥•¹Ð äÁ‘•œ°ÑÉ…¹ÍÁ…É•¹Ð°É‰„ ÄÈÜ°€ÈÄÜ°€ÈÀÜ°€À¸ÐÈ¤¤ì(€½¹Ñ•¹Ðè€ˆˆì)ô((¹¥¹ÑÉ¼µ™¥Í èé…™Ñ•Èì(€Ñ½Àè€ØÈ”ì(€É¥¡Ðè€àà”ì(€Ý¥‘Ñ è€ÄÈÁÁàì(€½Á…¥Ñäè€À¸ÔÔì)ô((¹¥¹ÑÉ¼µÍ…¸ì(€Á½Í¥Ñ¥½¸è…‰Í½±ÕÑ”ì(€Ñ½Àè€ÔÀ”ì(€É¥¡Ðè€Àì(€±•™Ðè€Àì(€èµ¥¹‘•àè€Ìì(€¡•¥¡Ðè€ÅÁàì(€ÑÉ…¹Í™½É´èÍ…±•` À¤ì(€ÑÉ…¹Í™½É´µ½É¥¥¸è±•™Ðì)ô((¹¥¹ÑÉ¼µÍ…¸¤ì(€‘¥ÍÁ±…äè‰±½¬ì(€Ý¥‘Ñ è€ÄÀÀ”ì(€¡•¥¡Ðè€ÄÀÀ”ì(€‰…­É½Õ¹è±¥¹•…ÈµÉ…‘¥•¹Ð äÁ‘•œ°ÑÉ…¹ÍÁ…É•¹Ð€È”°É‰„ ÄÈÜ°€ÈÄÜ°€ÈÀÜ°€À¸àÈ¤€Ðà”°É‰„ ÈÐÐ°€ÈÐÄ°€ÈÌÐ°€À¸äÈ¤€ÔÀ”°ÑÉ…¹ÍÁ…É•¹Ð€äà”¤ì(€‰½àµÍ¡…‘½Üè€À€À€ÈÉÁàÉ‰„ ÄÈÜ°€ÈÄÜ°€ÈÀÜ°€À¸ÈØ¤ì)ô((¹ÁÉ•±½…‘•ÈµÑÉ…¬ì(€Á½Í¥Ñ¥½¸è…‰Í½±ÕÑ”ì(€É¥¡Ðè€ÈáÁàì(€‰½ÑÑ½´è€ÜÁÁàì(€±•™Ðè€ÈáÁàì(€èµ¥¹‘•àè€Ôì(€¡•¥¡Ðè€ÅÁàì(€½Ù•É™±½Üè¡¥‘‘•¸ì(€‰…­É½Õ¹èÉ‰„ ÈÐÐ°€ÈÐÄ°€ÈÌÐ°€À¸ÄÐ¤ì)ô((¹ÁÉ•±½…‘•ÈµÑÉ…¬¤ì(€‘¥ÍÁ±…äè‰±½¬ì(€Ý¥‘Ñ è€Àì(€¡•¥¡Ðè€ÄÀÀ”ì(€‰…­É½Õ¹è±¥¹•…ÈµÉ…‘¥•¹Ð äÁ‘•œ°Ù…È ´µå…¸¤°Ù…È ´µÙ¥½±•Ð¤¤ì(€‰½àµÍ¡…‘½Üè€À€À€ÄÙÁàÉ‰„ ÄÀÄ°€ÈÐÄ°€ÈÈÔ°€À¸ÔÔ¤ì(€ÑÉ…¹Í¥Ñ¥½¸èÝ¥‘Ñ €ÈÐÁµÌ•…Í”µ½ÕÐì)ô((¹ÁÉ•±½…‘•È€øÀì(€Á½Í¥Ñ¥½¸è…‰Í½±ÕÑ”ì(€‰½ÑÑ½´è€ÌÑÁàì(€±•™Ðè€ÈáÁàì(€èµ¥¹‘•àè€Ôì(€µ…É¥¸è€Àì(€½±½Èè€Œå„å‘„äì(€™½¹ÐµÍ¥é”è€À¸ØÝÉ•´ì)ô((Í­¥Àµ¥¹ÑÉ¼ì(€Á½Í¥Ñ¥½¸è…‰Í½±ÕÑ”ì(€É¥¡Ðè€ÈÑÁàì(€‰½ÑÑ½´è€ÈÍÁàì(€èµ¥¹‘•àè€Øì(€µ¥¸µ¡•¥¡Ðè€ÐÑÁàì(€Á…‘‘¥¹œè€À€ÄÕÁàì(€‰½É‘•Èè€ÅÁàÍ½±¥Ù…È ´µ±¥¹”¤ì(€‰½É‘•ÈµÉ…‘¥ÕÌè€ääåÁàì(€½±½Èè€ÍÍ‘„ì(€‰…­É½Õ¹èÑÉ…¹ÍÁ…É•¹Ðì(€½Á…¥Ñäè€Àì(€ÑÉ…¹Í™½É´èÑÉ…¹Í±…Ñ•d áÁà¤ì(€ÑÉ…¹Í¥Ñ¥½¸è½Á…¥Ñä€ÈÀÁµÌ•…Í”°ÑÉ…¹Í™½É´€ÈÀÁµÌ•…Í”°‰…­É½Õ¹µ½±½È€ÄØÁµÌ•…Í”ì(€Á½¥¹Ñ•Èµ•Ù•¹ÑÌè¹½¹”ì)ô((¹ÁÉ•±½…‘•È¹…¸µÍ­¥À€Í­¥Àµ¥¹ÑÉ¼ì(€½Á…¥Ñäè€Äì(€ÑÉ…¹Í™½É´èÑÉ…¹Í±…Ñ•d À¤ì(€Á½¥¹Ñ•Èµ•Ù•¹ÑÌè…ÕÑ¼ì)ô()‰½‘ä¹¥Ìµ‰½½Ñ¥¹œm‘…Ñ„µ¥¹ÑÉ¼µ¥Ñ•µtì(€½Á…¥Ñäè€Àì(€ÑÉ…¹Í™½É´èÑÉ…¹Í±…Ñ•d ÄÙÁà¤ì)ô()‰½‘ä¹¥¹ÑÉ¼µ½µÁ±•Ñ”m‘…Ñ„µ¥¹ÑÉ¼µ¥Ñ•µtì(€½Á…¥Ñäè€Äì(€ÑÉ…¹Í™½É´è¹½¹”ì(€ÑÉ…¹Í¥Ñ¥½¸è½Á…¥Ñä€ÔÈÁµÌÙ…È ´µ•…Í”µ½ÕÐ¤°ÑÉ…¹Í™½É´€ØØÁµÌÙ…È ´µ•…Í”µ½ÕÐ¤ì)ô()‰½‘ä¹¥¹ÑÉ¼µ½µÁ±•Ñ”€¹½¹ÑÉ½°µÁ…¹•±m‘…Ñ„µ¥¹ÑÉ¼µ¥Ñ•µtì(€ÑÉ…¹Í¥Ñ¥½¸µ‘•±…äè€àÁµÌì)ô()‰½‘ä¹¥¹ÑÉ¼µ½µÁ±•Ñ”€¹…ÅÕ…É¥Õ´µ½±Õµ¹m‘…Ñ„µ¥¹ÑÉ¼µ¥Ñ•µtì(€ÑÉ…¹Í¥Ñ¥½¸µ‘•±…äè€ÄÜÁµÌì)ô()µ•‘¥„€¡µ…àµÝ¥‘Ñ è€äÔåÁà¤ì(€€¹Ñ½Á‰…Èì(€€€¡•¥¡Ðè€ØÁÁàì(€€€Á…‘‘¥¹œµ¥¹±¥¹”è€ÄÑÁàì(€ô((€€¹…ÁÀµµ…¥¸ì(€€€Á…‘‘¥¹œè€ØÑÁà€åÁàµ…à åÁà°•¹Ø¡Í…™”µ…É•„µ¥¹Í•Ðµ‰½ÑÑ½´¤¤ì(€ô((€€¹Ý½É­ÍÁ…”ì(€€€‘¥ÍÁ±…äèÉ¥ì(€€€É¥µÑ•µÁ±…Ñ”µÉ½ÝÌè…ÕÑ¼µ¥¹µ…à À°€Å™È¤ì(€€€…Àè€åÁàì(€ô((€€¹½¹ÑÉ½°µÁ…¹•°°(€€¹½¹ÑÉ½°µÁ…¹•±m‘…Ñ„µ½±±…ÁÍ•ô‰ÑÉÕ”‰tì(€€€Ý¥‘Ñ è€ÄÀÀ”ì(€€€¡•¥¡Ðè…ÕÑ¼ì(€€€µ…àµ¡•¥¡Ðèµ¥¸ ÌÔÙÁà°€ÐÉÍÙ ¤ì(€€€™±•àµ‰…Í¥Ìè…ÕÑ¼ì(€€€‰½É‘•ÈµÉ…‘¥ÕÌè€ÈÉÁàì(€€€ÑÉ…¹Í¥Ñ¥½¸èµ…àµ¡•¥¡Ð€ÔÈÁµÌÙ…È ´µ•…Í”µ½ÕÐ¤°‰½É‘•ÈµÉ…‘¥ÕÌ€ÌÈÁµÌ•…Í”ì(€ô((€€¹½¹ÑÉ½°µÁ…¹•±m‘…Ñ„µ½±±…ÁÍ•ô‰ÑÉÕ”‰t°(€€¹½¹ÑÉ½°µÁ…¹•±m‘…Ñ„µÙ¥•Üô‰ÍÁ•¥µ•¸‰tì(€€€µ…àµ¡•¥¡Ðè€ØÁÁàì(€ô((€€¹Á…¹•°µ¡•…ì(€€€µ¥¸µ¡•¥¡Ðè€ØÁÁàì(€€€Á…‘‘¥¹œè€ÙÁà€áÁà€ÙÁà€ÄÙÁàì(€€€‰½É‘•Èµ‰½ÑÑ½´µ½±½ÈèÑÉ…¹ÍÁ…É•¹Ðì(€ô((€€¹Í¥‘•‰…ÈµÑ½±”ì(€€€Ý¥‘Ñ è€ÐÙÁàì(€€€µ¥¸µ¡•¥¡Ðè€ÐÙÁàì(€ô((€€¹½¹ÑÉ½°µÁ…¹•±m‘…Ñ„µ½±±…ÁÍ•ô‰ÑÉÕ”‰t€¹Á…¹•°µ¡•…ì(€€€©ÕÍÑ¥™äµ½¹Ñ•¹ÐèÍÁ…”µ‰•ÑÝ••¸ì(€€€Á…‘‘¥¹œµ¥¹±¥¹”è€ÄÙÁà€áÁàì(€ô((€€¹½¹ÑÉ½°µÁ…¹•±m‘…Ñ„µ½±±…ÁÍ•ô‰ÑÉÕ”‰t€¹Á…¹•°µ¡•…‘¥¹œì(€€€Á½Í¥Ñ¥½¸èÍÑ…Ñ¥Œì(€€€½Á…¥Ñäè€Äì(€ô((€€¹Á…¹•°µ‰½‘äì(€€€¡•¥¡Ðè…ÕÑ¼ì(€€€µ…àµ¡•¥¡Ðè…±Œ¡µ¥¸ ÌÔÙÁà°€ÐÉÍÙ ¤€´€ØÁÁà¤ì(€€€Á…‘‘¥¹œè€ÄÁÁà€ÄÙÁà€ÄÕÁàì(€ô((€€¹½¹ÑÉ½°µÁ…¹•±m‘…Ñ„µ½±±…ÁÍ•ô‰ÑÉÕ”‰t€¹Á…¹•°µ‰½‘äì(€€€Ù¥Í¥‰¥±¥Ñäè¡¥‘‘•¸ì(€€€¡•¥¡Ðè€Àì(€€€Á…‘‘¥¹œµ‰±½¬è€Àì(€ô((€€¹½µÁ½Í”µÙ¥•Üì(€€€‘¥ÍÁ±…äèÉ¥ì(€€€É¥µÑ•µÁ±…Ñ”µ½±Õµ¹Ìèµ¥¹µ…à ÄàÁÁà°€À¸àÑ™È¤µ¥¹µ…à ÌÀÁÁà°€Ä¸ÐÕ™È¤ì(€€€É¥µÑ•µÁ±…Ñ”µÉ½ÝÌè…ÕÑ¼…ÕÑ¼ì(€€€…Àè€ÄÁÁà€ÄÙÁàì(€€€…±¥¸µ¥Ñ•µÌèÍÑ…ÉÐì(€ô((€€¹¡•É¼µ½Áäì(€€€É¥µÉ½Üè€Ä€¼ÍÁ…¸€Èì(€€€Á…‘‘¥¹œè€ÑÁà€À€Àì(€ô((€€¹¡•É¼µ½Áä Äì(€€€™½¹ÐµÍ¥é”è±…µÀ È¸ÌÕÉ•´°€Ø¸ÍÙÜ°€Ì¸ÍÉ•´¤ì(€ô((€€¹¡•É¼µ½Áä€øÀé±…ÍÐµ¡¥±ì(€€€µ…É¥¸µÑ½Àè€ÄÉÁàì(€€€™½¹ÐµÍ¥é”è€À¸ÜÝÉ•´ì(€ô((€€¹½µÁ½Í•Èì(€€€É¥µÑ•µÁ±…Ñ”µ½±Õµ¹Ìèµ¥¹µ…à À°€Å™È¤…ÕÑ¼ì(€€€…Àè€ÙÁà€áÁàì(€€€Á…‘‘¥¹œè€ÄÁÁàì(€ô((€€¹½µÁ½Í•È€ø±…‰•°°(€€¹½µÁ½Í•Èµ™¥•±°(€€¹ÕÉ°µ¡¥¹Ð°(€€¹¥¹ÁÕÐµ•ÉÉ½È°(€€¹Ñ•áÐµ‰ÕÑÑ½¸ì(€€€É¥µ½±Õµ¸è€Äì(€ô((€€¹½µÁ½Í•È€ø±…‰•°ì(€€€‘¥ÍÁ±…äè¹½¹”ì(€ô((€€¹½µÁ½Í•Èµ™¥•±ì(€€€µ¥¸µ¡•¥¡Ðè€ÐáÁàì(€ô((€€¹ÁÉ¥µ…Éäµ‰ÕÑÑ½¸ì(€€€É¥µ½±Õµ¸è€Èì(€€€É¥µÉ½Üè€Ä€¼ÍÁ…¸€Ìì(€€€…±¥¸µÍ•±˜èÍÑÉ•Ñ ì(€€€µ¥¸µÝ¥‘Ñ è€ÄÄÁÁàì(€ô((€€¹ÕÉ°µ¡¥¹Ð°(€€¹¥¹ÁÕÐµ•ÉÉ½Èì(€€€‘¥ÍÁ±…äè¹½¹”ì(€ô((€€¹Ñ•áÐµ‰ÕÑÑ½¸ì(€€€©ÕÍÑ¥™äµÍ•±˜èÍÑ…ÉÐì(€€€µ¥¸µ¡•¥¡Ðè€ÐÑÁàì(€ô((€€¹ÍÑ…”µ…Ñ¥½¹Ìì(€€€É¥µ½±Õµ¸è€Èì(€€€µ…É¥¸µÑ½Àè€Àì(€ô((€€¹Á…¹•°µ™••‘‰…¬ì(€€€‘¥ÍÁ±…äè¹½¹”ì(€ô((€€¹…ÅÕ…É¥Õ´µ½±Õµ¸ì(€€€É¥µÑ•µÁ±…Ñ”µÉ½ÝÌèµ¥¹µ…à À°€Å™È¤€ØÑÁàì(€€€…Àè€áÁàì(€ô((€€¹…ÅÕ…É¥Õ´µÁ…¹•°ì(€€€‰½É‘•ÈµÉ…‘¥ÕÌè€ÈÑÁàì(€ô((€€¹É•Í¥‘•¹Ðµ‘½¬ì(€€€É¥µÑ•µÁ±…Ñ”µ½±Õµ¹Ìè€ÄÔÑÁàµ¥¹µ…à À°€Å™È¤ì(€€€Á…‘‘¥¹œµ±•™Ðè€ÄÍÁàì(€€€‰½É‘•ÈµÉ…‘¥ÕÌè€ÄáÁàì(€ô((€€‘É…œµ¡•±Àì(€€€‘¥ÍÁ±…äè¹½¹”ì(€ô((€€¹ÍÁ•¥µ•¸µÙ¥•Üì(€€€Á½Í¥Ñ¥½¸è™¥á•ì(€€€É¥¡Ðè€áÁàì(€€€‰½ÑÑ½´èµ…à áÁà°•¹Ø¡Í…™”µ…É•„µ¥¹Í•Ðµ‰½ÑÑ½´¤¤ì(€€€±•™Ðè€áÁàì(€€€èµ¥¹‘•àè€ØÀì(€€€‘¥ÍÁ±…äè¹½¹”ì(€€€µ…àµ¡•¥¡Ðè€ÔÁÍÙ ì(€€€µ¥¸µ¡•¥¡Ðè€Àì(€€€½Ù•É™±½Üµäè…ÕÑ¼ì(€€€Á…‘‘¥¹œè€ÈÉÁà€ÈÁÁà€ÈÁÁàì(€€€‰½É‘•Èè€ÅÁàÍ½±¥É‰„ ÈÐÐ°€ÈÐÄ°€ÈÌÐ°€À¸ÄÜ¤ì(€€€‰½É‘•ÈµÉ…‘¥ÕÌè€ÈÙÁàì(€€€‰…­É½Õ¹è(€€€€€É…‘¥…°µÉ…‘¥•¹Ð¡¥É±”…Ð€àÈ”€Ð”°É‰„ ÄÐÄ°€ÄÈÔ°€ÈÔÔ°€À¸Äà¤°ÑÉ…¹ÍÁ…É•¹Ð€ÄáÉ•´¤°(€€€€€É‰„ Ü°€ÄÀ°€ÄÜ°€À¸äÜ¤ì(€€€‰½àµÍ¡…‘½Üè€À€´ÈáÁà€äÁÁàÉ‰„ À°€À°€À°€À¸ÐØ¤ì(€ô((€€¹½¹ÑÉ½°µÁ…¹•±m‘…Ñ„µÙ¥•Üô‰ÍÁ•¥µ•¸‰t€¹ÍÁ•¥µ•¸µÙ¥•Üì(€€€‘¥ÍÁ±…äè‰±½¬ì(€ô((€€¹Í¡••Ðµ¡…¹‘±”ì(€€€Á½Í¥Ñ¥½¸è…‰Í½±ÕÑ”ì(€€€Ñ½Àè€ÝÁàì(€€€±•™Ðè€ÔÀ”ì(€€€‘¥ÍÁ±…äè‰±½¬ì(€€€Ý¥‘Ñ è€ÌáÁàì(€€€¡•¥¡Ðè€ÑÁàì(€€€‰½É‘•ÈµÉ…‘¥ÕÌè€ääåÁàì(€€€‰…­É½Õ¹èÉ‰„ ÈÐÐ°€ÈÐÄ°€ÈÌÐ°€À¸ÈÐ¤ì(€€€ÑÉ…¹Í™½É´èÑÉ…¹Í±…Ñ•` ´ÔÀ”¤ì(€ô((€€¹ÍÁ•¥µ•¸µÙ¥ÍÕ…°ì(€€€™±½…Ðè±•™Ðì(€€€Ý¥‘Ñ è€ÐÈ”ì(€€€µ¥¸µ¡•¥¡Ðè€ÄÐÉÁàì(€€€µ…É¥¸è€ÄÙÁà€ÄÝÁà€ÄÁÁà€Àì(€ô((€€¹ÍÁ•¥µ•¸µÙ¥•Ü Èì(€€€µ…É¥¸µ‰½ÑÑ½´è€ÄÍÁàì(€€€™½¹ÐµÍ¥é”è€Ä¸áÉ•´ì(€ô((€€¹™¥•±‘Ì‘¥Øì(€€€Á…‘‘¥¹œè€åÁà€Àì(€ô)ô()µ•‘¥„€¡µ…àµÝ¥‘Ñ è€ØÈÁÁà¤ì(€€¹±¥Ù”µ½Õ¹Ðì(€€€‘¥ÍÁ±…äè¹½¹”ì(€ô((€€¹Ñ½Á‰…Èµ…Ñ¥½¹Ìì(€€€…Àè€ÝÁàì(€ô((€€¹ÅÕ¥•Ðµ‰ÕÑÑ½¸ì(€€€µ¥¸µ¡•¥¡Ðè€ÐÑÁàì(€ô((€€¹½¹ÑÉ½°µÁ…¹•°°(€€¹½¹ÑÉ½°µÁ…¹•±m‘…Ñ„µ½±±…ÁÍ•ô‰ÑÉÕ”‰tì(€€€µ…àµ¡•¥¡Ðèµ¥¸ ÌÐÙÁà°€ÐÍÍÙ ¤ì(€ô((€€¹Á…¹•°µ‰½‘äì(€€€µ…àµ¡•¥¡Ðè…±Œ¡µ¥¸ ÌÐÙÁà°€ÐÍÍÙ ¤€´€ØÁÁà¤ì(€€€Á…‘‘¥¹œè€åÁà€ÄÉÁà€ÄÍÁàì(€ô((€€¹½µÁ½Í”µÙ¥•Üì(€€€‘¥ÍÁ±…äè‰±½¬ì(€ô((€€¹¡•É¼µ½Áäì(€€€‘¥ÍÁ±…äè™±•àì(€€€…±¥¸µ¥Ñ•µÌè•¹ì(€€€©ÕÍÑ¥™äµ½¹Ñ•¹ÐèÍÁ…”µ‰•ÑÝ••¸ì(€€€…Àè€ÄÑÁàì(€€€Á…‘‘¥¹œè€ÅÁà€ÉÁà€ÄÅÁàì(€ô((€€¹¡•É¼µ½Áä€¹•å•‰É½Üì(€€€‘¥ÍÁ±…äè¹½¹”ì(€ô((€€¹¡•É¼µ½Áä Äì(€€€™±•àè€À€À…ÕÑ¼ì(€€€™½¹ÐµÍ¥é”è±…µÀ ÉÉ•´°€åÙÜ°€È¸ÝÉ•´¤ì(€ô((€€¹¡•É¼µ½Áä€øÀé±…ÍÐµ¡¥±ì(€€€µ…àµÝ¥‘Ñ è€ÄØÁÁàì(€€€µ…É¥¸è€À€À€ÉÁàì(€€€™½¹ÐµÍ¥é”è€À¸ØÝÉ•´ì(€€€±¥¹”µ¡•¥¡Ðè€Ä¸Ðàì(€ô((€€¹½µÁ½Í•Èì(€€€‘¥ÍÁ±…äèÉ¥ì(€€€É¥µÑ•µÁ±…Ñ”µ½±Õµ¹Ìèµ¥¹µ…à À°€Å™È¤€ÔÉÁàì(€€€Á…‘‘¥¹œè€áÁàì(€ô((€€¹½µÁ½Í•Èµ™¥•±ì(€€€µ¥¸µ¡•¥¡Ðè€ÐáÁàì(€€€Á…‘‘¥¹œµ¥¹±¥¹”è€åÁàì(€ô((€€¹½µÁ½Í•È¥¹ÁÕÐì(€€€¡•¥¡Ðè€ÐÙÁàì(€€€™½¹ÐµÍ¥é”è€À¸ÜÝÉ•´ì(€ô((€€¹ÁÉ¥µ…Éäµ‰ÕÑÑ½¸ì(€€€É¥µÉ½Üè€Äì(€€€µ¥¸µÝ¥‘Ñ è€ÔÉÁàì(€€€µ¥¸µ¡•¥¡Ðè€ÐáÁàì(€€€Á…‘‘¥¹œè€À€ÄÝÁàì(€ô((€€¹ÁÉ¥µ…Éäµ‰ÕÑÑ½¸ÍÁ…¸é™¥ÉÍÐµ¡¥±ì(€€€‘¥ÍÁ±…äè¹½¹”ì(€ô((€€¹Ñ•áÐµ‰ÕÑÑ½¸ì(€€€É¥µ½±Õµ¸è€Ä€¼€´Äì(€€€©ÕÍÑ¥™äµÍ•±˜è•¹ì(€€€µ¥¸µ¡•¥¡Ðè€ÐÑÁàì(€ô((€€¹ÍÑ…”µ…Ñ¥½¹Ìì(€€€‘¥ÍÁ±…äèÉ¥ì(€€€É¥µÑ•µÁ±…Ñ”µ½±Õµ¹Ìè€Å™È€Å™Èì(€€€µ…É¥¸µÑ½Àè€áÁàì(€ô((€€¹ÍÑ…”µ…Ñ¥½¹Ì‰ÕÑÑ½¸ì(€€€µ¥¸µ¡•¥¡Ðè€ÐÑÁàì(€ô((€€¹…ÅÕ…É¥Õ´µ½±Õµ¸ì(€€€É¥µÑ•µÁ±…Ñ”µÉ½ÝÌèµ¥¹µ…à À°€Å™È¤€ØÅÁàì(€ô((€€¹É•Í¥‘•¹Ðµ‘½¬ì(€€€É¥µÑ•µÁ±…Ñ”µ½±Õµ¹Ìè€ÜÙÁàµ¥¹µ…à À°€Å™È¤ì(€€€Á…‘‘¥¹œè€ÙÁà€ÝÁà€ÙÁà€ÄÅÁàì(€ô((€€¹‘½¬µµ•Ñ„€øÀé™¥ÉÍÐµ¡¥±ÍÁ…¸ì(€€€‘¥ÍÁ±…äè¹½¹”ì(€ô((€€¹‘½¬µµ•Ñ„€øÀé™¥ÉÍÐµ¡¥±ˆì(€€€µ…É¥¸µÑ½Àè€Àì(€ô((€€¹™¥Í µ¡¥Àì(€€€µ¥¸µ¡•¥¡Ðè€ÐÙÁàì(€€€Á…‘‘¥¹œµ¥¹±¥¹”è€ÄÅÁàì(€ô((€€¹ÍÁ•¥µ•¸µÙ¥•Üì(€€€Á…‘‘¥¹œè€ÈÉÁà€ÄÙÁà€ÄáÁàì(€ô((€€¹ÍÁ•¥µ•¸µÙ¥ÍÕ…°ì(€€€‘¥ÍÁ±…äè¹½¹”ì(€ô((€€¹•ÉÑ¥™¥…Ñ”µ­¥­•Èì(€€€µ…É¥¸µÑ½Àè€ÄáÁàì(€ô((€€¹™¥•±‘Ì‘¥Øì(€€€É¥µÑ•µÁ±…Ñ”µ½±Õµ¹Ìè€ÜáÁà€Å™Èì(€ô((€€¹‘É…Ý•Èµ…Ñ¥½¹Ìì(€€€É¥µÑ•µÁ±…Ñ”µ½±Õµ¹Ìè€Å™È€Å™Èì(€ô((€€¹‘É…Ý•Èµ…Ñ¥½¹Ì‰ÕÑÑ½¸ì(€€€Á…‘‘¥¹œµ¥¹±¥¹”è€ÄÁÁàì(€€€™½¹ÐµÍ¥é”è€À¸ÜÑÉ•´ì(€ô((€€¹…‰½ÕÐµ‘¥…±½œì(€€€Á…‘‘¥¹œè€ÈÁÁàì(€€€‰½É‘•ÈµÉ…‘¥ÕÌè€ÈÑÁàì(€ô((€€¹ÁÉ•±½…‘•Èµµ…É¬ì(€€€™½¹ÐµÍ¥é”è€ÌÑÙÜì(€ô((€€¹ÁÉ•±½…‘•Èµ½Áäì(€€€‰½ÑÑ½´è€ÄÀÙÁàì(€ô((€€¹¥¹ÑÉ¼µÍ½¹…Èì(€€€Ý¥‘Ñ è€ÜÙÙÜì(€ô((€€¹¥¹ÑÉ¼µ™¥Í ì(€€€Ý¥‘Ñ è€ÄÜÉÁàì(€€€¡•¥¡Ðè€àÉÁàì(€ô)ô()µ•‘¥„€¡µ…àµÝ¥‘Ñ è€ÌäÁÁà¤ì(€€¹¡•É¼µ½Áä€øÀé±…ÍÐµ¡¥±ì(€€€µ…àµÝ¥‘Ñ è€ÄÐÕÁàì(€ô((€€¹Á…¹•°µ¡•…‘¥¹œˆì(€€€™½¹ÐµÍ¥é”è€À¸ÜåÉ•´ì(€ô((€€¹‘É…Ý•Èµ…Ñ¥½¹Ìì(€€€É¥µÑ•µÁ±…Ñ”µ½±Õµ¹Ìè€Å™Èì(€ô)ô()µ•‘¥„€¡ÁÉ•™•ÉÌµÉ•‘Õ•µµ½Ñ¥½¸èÉ•‘Õ”¤ì(€€¨°(€€¨èé‰•™½É”°(€€¨èé…™Ñ•Èì(€€€ÍÉ½±°µ‰•¡…Ù¥½Èè…ÕÑ¼€…¥µÁ½ÉÑ…¹Ðì(€€€…¹¥µ…Ñ¥½¸µ‘ÕÉ…Ñ¥½¸è€À¸ÀÅµÌ€…¥µÁ½ÉÑ…¹Ðì(€€€…¹¥µ…Ñ¥½¸µ¥Ñ•É…Ñ¥½¸µ½Õ¹Ðè€Ä€…¥µÁ½ÉÑ…¹Ðì(€€€ÑÉ…¹Í¥Ñ¥½¸µ‘ÕÉ…Ñ¥½¸è€À¸ÀÅµÌ€…¥µÁ½ÉÑ…¹Ðì(€ô)ô

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#05070b" />
+    <meta
+      name="description"
+      content="输入任意 URL，把失效链接变成一条独一无二、可以互动的抽象玻璃鱼。"
+    />
+    <title>404 Aquarium｜可探索的链接深海</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="core.js" defer></script>
+    <script src="vendor/pixi.min.js" defer></script>
+    <script src="aquarium-scene.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body class="is-booting">
+    <a class="skip-link" href="#url-input">跳到链接输入框</a>
+
+    <div id="preloader" class="preloader" role="status" aria-live="polite">
+      <div class="preloader-depth" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="preloader-meta">
+        <span>ABYSSAL ARCHIVE / 404</span>
+        <span id="preloader-percent">000%</span>
+      </div>
+      <div class="preloader-copy" aria-hidden="true">
+        <span>LOST LINK RE-ENTRY</span>
+        <b>失效并非终点<br />只是另一种生命入口</b>
+      </div>
+      <div class="preloader-mark" aria-hidden="true">
+        <span>4</span><span>0</span><span>4</span>
+      </div>
+      <div class="intro-sonar" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="intro-fish" aria-hidden="true"><i></i><b></b><em></em><span></span></div>
+      <div class="intro-scan" aria-hidden="true"><i></i></div>
+      <div class="preloader-track" aria-hidden="true"><i id="preloader-progress"></i></div>
+      <p id="preloader-label">正在唤醒深海标本室</p>
+      <button id="skip-intro" type="button">跳过开屏</button>
+    </div>
+
+    <header class="topbar">
+      <a class="brand" href="#url-input" aria-label="404 Aquarium 首页">
+        <span>404</span> AQUARIUM
+      </a>
+      <div class="topbar-actions">
+        <p class="live-count"><i aria-hidden="true"></i><b id="header-count">0</b> RESIDENTS</p>
+        <button id="about-button" class="quiet-button" type="button">实验原理</button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <div class="workspace">
+        <aside
+          id="control-panel"
+          class="control-panel"
+          data-collapsed="false"
+          data-view="compose"
+          aria-label="水族箱控制台"
+          data-intro-item
+        >
+          <div class="panel-head">
+            <div class="panel-heading">
+              <span>CONTROL DECK</span>
+              <b>链接投放台</b>
+            </div>
+            <button
+              id="sidebar-toggle"
+              class="sidebar-toggle"
+              type="button"
+              aria-controls="panel-body"
+              aria-expanded="true"
+              aria-label="收起控制台"
+            >
+              <i aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div id="panel-body" class="panel-body">
+            <section class="compose-view" aria-labelledby="hero-title">
+              <div class="hero-copy">
+                <p class="eyebrow"><span>THE INTERNET AFTERLIFE</span><b>ARCHIVE 404</b></p>
+                <h1 id="hero-title"><span>失效链接，</span><em>继续游。</em></h1>
+                <p class="hero-description"><span>把一条无人抵达的 URL</span><strong>转译为仍在游动的数字标本。</strong></p>
+              </div>
+
+              <form id="url-form" class="composer">
+                <label for="url-input">输入一条失效链接</label>
+                <div class="composer-field">
+                  <span class="composer-arrow" aria-hidden="true">↳</span>
+                  <input
+                    id="url-input"
+                    name="url"
+                    type="text"
+                    inputmode="url"
+                    placeholder="example.com/forgotten-page"
+                    autocomplete="off"
+                    spellcheck="false"
+                    aria-describedby="url-hint url-error"
+                    aria-invalid="false"
+                  />
+                </div>
+                <p id="url-hint" class="url-hint">完全本地 · 不访问原网址</p>
+                <p id="url-error" class="input-error" role="alert" hidden></p>
+                <button class="primary-button" type="submit" aria-label="让链接重生">
+                  <span>让它重生</span><span aria-hidden="true">→</span>
+                </button>
+                <button id="random-button" class="text-button" type="button">没有链接？随机生成一条</button>
+              </form>
+
+              <div class="stage-actions">
+                <button id="rescue-button" class="secondary-button" type="button">随机打捞</button>
+                <button id="clear-button" class="secondary-button danger-button" type="button">全部放生</button>
+              </div>
+
+              <div class="panel-feedback">
+                <p id="message" aria-live="polite">正在校准水体折射……</p>
+                <p id="compatibility-note" class="compatibility-note" hidden>已启用兼容模式，核心玩法仍然可用。</p>
+              </div>
+            </section>
+
+            <section
+              id="specimen-drawer"
+              class="specimen-view"
+              aria-labelledby="certificate-title"
+              aria-hidden="true"
+              tabindex="-1"
+            >
+              <span class="sheet-handle" aria-hidden="true"></span>
+              <div class="drawer-top">
+                <span>SPECIMEN RECORD</span>
+                <button id="drawer-close" class="quiet-button" type="button" aria-label="关闭物种档案">返回投放台</button>
+              </div>
+              <div class="specimen-visual" aria-hidden="true">
+                <div id="mini-fish" class="mini-fish"><i></i><b></b><em></em></div>
+                <span id="certificate-number">№ --------</span>
+              </div>
+              <p class="certificate-kicker">INTERNET MARINE BIOLOGY LAB</p>
+              <h2 id="certificate-title">未命名物种</h2>
+              <dl class="fields">
+                <div><dt>原始栖息地</dt><dd id="fish-home">—</dd></div>
+                <div><dt>稀有度</dt><dd id="fish-rarity">—</dd></div>
+                <div><dt>性格</dt><dd id="fish-personality">—</dd></div>
+                <div><dt>临终留言</dt><dd id="fish-last-words">—</dd></div>
+              </dl>
+              <div class="drawer-actions">
+                <button id="share-button" class="share-button" type="button">复制分享链接</button>
+                <button id="release-button" class="release-button" type="button">放生这条鱼</button>
+              </div>
+            </section>
+          </div>
+        </aside>
+
+        <section class="aquarium-column" aria-label="水族箱区域" data-intro-item>
+          <section
+            id="aquarium-panel"
+            class="aquarium-panel"
+            role="region"
+            aria-label="可拖动的深海水族箱"
+            aria-describedby="drag-help"
+            tabindex="0"
+          >
+            <div id="scene-host" class="scene-host" aria-hidden="true"></div>
+            <div class="water-vignette" aria-hidden="true"></div>
+            <div class="aquarium-frame" aria-hidden="true"><i></i><b></b><em></em><span></span></div>
+            <div id="empty-state" class="empty-state" hidden>
+              <span aria-hidden="true"></span>
+              <p>水里还没有居民。<br />从控制台放入一条迷路的链接吧。</p>
+            </div>
+          </section>
+
+          <nav class="resident-dock" aria-label="水族箱居民">
+            <div class="dock-meta">
+              <p><span>RESIDENT INDEX</span><b id="resident-dock-count">0 / 12</b></p>
+              <p id="drag-help">空白处拖动水域 · 拖动鱼互动 · 方向键探索</p>
+            </div>
+            <div id="fish-list" class="fish-list"></div>
+          </nav>
+        </section>
+      </div>
+    </main>
+
+    <dialog id="about-dialog" class="about-dialog">
+      <div class="dialog-top">
+        <span>LAB NOTES / 404</span>
+        <button id="about-close" class="quiet-button" type="button" aria-label="关闭实验原理">关闭</button>
+      </div>
+      <p class="eyebrow">HOW IT WORKS</p>
+      <h2>每条链接，都是一段稳定的鱼类基因。</h2>
+      <ol>
+        <li><span>01</span><div><strong>链接成为种子</strong><p>URL 被规范化，并转换成稳定数字。</p></div></li>
+        <li><span>02</span><div><strong>数字成为外形</strong><p>切面、尾鳍、色彩、速度、性格与游法都来自同一个种子。</p></div></li>
+        <li><span>03</span><div><strong>一切留在本地</strong><p>页面不会访问输入的网址，居民只保存在当前浏览器。</p></div></li>
+      </ol>
+      <div class="stats">
+        <div><strong id="resident-count">0</strong><span>居民</span></div>
+        <div><strong id="legendary-count">0</strong><span>传说</span></div>
+        <div><strong id="character-count">0</strong><span>字符获救</span></div>
+      </div>
+    </dialog>
+  </body>
+</html>
