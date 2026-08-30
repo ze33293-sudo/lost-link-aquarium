@@ -372,4 +372,1334 @@
 
     const fins = new PIXI.Container();
     fins.addChild(
-      new PIX×~´ÚÚ$z{-®éÜj×ÒVÇ6R°¢6öçFW‡Bæ&Vv–åF‚‚“°¢6öçFW‡BæÖ÷fUFòƒ"ÂÓ3"“°¢6öçFW‡Bæ&W¦–W$7W'fUFò‚Ó"ÂÓ#2ÂÓÂ"ÂÂ2“°¢6öçFW‡Bæ&W¦–W$7W'fUFòƒ"Â#BÂ‚Â3’ÂÓRÂC"“°¢6öçFW‡Bæ&W¦–W$7W'fUFò‚Ó‚ÂCRÂÓ’Â3BÂÓÂ3“°¢6öçFW‡Bç7G&ö¶U7G–ÆRÒ'&v&ƒÃ#CÃ##RÂã3‚’#°¢6öçFW‡BæÆ–æUv–GF‚ÒBã#°¢6öçFW‡Bç7G&ö¶R‚“°¢6öçFW‡Bæ&Vv–åF‚‚“°¢6öçFW‡Bæ&2ƒBÂÓ3RÂÂÂDR“°¢6öçFW‡Bæf–ÆÅ7G–ÆRÒ'&v&ƒC2Ã#ÃƒÂã#‚’#°¢6öçFW‡Bæf–ÆÂ‚“°¢6öçFW‡Bæ&Vv–åF‚‚“°¢6öçFW‡BæÖ÷fUFòƒÂÓ3r“°¢6öçFW‡BæÆ–æUFòƒ#2ÂÓ32“°¢6öçFW‡Bç7G&ö¶U7G–ÆRÒ'&v&ƒ#CBÃ#CÃ#3BÂãR’#°¢6öçFW‡BæÆ–æUv–GF‚Ò°¢6öçFW‡Bç7G&ö¶R‚“°¢Ğ¢6öçFW‡Bç&W7F÷&R‚“°¢Ò“°¢Ğ ¢gVæ7F–öâG&tf—6‚†—FVÒÂ7FFR’°¢6öç7B6VÆV7FVBÒ—FVÒæ–BÓÓÒ6VÆV7FVD–C°¢6öç7BFWF…66ÆRÒãc"²7FFRçG&—G2æFWF‚¢ãSC°¢6öç7B66ÆRÒ—FVÒç6—¦R¢FWF…66ÆR¢‡7FFRæG&vv–æròãB¢“°¢6öç7BfÆ—Ò7FFRçf—7VÄF—&V7F–öâÂòÓ¢°¢6öç7B‚Ò7FFRç‚Ò6ÖW&çƒ°¢6öç7B’Ò7FFRç’Ò6ÖW&ç“°¢6öçFW‡Bç6fR‚“°¢6öçFW‡BçG&ç6ÆFR‡‚Â’“°¢6öçFW‡Bç&÷FFR†6Æ×‡7FFRçg’òÖF‚æÖ‚„ÖF‚æ'2‡7FFRçg‚’Â#’¢ãbÂÓã"Âã"’¢†fÆ—ÂòÓ¢’“°¢6öçFW‡Bç66ÆR‡66ÆR¢fÆ—Â66ÆR“°¢6öçFW‡BævÆö&ÄÇ†Ò6VÆV7FVD–Bbb6VÆV7FVBòãC‚¢ã“#°¢6öçFW‡Bç6†F÷t6öÆ÷"Ò7FFRæG&vv–ærÇÂ6VÆV7FVBò—FVÒç&–Ö'’¢'G&ç7&VçB#°¢6öçFW‡Bç6†F÷t&ÇW"Ò7FFRæG&vv–ærò#B¢6VÆV7FVBòR¢°¢6öç7BF–ÅvfRÒÖF‚ç6–â†VÆ6VB¢ƒ"ãB²—FVÒç7VVB’²7FFRç†6R’¢ƒ°¢öÇ–vöâ…µ²ÓCBÂÒÂ²ÓsbÂÓ#2²F–ÅvfUÒÂ²ÓcbÂÕÒÂ—FVÒç6V6öæF'’Â"3†CvFfb"Âã#B“°¢öÇ–vöâ…µ²ÓCBÂÒÂ²ÓcbÂÒÂ²ÓsbÂ#2ÒF–ÅvfUÕÒÂ—FVÒç&–Ö'’Â"3cVcS"Âã"“°¢6öçFW‡Bæ&Vv–åF‚‚“°¢6öçFW‡BæVÆÆ—6RƒÂÂC‚Â’²—FVÒæ&öG’¢"ÂÂÂDR“°¢6öçFW‡Bæf–ÆÅ7G–ÆRÒG¶—FVÒç&–Ö'—Ó3†°¢6öçFW‡Bæf–ÆÂ‚“°¢6öçFW‡Bç7G&ö¶U7G–ÆRÒ'&v&ƒ#CBÃ#CÃ#3BÂãs"’#°¢6öçFW‡BæÆ–æUv–GF‚Ò°¢6öçFW‡Bç7G&ö¶R‚“°¢öÇ–vöâ…µ²ÓCbÂÒÂ²ÓRÂÓ…ÒÂ³"ÂÒÂ²Ó2Â…ÕÒÂ—FVÒç6V6öæF'’ÂçVÆÂÂã#2“°¢öÇ–vöâ…µ²ÓRÂÓ…ÒÂ³#"ÂÓEÒÂ³"ÂÕÒÂ—FVÒç&–Ö'’ÂçVÆÂÂã3B“°¢öÇ–vöâ…µ³"ÂÒÂ³#"ÂÓEÒÂ³CrÂÒÂ³‚ÂUÕÒÂ"6cFcV"ÂçVÆÂÂã"“°¢6öçFW‡BævÆö&ÄÇ†Ò°¢6öçFW‡Bæf–ÆÅ7G–ÆRÒ"6cFcV#°¢6öçFW‡Bæ&Vv–åF‚‚“°¢6öçFW‡Bæ&2ƒ3ÂÓ2Â2ã"ÂÂDR“°¢6öçFW‡Bæf–ÆÂ‚“°¢6öçFW‡Bæf–ÆÅ7G–ÆRÒ"3Ss"#°¢6öçFW‡Bæ&Vv–åF‚‚“°¢6öçFW‡Bæ&2ƒ3ÂÓ2ÂãÂÂDR“°¢6öçFW‡Bæf–ÆÂ‚“°¢6öçFW‡Bç&W7F÷&R‚“°¢Ğ ¢gVæ7F–öâ&VæFW"‡F–ÖW7F×’°¢–b†FW7G&÷–VB’&WGW&ã°¢g&ÖT–BÒvÆö&Äö&¦V7Bç&WVW7Dæ–ÖF–öäg&ÖR‡&VæFW"“°¢–b†Fö7VÖVçBæ†–FFVâ’&WGW&ã°¢6öç7Bg&ÖT–çFW'fÂÒò†—4Öö&–ÆUf–Ww÷'B‚’òC¢c“°¢–b‡F–ÖW7F×ÒÆ7Dg&ÖRÂg&ÖT–çFW'fÂ’&WGW&ã°¢6öç7BGBÒÖF‚æÖ–â‡F–ÖW7F×ÒÆ7Dg&ÖRÇÂbãcrÂCR’ò°¢Æ7Dg&ÖRÒF–ÖW7F×°¢VÆ6VB³ÒGC°¢WFFT6ÖW&†GB“°¢6öç7B6ÖW&‚Ò7G&–ær„ÖF‚ç&÷VæB†6ÖW&ç‚’“°¢6öç7B6ÖW&’Ò7G&–ær„ÖF‚ç&÷VæB†6ÖW&ç’’“°¢–b††÷7BæFF6WBæ6ÖW&‚ÓÒ6ÖW&‚’†÷7BæFF6WBæ6ÖW&‚Ò6ÖW&ƒ°¢–b††÷7BæFF6WBæ6ÖW&’ÓÒ6ÖW&’’†÷7BæFF6WBæ6ÖW&’Ò6ÖW&“°¢WFFTf—6„Ö÷F–öâ‡°¢6ÖW&À¢GBÀ¢VÆ6VBÀ¢f—6‚À¢Öö&–ÆS¢—4Öö&–ÆUf–Ww÷'B‚’À¢ö'7F6ÆW3¢Vçf—&öæÖVçBæö'7F6ÆW2À¢&VGV6VDÖ÷F–öâÀ¢6VÆV7FVD–BÀ¢7FFW2À¢f–Ww÷'D†V–v‡C¢†V–v‡BÀ¢f–Ww÷'Ev–GFƒ¢v–GF‚À¢v÷&ÆD†V–v‡C¢ÖWG&–72æ†V–v‡BÀ¢v÷&ÆEv–GFƒ¢ÖWG&–72çv–GF‚À¢Ò“° ¢6öçFW‡Bç6WEG&ç6f÷&Ò†G"ÂÂÂG"ÂÂ“°¢6öç7Bw&F–VçBÒ6öçFW‡Bæ7&VFU&F–Äw&F–VçB‡v–GF‚¢ãc‚Â†V–v‡B¢ãÂÂv–GF‚¢ãRÂ†V–v‡B¢ãS"Âv–GF‚¢ã’“°¢w&F–VçBæFD6öÆ÷%7F÷ƒÂ"3#3cC2"“°¢w&F–VçBæFD6öÆ÷%7F÷ƒãC"Â"3ƒ“#2"“°¢w&F–VçBæFD6öÆ÷%7F÷ƒÂ"33“B"“°¢6öçFW‡Bæf–ÆÅ7G–ÆRÒw&F–VçC°¢6öçFW‡Bæf–ÆÅ&V7BƒÂÂv–GF‚Â†V–v‡B“°¢G&tVçf—&öæÖVçDÆ–W"†Vçf—&öæÖVçBæf"Âã#BÂã’Â"3sc""“°¢G&tVçf—&öæÖVçDÆ–W"†Vçf—&öæÖVçBæÖ–BÂãc2Âã“BÂ"3sR"“°¢G&uv–ÆFÆ–fR‚“°¢f—6‚æf÷$V6‚‚†—FVÒ’Óâ°¢6öç7B7FFRÒ7FFW2ævWB†—FVÒæ–B“°¢–b‚7FFR’&WGW&ã°¢–b†—FVÒæ–BÓÓÒ6VÆV7FVD–B’°¢6öç7B6VÆV7FVE‚Ò7G&–ær„ÖF‚ç&÷VæB‡7FFRç‚Ò6ÖW&ç‚’“°¢6öç7B6VÆV7FVE’Ò7G&–ær„ÖF‚ç&÷VæB‡7FFRç’Ò6ÖW&ç’’“°¢–b††÷7BæFF6WBç6VÆV7FVDf—6…‚ÓÒ6VÆV7FVE‚’†÷7BæFF6WBç6VÆV7FVDf—6…‚Ò6VÆV7FVEƒ°¢–b††÷7BæFF6WBç6VÆV7FVDf—6…’ÓÒ6VÆV7FVE’’†÷7BæFF6WBç6VÆV7FVDf—6…’Ò6VÆV7FVE“°¢†÷7BæFF6WBç6VÆV7FVDf—6„–BÒ—FVÒæ–C°¢Ğ¢G&tf—6‚†—FVÒÂ7FFR“°¢Ò“°¢G&tVçf—&öæÖVçDÆ–W"†Vçf—&öæÖVçBæg&öçBÂãBÂã“sRÂ"33“2"“° ¢'V&&ÆW2æf÷$V6‚‚†'V&&ÆR’Óâ°¢'V&&ÆRç’ÓÒ'V&&ÆRç7VVB¢GB¢c°¢–b†'V&&ÆRç’ÂÓã2’'V&&ÆRç’Òã3°¢6öçFW‡BævÆö&ÄÇ†Òãc°¢6öçFW‡Bæf–ÆÅ7G–ÆRÒ'V&&ÆRç"â"ò"3†CvFfb"¢"3cVcS#°¢6öçFW‡Bæ&Vv–åF‚‚“°¢6öçFW‡Bæ&2†'V&&ÆRç‚¢v–GF‚²ÖF‚ç6–â†VÆ6VB²'V&&ÆRç†6R’¢rÂ'V&&ÆRç’¢†V–v‡BÂ'V&&ÆRç"ÂÂDR“°¢6öçFW‡Bæf–ÆÂ‚“°¢Ò“°¢6öçFW‡BævÆö&ÄÇ†Ò°¢Ğ ¢gVæ7F–öâ67&VVåö–çB†WfVçB’°¢6öç7B&÷VæG2Ò6çf2ævWD&÷VæF–æt6Æ–VçE&V7B‚“°¢&WGW&â²ƒ¢WfVçBæ6Æ–VçE‚Ò&÷VæG2æÆVgBÂ“¢WfVçBæ6Æ–VçE’Ò&÷VæG2çF÷Ó°¢Ğ ¢gVæ7F–öâf—6„Eö–çB‡ö–çB’°¢6öç7Bv÷&ÆE‚Òö–çBç‚²6ÖW&çƒ°¢6öç7Bv÷&ÆE’Òö–çBç’²6ÖW&ç“°¢&WGW&â²ââæf—6…Òç&WfW'6R‚’æf–æB‚†—FVÒ’Óâ°¢6öç7B7FFRÒ7FFW2ævWB†—FVÒæ–B“°¢&WGW&â7FFRbbÖF‚æ‡—÷B‡7FFRç‚Òv÷&ÆE‚Â7FFRç’Òv÷&ÆE’’Âs¢—FVÒç6—¦S°¢Ò’ÇÂçVÆÃ°¢Ğ ¢gVæ7F–öâ†æFÆUö–çFW$F÷vâ†WfVçB’°¢–b†WfVçBæ'WGFöâÓÒÇÂvW7GW&R’&WGW&ã°¢6öç7Bö–çBÒ67&VVåö–çB†WfVçB“°¢6öç7B†—BÒf—6„Eö–çB‡ö–çB“°¢vW7GW&RÒ°¢f—6„–C¢†—Còæ–BÇÂçVÆÂÀ¢Æ7EF–ÖS¢FFRææ÷r‚’À¢Æ7Eƒ¢ö–çBç‚À¢Æ7E“¢ö–çBç’À¢Ö÷fVC¢fÇ6RÀ¢ö–çFW$–C¢WfVçBçö–çFW$–BÀ¢7F'Eƒ¢ö–çBç‚À¢7F'E“¢ö–çBç’À¢G—S¢†—Bò&f—6‚"¢&6ÖW&"À¢Ó°¢–b††—B’°¢6öç7B7FFRÒ7FFW2ævWB††—Bæ–B“°¢7FFRæG&töfg6WE‚Ò7FFRç‚Ò‡ö–çBç‚²6ÖW&ç‚“°¢7FFRæG&töfg6WE’Ò7FFRç’Ò‡ö–çBç’²6ÖW&ç’“°¢7FFRæG&vv–ærÒG'VS°¢7FFRç&VÆV6UF–ÖW"Ò°¢7FFRçg‚Ò°¢7FFRçg’Ò°¢ÒVÇ6R°¢6ÖW&çg‚Ò°¢6ÖW&çg’Ò°¢Ğ¢6çf2ç6WEö–çFW$6GW&R†WfVçBçö–çFW$–B“°¢–çFW&7F–öåF&vWBæfö7W2‡²&WfVçE67&öÆÃ¢G'VRÒ“°¢WfVçBç&WfVçDFVfVÇB‚“°¢Ğ ¢gVæ7F–öâ†æFÆUö–çFW$Ö÷fR†WfVçB’°¢–b‚vW7GW&RÇÂvW7GW&Rçö–çFW$–BÓÒWfVçBçö–çFW$–B’&WGW&ã°¢6öç7Bö–çBÒ67&VVåö–çB†WfVçB“°¢–b‚vW7GW&RæÖ÷fVBbbÖF‚æ‡—÷B‡ö–çBç‚ÒvW7GW&Rç7F'E‚Âö–çBç’ÒvW7GW&Rç7F'E’’ãÒE$uõD…$U4„ôÄB’°¢vW7GW&RæÖ÷fVBÒG'VS°¢†÷7BæFF6WBæ–çFW&7F–öâÒvW7GW&RçG—RÓÓÒ&f—6‚"ò&G&vv–ærÖf—6‚"¢'ææ–ær#°¢Ğ¢6öç7Bæ÷rÒFFRææ÷r‚“°¢6öç7BGBÒÖF‚æÖ‚ƒbÂæ÷rÒvW7GW&RæÆ7EF–ÖR’ò°¢6öç7BG‚Òö–çBç‚ÒvW7GW&RæÆ7Eƒ°¢6öç7BG’Òö–çBç’ÒvW7GW&RæÆ7E“°¢–b†vW7GW&RæÖ÷fVB’°¢–b†vW7GW&RçG—RÓÓÒ&6ÖW&"’°¢6ÖW&ç‚ÓÒGƒ°¢6ÖW&ç’ÓÒG“°¢6ÖW&çg‚Ò6Æ×‚ÖG‚òGBÂÓ“Â““°¢6ÖW&çg’Ò6Æ×‚ÖG’òGBÂÓ“Â““°¢ÒVÇ6R°¢6öç7B7FFRÒ7FFW2ævWB†vW7GW&Ræf—6„–B“°¢–b‡7FFR’°¢7FFRç‚Ò6Æ×‡ö–çBç‚²6ÖW&ç‚²7FFRæG&töfg6WE‚Â#‚ÂÖWG&–72çv–GF‚Ò#‚“°¢7FFRç’Ò6Æ×‡ö–çBç’²6ÖW&ç’²7FFRæG&töfg6WE’Â#‚ÂÖWG&–72æ†V–v‡BÒ#‚“°¢7FFRçg‚Ò6Æ×†G‚òGBÂÓsƒÂsƒ“°¢7FFRçg’Ò6Æ×†G’òGBÂÓsƒÂsƒ“°¢–b„ÖF‚æ'2‡7FFRçg‚’â"’7FFRçf—7VÄF—&V7F–öâÒ7FFRçg‚ÂòÓ¢°¢Ğ¢Ğ¢Ğ¢vW7GW&RæÆ7E‚Òö–çBçƒ°¢vW7GW&RæÆ7E’Òö–çBç“°¢vW7GW&RæÆ7EF–ÖRÒæ÷s°¢WfVçBç&WfVçDFVfVÇB‚“°¢Ğ ¢gVæ7F–öâf–æ—6„vW7GW&R†WfVçBÂ6æ6VÆÆVBÒfÇ6R’°¢–b‚vW7GW&RÇÂvW7GW&Rçö–çFW$–BÓÒWfVçBçö–çFW$–B’&WGW&ã°¢6öç7Bf–æ—6†VBÒvW7GW&S°¢†÷7BæFF6WBæÆ7DvW7GW&RÒf–æ—6†VBçG—S°¢†÷7BæFF6WBæÆ7DvW7GW&TÖ÷fVBÒ7G&–ær†f–æ—6†VBæÖ÷fVBbb6æ6VÆÆVB“°¢–b†f–æ—6†VBçG—RÓÓÒ&f—6‚"’†÷7BæFF6WBæÆ7DG&vvVDf—6‚Òf–æ—6†VBæf—6„–C°¢–b†f–æ—6†VBçG—RÓÓÒ&f—6‚"’°¢6öç7B7FFRÒ7FFW2ævWB†f–æ—6†VBæf—6„–B“°¢–b‡7FFR’°¢7FFRæG&vv–ærÒfÇ6S°¢7FFRç&VÆV6UF–ÖW"Òf–æ—6†VBæÖ÷fVBbb&VGV6VDÖ÷F–öâòã’¢°¢7FFRçG&öÅ’Ò6Æ×‡7FFRç’ÂÖWG&–72æ†V–v‡B¢ãBÂÖWG&–72æ†V–v‡B¢ãƒ"“°¢Ğ¢–b‚f–æ—6†VBæÖ÷fVBbb6æ6VÆÆVB’öå6VÆV7B†f–æ—6†VBæf—6„–B“°¢ÒVÇ6R–b‡&VGV6VDÖ÷F–öâ’°¢6ÖW&çg‚Ò°¢6ÖW&çg’Ò°¢Ğ¢vW7GW&RÒçVÆÃ°¢FVÆWFR†÷7BæFF6WBæ–çFW&7F–öã°¢–b†6çf2æ†5ö–çFW$6GW&R†WfVçBçö–çFW$–B’’6çf2ç&VÆV6Uö–çFW$6GW&R†WfVçBçö–çFW$–B“°¢WfVçBç&WfVçDFVfVÇB‚“°¢Ğ ¢gVæ7F–öâ†æFÆUö–çFW$6æ6VÂ†WfVçB’°¢f–æ—6„vW7GW&R†WfVçBÂG'VR“°¢Ğ ¢gVæ7F–öâä'’†G‚ÂG’’°¢6ÖW&ç‚Ò6Æ×†6ÖW&ç‚²G‚ÂÂÖF‚æÖ‚†ÖWG&–72çv–GF‚Òv–GF‚Â’“°¢6ÖW&ç’Ò6Æ×†6ÖW&ç’²G’ÂÂÖF‚æÖ‚†ÖWG&–72æ†V–v‡BÒ†V–v‡BÂ’“°¢6ÖW&çg‚Ò°¢6ÖW&çg’Ò°¢Ğ ¢gVæ7F–öâ†æFÆT¶W”F÷vâ†WfVçB’°¢6öç7BÖ÷VçBÒWfVçBç6†–gD¶W’òc¢cC°¢6öç7BÖ÷fW2Ò²'&÷tF÷vã¢³ÂÖ÷VçEÒÂ'&÷tÆVgC¢²ÖÖ÷VçBÂÒÂ'&÷u&–v‡C¢¶Ö÷VçBÂÒÂ'&÷uW¢³ÂÖÖ÷VçEÒÓ°¢–b‚Ö÷fW5¶WfVçBæ¶W•Ò’&WGW&ã°¢ä'’‚ââæÖ÷fW5¶WfVçBæ¶W•Ò“°¢WfVçBç&WfVçDFVfVÇB‚“°¢Ğ ¢gVæ7F–öâ6WDf—6‚†æW‡Df—6‚ÂæW‡E6VÆV7FVD–B’°¢f—6‚Ò'&’æ—4'&’†æW‡Df—6‚’òæW‡Df—6‚ç6Æ–6RƒÂ"’¢µÓ°¢6VÆV7FVD–BÒæW‡E6VÆV7FVD–BÇÂçVÆÃ°¢7–æ57FFW2‚“°¢Ğ ¢gVæ7F–öâfö7W4f—6‚†–B’°¢6VÆV7FVD–BÒ–BÇÂçVÆÃ°¢6öç7B7FFRÒ7FFW2ævWB‡6VÆV7FVD–B“°¢–b‚7FFR’&WGW&ã°¢6öç7Bö'6W'fF–öå’Ò†V–v‡B¢†—4Öö&–ÆUf–Ww÷'B‚’òã3B¢ãS"“°¢6ÖW&ç‚Ò6Æ×‡7FFRç‚Òv–GF‚¢ãSbÂÂÖF‚æÖ‚†ÖWG&–72çv–GF‚Òv–GF‚Â’“°¢6ÖW&ç’Ò6Æ×‡7FFRç’Òö'6W'fF–öå’ÂÂÖF‚æÖ‚†ÖWG&–72æ†V–v‡BÒ†V–v‡BÂ’“°¢–b†—4Öö&–ÆUf–Ww÷'B‚’’°¢7FFRç’Ò6Æ×†6ÖW&ç’²ö'6W'fF–öå’Â#‚ÂÖWG&–72æ†V–v‡BÒ#‚“°¢7FFRçG&öÅ’Ò7FFRç“°¢Ğ¢6ÖW&çg‚Ò°¢6ÖW&çg’Ò°¢Ğ ¢gVæ7F–öâFW7G&÷’‚’°¢–b†FW7G&÷–VB’&WGW&ã°¢FW7G&÷–VBÒG'VS°¢vÆö&Äö&¦V7Bæ6æ6VÄæ–ÖF–öäg&ÖR†g&ÖT–B“°¢vÆö&Äö&¦V7Bç&VÖ÷fTWfVçDÆ—7FVæW"‚'&W6—¦R"Â&W6—¦R“°¢6çf2ç&VÖ÷fTWfVçDÆ—7FVæW"‚'ö–çFW&F÷vâ"Â†æFÆUö–çFW$F÷vâ“°¢6çf2ç&VÖ÷fTWfVçDÆ—7FVæW"‚'ö–çFW&Ö÷fR"Â†æFÆUö–çFW$Ö÷fR“°¢6çf2ç&VÖ÷fTWfVçDÆ—7FVæW"‚'ö–çFW'W"Âf–æ—6„vW7GW&R“°¢6çf2ç&VÖ÷fTWfVçDÆ—7FVæW"‚'ö–çFW&6æ6VÂ"Â†æFÆUö–çFW$6æ6VÂ“°¢–çFW&7F–öåF&vWBç&VÖ÷fTWfVçDÆ—7FVæW"‚&¶W–F÷vâ"Â†æFÆT¶W”F÷vâ“°¢6çf2ç&VÖ÷fR‚“°¢Ğ ¢&W6—¦R‚“°¢6ÖW&ç‚Ò†ÖWG&–72çv–GF‚Òv–GF‚’¢ãS°¢6ÖW&ç’Ò†ÖWG&–72æ†V–v‡BÒ†V–v‡B’¢ãS°¢7–æ57FFW2‚“°¢vÆö&Äö&¦V7BæFDWfVçDÆ—7FVæW"‚'&W6—¦R"Â&W6—¦RÂ²76—fS¢G'VRÒ“°¢6çf2æFDWfVçDÆ—7FVæW"‚'ö–çFW&F÷vâ"Â†æFÆUö–çFW$F÷vâ“°¢6çf2æFDWfVçDÆ—7FVæW"‚'ö–çFW&Ö÷fR"Â†æFÆUö–çFW$Ö÷fR“°¢6çf2æFDWfVçDÆ—7FVæW"‚'ö–çFW'W"Âf–æ—6„vW7GW&R“°¢6çf2æFDWfVçDÆ—7FVæW"‚'ö–çFW&6æ6VÂ"Â†æFÆUö–çFW$6æ6VÂ“°¢–çFW&7F–öåF&vWBæFDWfVçDÆ—7FVæW"‚&¶W–F÷vâ"Â†æFÆT¶W”F÷vâ“°¢g&ÖT–BÒvÆö&Äö&¦V7Bç&WVW7Dæ–ÖF–öäg&ÖR‡&VæFW"“°¢&WGW&â²FW7G&÷’Âfö7W4f—6‚ÂÖöFS¢&6çf2"Âä'’Â&W6—¦RÂ6WDf—6‚Ó°¢Ğ ¢7–æ2gVæ7F–öâÖ÷VçB†÷F–öç2’°¢–b‚÷F–öç2ÇÂ÷F–öç2æ†÷7B’F‡&÷ræWrG—TW'&÷"‚$V&—VÕ66VæRæÖ÷VçB™ÈŠh†÷7BXX>{J"“°¢6öç7Bæ÷&ÖÆ—¦VBÒ°¢f—6ƒ¢'&’æ—4'&’†÷F–öç2æf—6‚’ò÷F–öç2æf—6‚ç6Æ–6RƒÂ"’¢µÒÀ¢f÷&6T6çf3¢&ööÆVâ†÷F–öç2æf÷&6T6çf2’À¢†÷7C¢÷F–öç2æ†÷7BÀ¢öå6VÆV7C¢G—Vöb÷F–öç2æöå6VÆV7BÓÓÒ&gVæ7F–öâ"ò÷F–öç2æöå6VÆV7B¢‚’Óâ·ÒÀ¢&VGV6VDÖ÷F–öã¢&ööÆVâ†÷F–öç2ç&VGV6VDÖ÷F–öâ’À¢6VÆV7FVD–C¢÷F–öç2ç6VÆV7FVD–BÇÂçVÆÂÀ¢Ó° ¢ÆWB7F—fRÒçVÆÃ°¢ÆWBFW7G&÷–VBÒfÇ6S°¢ÆWBfÆÆ&6µ&V6öâÒ"#° ¢gVæ7F–öâææ÷Væ6TÖöFR‚’°¢æ÷&ÖÆ—¦VBæ†÷7BæF—7F6„WfVçB†æWr7W7FöÔWfVçB‚&V&—VÖÖöFV6†ævR"Â°¢FWF–Ã¢²ÖöFS¢7F—fRæÖöFRÂ&V6öã¢fÆÆ&6µ&V6öâÒÀ¢Ò’“°¢Ğ ¢gVæ7F–öâ7v—F6…FôfÆÆ&6²‡&V6öâ’°¢–b†FW7G&÷–VBÇÂ†7F—fRbb7F—fRæÖöFRÓÓÒ&6çf2"’’&WGW&ã°¢fÆÆ&6µ&V6öâÒ&V6öâÇÂ&fÆÆ&6²#°¢–b†7F—fR’7F—fRæFW7G&÷’‚“°¢7F—fRÒ7&VFT6çf5&VæFW&W"†æ÷&ÖÆ—¦VB“°¢ææ÷Væ6TÖöFR‚“°¢Ğ ¢–b†æ÷&ÖÆ—¦VBæf÷&6T6çf2’°¢fÆÆ&6µ&V6öâÒ&f÷&6VBÖ6çf2#°¢7F—fRÒ7&VFT6çf5&VæFW&W"†æ÷&ÖÆ—¦VB“°¢ææ÷Væ6TÖöFR‚“°¢ÒVÇ6RG'’°¢6öç7B—†•&öÖ—6RÒ7&VFU—†•&VæFW&W"†æ÷&ÖÆ—¦VBÂ‚’Óâ7v—F6…FôfÆÆ&6²‚&6öçFW‡BÖÆ÷7B"’“°¢ÆWBF–ÖV÷WD–BÒ°¢6öç7Bv–ææW"Òv—B&öÖ—6Rç&6R…°¢—†•&öÖ—6RçF†Vâ‚‡&VæFW&W"’Óâ‡²&VæFW&W"ÂF–ÖVD÷WC¢fÇ6RÒ’’À¢æWr&öÖ—6R‚‡&W6öÇfR’Óâ°¢F–ÖV÷WD–BÒvÆö&Äö&¦V7Bç6WEF–ÖV÷WB‚‚’Óâ&W6öÇfR‡²&VæFW&W#¢çVÆÂÂF–ÖVD÷WC¢G'VRÒ’ÂC“°¢Ò’À¢Ò“°¢vÆö&Äö&¦V7Bæ6ÆV%F–ÖV÷WB‡F–ÖV÷WD–B“°¢–b‡v–ææW"çF–ÖVD÷WB’°¢fÆÆ&6µ&V6öâÒ%vV$tÂX‰ŞZx¾XÉn‹h^i{b#°¢7F—fRÒ7&VFT6çf5&VæFW&W"†æ÷&ÖÆ—¦VB“°¢ææ÷Væ6TÖöFR‚“°¢—†•&öÖ—6RçF†Vâ‚†ÆFU&VæFW&W"’Óâ°¢ÆFU&VæFW&W"æFW7G&÷’‚“°¢–b†FW7G&÷–VBÇÂ7F—fRÇÂ7F—fRæÖöFRÓÒ&6çf2"’&WGW&ã°¢7F—fRæFW7G&÷’‚“°¢7F—fRÒ7&VFT6çf5&VæFW&W"†æ÷&ÖÆ—¦VB“°¢ææ÷Væ6TÖöFR‚“°¢Ò’æ6F6‚‚‚’Óâ·Ò“°¢ÒVÇ6R°¢7F—fRÒv–ææW"ç&VæFW&W#°¢ææ÷Væ6TÖöFR‚“°¢Ğ¢Ò6F6‚†W'&÷"’°¢fÆÆ&6µ&V6öâÒW'&÷"–ç7Fæ6VöbW'&÷"òW'&÷"æÖW76vR¢%vV$tÂX‰ŞZx¾XÉnZK‹JR#°¢7F—fRÒ7&VFT6çf5&VæFW&W"†æ÷&ÖÆ—¦VB“°¢ææ÷Væ6TÖöFR‚“°¢Ğ ¢&WGW&â°¢FW7G&÷’‚’°¢FW7G&÷–VBÒG'VS°¢–b†7F—fR’7F—fRæFW7G&÷’‚“°¢ÒÀ¢fö7W4f—6‚†–B’°¢æ÷&ÖÆ—¦VBç6VÆV7FVD–BÒ–BÇÂçVÆÃ°¢–b†7F—fR’7F—fRæfö7W4f—6‚†æ÷&ÖÆ—¦VBç6VÆV7FVD–B“°¢ÒÀ¢vWBÖöFR‚’°¢&WGW&â7F—fRò7F—fRæÖöFR¢'VæF–ær#°¢ÒÀ¢ä'’†G‚ÂG’’°¢–b†7F—fR’7F—fRçä'’†G‚ÂG’“°¢ÒÀ¢&W6—¦R‚’°¢–b†7F—fR’7F—fRç&W6—¦R‚“°¢ÒÀ¢6WDf—6‚†æW‡Df—6‚Â6VÆV7FVD–B’°¢æ÷&ÖÆ—¦VBæf—6‚Ò'&’æ—4'&’†æW‡Df—6‚’òæW‡Df—6‚ç6Æ–6RƒÂ"’¢µÓ°¢æ÷&ÖÆ—¦VBç6VÆV7FVD–BÒ6VÆV7FVD–BÇÂçVÆÃ°¢–b†7F—fR’7F—fRç6WDf—6‚†æ÷&ÖÆ—¦VBæf—6‚Âæ÷&ÖÆ—¦VBç6VÆV7FVD–B“°¢ÒÀ¢Ó°¢Ğ ¢vÆö&Äö&¦V7BäV&—VÕ66VæRÒ²FW&—fTÖ&–VçEv–ÆFÆ–fS¢'V–ÆEv–ÆFÆ–fTFFÂÖ÷VçBÓ°§Ò’†vÆö&ÅF†—2“°
+      new PIXI.Graphics()
+        .poly([-16, -bodyHeight + 2, 6, -bodyHeight - 15 - traits.finAmplitude * 20, 25, -bodyHeight + 4])
+        .fill({ color: secondary, alpha: 0.17 })
+        .stroke({ color: VIOLET, width: 0.7, alpha: 0.45 }),
+      new PIXI.Graphics()
+        .poly([-5, 3, 20, 8, -3, bodyHeight + 16 + traits.finAmplitude * 12])
+        .fill({ color: primary, alpha: 0.16 })
+        .stroke({ color: CYAN, width: 0.75, alpha: 0.44 }),
+    );
+
+    const body = new PIXI.Graphics();
+    body.ellipse(0, 0, bodyLength, bodyHeight)
+      .fill({ color: primary, alpha: 0.14 })
+      .stroke({ color: PEARL, width: 1.05, alpha: outlineAlpha });
+    body.poly([-bodyLength + 1, 0, -18, -bodyHeight + 1, 2, 0, -15, bodyHeight - 1])
+      .fill({ color: secondary, alpha: 0.17 });
+    body.poly([-18, -bodyHeight + 1, 23, -bodyHeight * 0.75, 2, 0])
+      .fill({ color: primary, alpha: 0.26 });
+    body.poly([2, 0, 23, -bodyHeight * 0.75, bodyLength - 2, 0, 21, 4])
+      .fill({ color: PEARL, alpha: 0.1 });
+    body.poly([-15, bodyHeight - 1, 2, 0, 21, 4, 18, bodyHeight * 0.82])
+      .fill({ color: secondary, alpha: 0.24 });
+    body.moveTo(-bodyLength * 0.54, -bodyHeight * 0.62)
+      .lineTo(bodyLength * 0.62, bodyHeight * 0.48)
+      .stroke({ color: CYAN, width: 0.75, alpha: 0.27 + traits.iridescence * 0.25 });
+
+    for (let index = 0; index < traits.facetCount - 5; index += 1) {
+      const offset = -18 + index * 15;
+      body.moveTo(offset, -bodyHeight * 0.8)
+        .lineTo(offset + 16, bodyHeight * 0.72)
+        .stroke({ color: index % 2 ? VIOLET : CYAN, width: 0.55, alpha: 0.2 });
+    }
+
+    const eyeAura = new PIXI.Graphics().circle(bodyLength * 0.61, -3, 7).fill({ color: CYAN, alpha: 0.18 });
+    eyeAura.filters = [new PIXI.BlurFilter({ strength: 7, quality: 2 })];
+    const eye = new PIXI.Graphics()
+      .circle(bodyLength * 0.61, -3, 3.2)
+      .fill({ color: PEARL, alpha: 0.98 })
+      .circle(bodyLength * 0.61 + 0.8, -3, 1.1)
+      .fill({ color: OBSIDIAN, alpha: 0.95 });
+
+    if (fish.rarity === "ä¼ è¯´") {
+      container.addChild(new PIXI.Graphics()
+        .poly([12, -bodyHeight - 5, 18, -bodyHeight - 17, 24, -bodyHeight - 8, 31, -bodyHeight - 18, 36, -bodyHeight - 4])
+        .stroke({ color: CORAL, width: 1.25, alpha: 0.86 }));
+    }
+
+    container.addChild(aura, tail, fins, body, eyeAura, eye);
+    container.eventMode = "none";
+    container.scale.set(size);
+    return { aura, baseScale: size, container, fins, tail, traits };
+  }
+
+  function createKelpGraphic(PIXI, item) {
+    const container = new PIXI.Container();
+    const graphic = new PIXI.Graphics();
+    graphic.moveTo(0, 2)
+      .bezierCurveTo(-item.width * 0.3, -item.height * 0.34, item.width * 0.55, -item.height * 0.68, 0, -item.height)
+      .stroke({ color: item.color, width: item.width, alpha: item.alpha, cap: "round" });
+    const leafCount = 3 + Math.round(item.height / 70);
+    for (let index = 1; index <= leafCount; index += 1) {
+      const ratio = index / (leafCount + 1);
+      const y = -item.height * ratio;
+      const side = index % 2 ? -1 : 1;
+      const length = item.width * (2.8 + (1 - ratio) * 1.5);
+      graphic.poly([0, y, side * length, y - item.width * 1.1, side * item.width * 0.45, y + item.width * 0.7])
+        .fill({ color: item.color, alpha: Math.min(0.72, item.alpha * 1.25) });
+    }
+    container.addChild(graphic);
+    container.position.set(item.x, item.y);
+    return container;
+  }
+
+  function createRockGraphic(PIXI, item) {
+    const graphic = new PIXI.Graphics();
+    const r = item.radius;
+    graphic.poly([-r * 1.05, 0, -r * 0.72, -r * 0.58, -r * 0.18, -r * 0.82, r * 0.58, -r * 0.62, r * 1.05, 0])
+      .fill({ color: item.color, alpha: item.alpha })
+      .stroke({ color: 0x4a6265, width: 0.8, alpha: item.alpha * 0.45 });
+    graphic.poly([-r * 0.72, -r * 0.57, -r * 0.18, -r * 0.82, r * 0.04, -r * 0.18])
+      .fill({ color: 0x466267, alpha: item.alpha * 0.16 });
+    graphic.position.set(item.x, item.y);
+    graphic.scale.x = item.skew;
+    return graphic;
+  }
+
+  function createCoralGraphic(PIXI, item) {
+    const container = new PIXI.Container();
+    const graphic = new PIXI.Graphics();
+    const half = item.width * 0.5;
+    graphic.moveTo(0, 0).lineTo(0, -item.height).stroke({ color: item.color, width: 4, alpha: item.alpha, cap: "round" });
+    graphic.moveTo(0, -item.height * 0.42).lineTo(-half, -item.height * 0.72).stroke({ color: item.color, width: 3, alpha: item.alpha * 0.9, cap: "round" });
+    graphic.moveTo(0, -item.height * 0.58).lineTo(half * 0.86, -item.height * 0.84).stroke({ color: item.color, width: 3, alpha: item.alpha * 0.9, cap: "round" });
+    graphic.moveTo(-half, -item.height * 0.72).lineTo(-half * 1.14, -item.height * 0.91).stroke({ color: item.color, width: 2, alpha: item.alpha * 0.76, cap: "round" });
+    container.addChild(graphic);
+    container.position.set(item.x, item.y);
+    return container;
+  }
+
+  function createJellyGraphic(PIXI, item) {
+    const container = new PIXI.Container();
+    const aura = new PIXI.Graphics()
+      .ellipse(0, -9, 45, 34)
+      .fill({ color: VIOLET, alpha: 0.055 });
+    const bell = new PIXI.Graphics()
+      .poly([-38, 0, -32, -19, -17, -33, 0, -39, 17, -33, 32, -19, 38, 0, 19, 7, 0, 3, -19, 7])
+      .fill({ color: 0xb8f6ee, alpha: item.alpha * 0.5 })
+      .stroke({ color: PEARL, width: 0.8, alpha: item.alpha * 1.3 });
+    bell.poly([-32, -18, 0, -39, 0, 3]).fill({ color: CYAN, alpha: item.alpha * 0.22 });
+    bell.poly([0, -39, 32, -18, 0, 3]).fill({ color: VIOLET, alpha: item.alpha * 0.24 });
+    bell.moveTo(-27, -8).bezierCurveTo(-12, -2, 12, -2, 27, -8)
+      .stroke({ color: PEARL, width: 0.7, alpha: item.alpha * 0.8 });
+
+    const tentacles = new PIXI.Graphics();
+    [-22, -8, 8, 22].forEach((x, index) => {
+      const length = 42 + (index % 2) * 16;
+      const bend = index % 2 ? 9 : -9;
+      tentacles.moveTo(x, 5)
+        .bezierCurveTo(x + bend, 18, x - bend, length * 0.7, x + bend * 0.5, length)
+        .stroke({ color: index % 2 ? VIOLET : CYAN, width: 0.8, alpha: item.alpha * 0.7 });
+    });
+    container.addChild(aura, tentacles, bell);
+    container.alpha = item.alpha + 0.28;
+    return { container, detail: tentacles, kind: item.kind };
+  }
+
+  function createRayGraphic(PIXI, item) {
+    const container = new PIXI.Container();
+    const tail = new PIXI.Graphics()
+      .moveTo(-35, 0).bezierCurveTo(-72, 6, -106, -12, -146, 2)
+      .stroke({ color: CYAN, width: 0.75, alpha: 0.3 });
+    const body = new PIXI.Graphics()
+      .poly([-42, 0, -13, -17, 0, -31, 13, -17, 47, 0, 13, 13, 0, 21, -13, 13])
+      .fill({ color: 0x7cc7c0, alpha: item.alpha })
+      .stroke({ color: PEARL, width: 0.75, alpha: 0.34 });
+    body.poly([-42, 0, 0, -31, 0, 21]).fill({ color: VIOLET, alpha: 0.07 });
+    body.poly([0, -31, 47, 0, 0, 21]).fill({ color: CYAN, alpha: 0.06 });
+    const coreLine = new PIXI.Graphics()
+      .moveTo(-31, 0).bezierCurveTo(-5, -4, 20, -4, 39, 0)
+      .stroke({ color: PEARL, width: 0.6, alpha: 0.28 });
+    container.addChild(tail, body, coreLine);
+    container.alpha = item.alpha + 0.2;
+    return { container, detail: body, kind: item.kind };
+  }
+
+  function createSchoolGraphic(PIXI, item) {
+    const container = new PIXI.Container();
+    const members = [];
+    for (let index = 0; index < item.count; index += 1) {
+      const row = index % 3;
+      const member = new PIXI.Graphics()
+        .poly([-8, 0, -15, -5, -13, 0, -15, 5])
+        .fill({ color: index % 2 ? VIOLET : CYAN, alpha: item.alpha * 0.72 })
+        .poly([-8, 0, 0, -4, 9, 0, 0, 4])
+        .fill({ color: PEARL, alpha: item.alpha * 0.62 });
+      member.position.set(index * 22 - item.count * 11, (row - 1) * 14 + (index % 2 ? 4 : -3));
+      member.ecologyBaseY = member.y;
+      member.scale.set(0.72 + (index % 4) * 0.08);
+      members.push(member);
+      container.addChild(member);
+    }
+    container.alpha = 0.72;
+    return { container, detail: members, kind: item.kind };
+  }
+
+  function createSeahorseGraphic(PIXI, item) {
+    const container = new PIXI.Container();
+    const body = new PIXI.Graphics()
+      .moveTo(2, -32).bezierCurveTo(-12, -23, -10, 2, 1, 13)
+      .bezierCurveTo(12, 24, 8, 39, -5, 42)
+      .bezierCurveTo(-18, 45, -19, 34, -11, 30)
+      .stroke({ color: CYAN, width: 4.2, alpha: item.alpha, cap: "round" })
+      .circle(4, -35, 10)
+      .fill({ color: 0x8fc8b4, alpha: item.alpha * 0.58 })
+      .moveTo(10, -37).lineTo(23, -33)
+      .stroke({ color: PEARL, width: 1.1, alpha: item.alpha * 0.9 });
+    const fins = new PIXI.Graphics()
+      .poly([-5, -13, -21, -21, -17, -5])
+      .fill({ color: VIOLET, alpha: item.alpha * 0.38 })
+      .stroke({ color: PEARL, width: 0.55, alpha: item.alpha * 0.55 });
+    const eye = new PIXI.Graphics().circle(7, -38, 1.6).fill({ color: PEARL, alpha: 0.8 });
+    container.addChild(body, fins, eye);
+    container.alpha = 0.76;
+    return { container, detail: fins, kind: item.kind };
+  }
+
+  function createWildlifeGraphic(PIXI, item) {
+    if (item.kind === "jelly") return createJellyGraphic(PIXI, item);
+    if (item.kind === "ray") return createRayGraphic(PIXI, item);
+    if (item.kind === "school") return createSchoolGraphic(PIXI, item);
+    return createSeahorseGraphic(PIXI, item);
+  }
+
+  async function createPixiRenderer(options, onContextLost) {
+    const PIXI = globalObject.PIXI;
+    if (!PIXI || !PIXI.Application) throw new Error("PixiJS ä¸å¯ç”¨");
+
+    const { host, onSelect, reducedMotion } = options;
+    const mobile = isMobileViewport();
+    const interactionTarget = host.closest(".aquarium-panel") || host;
+    const app = new PIXI.Application();
+    await app.init({
+      antialias: !mobile,
+      autoDensity: true,
+      backgroundAlpha: 0,
+      preference: "webgl",
+      powerPreference: "high-performance",
+      resolution: Math.min(globalObject.devicePixelRatio || 1, mobile ? 1.5 : 2),
+      resizeTo: host,
+    });
+
+    app.canvas.className = "aquarium-surface";
+    app.canvas.setAttribute("aria-hidden", "true");
+    host.replaceChildren(app.canvas);
+    app.stage.sortableChildren = true;
+    app.ticker.maxFPS = mobile ? 40 : 60;
+
+    const backdrop = new PIXI.Graphics();
+    const rayLayer = new PIXI.Graphics();
+    const farLayer = new PIXI.Container();
+    const midLayer = new PIXI.Container();
+    const wildlifeLayer = new PIXI.Container();
+    const fishLayer = new PIXI.Container();
+    const frontLayer = new PIXI.Container();
+    const particleLayer = new PIXI.Container();
+    backdrop.zIndex = 0;
+    rayLayer.zIndex = 1;
+    farLayer.zIndex = 2;
+    midLayer.zIndex = 3;
+    wildlifeLayer.zIndex = 3.5;
+    fishLayer.zIndex = 4;
+    frontLayer.zIndex = 5;
+    particleLayer.zIndex = 6;
+    fishLayer.sortableChildren = true;
+    app.stage.addChild(backdrop, rayLayer, farLayer, midLayer, wildlifeLayer, fishLayer, frontLayer, particleLayer);
+
+    let fish = options.fish || [];
+    let selectedId = options.selectedId || null;
+    let destroyed = false;
+    let width = Math.max(host.clientWidth, 1);
+    let height = Math.max(host.clientHeight, 1);
+    let metrics = worldMetrics(width, height);
+    let environment = buildEnvironmentData(metrics.width, metrics.height, mobile);
+    let wildlife = buildWildlifeData(metrics.width, metrics.height, mobile);
+    let elapsed = 0;
+    const camera = {
+      vx: 0,
+      vy: 0,
+      x: (metrics.width - width) * 0.5,
+      y: (metrics.height - height) * 0.5,
+    };
+    const views = new Map();
+    const states = new Map();
+    const plants = [];
+    const particles = [];
+    const wildlifeViews = [];
+    let gesture = null;
+
+    function drawBackdrop() {
+      backdrop.clear()
+        .rect(0, 0, width, height).fill({ color: 0x041019 })
+        .ellipse(width * 0.7, height * 0.12, width * 0.72, height * 0.48).fill({ color: 0x174b55, alpha: 0.12 })
+        .ellipse(width * 0.22, height * 0.62, width * 0.62, height * 0.58).fill({ color: VIOLET, alpha: 0.045 })
+        .rect(0, height * 0.72, width, height * 0.28).fill({ color: 0x02090d, alpha: 0.32 });
+      rayLayer.clear();
+      const rayCount = mobile ? 3 : 6;
+      for (let index = 0; index < rayCount; index += 1) {
+        const start = width * (0.03 + index * 0.17);
+        rayLayer.poly([start, -20, start + width * 0.045, -20, start + width * 0.2, height, start - width * 0.05, height])
+          .fill({ color: index % 2 ? VIOLET : CYAN, alpha: 0.012 + index * 0.002 });
+      }
+    }
+
+    function clearLayer(layer) {
+      layer.removeChildren().forEach((child) => child.destroy({ children: true }));
+    }
+
+    function populateEnvironmentLayer(layer, items, groundColor, groundY) {
+      const ground = new PIXI.Graphics()
+        .rect(0, groundY, metrics.width, metrics.height - groundY + 60)
+        .fill({ color: groundColor, alpha: 0.78 });
+      layer.addChild(ground);
+      items.forEach((item) => {
+        let display;
+        if (item.kind === "kelp") display = createKelpGraphic(PIXI, item);
+        else if (item.kind === "coral") display = createCoralGraphic(PIXI, item);
+        else display = createRockGraphic(PIXI, item);
+        layer.addChild(display);
+        if (item.kind !== "rock") plants.push({ display, item });
+      });
+    }
+
+    function buildEnvironment() {
+      plants.length = 0;
+      clearLayer(farLayer);
+      clearLayer(midLayer);
+      clearLayer(frontLayer);
+      populateEnvironmentLayer(farLayer, environment.far, 0x07161b, metrics.height * 0.9);
+      populateEnvironmentLayer(midLayer, environment.mid, 0x071115, metrics.height * 0.94);
+      populateEnvironmentLayer(frontLayer, environment.front, 0x03090c, metrics.height * 0.975);
+    }
+
+    function buildWildlife() {
+      clearLayer(wildlifeLayer);
+      wildlifeViews.length = 0;
+      wildlife.forEach((item) => {
+        const view = createWildlifeGraphic(PIXI, item);
+        view.item = item;
+        wildlifeViews.push(view);
+        wildlifeLayer.addChild(view.container);
+      });
+      host.dataset.wildlifeCount = String(wildlife.length);
+      host.dataset.wildlifeKinds = [...new Set(wildlife.map((item) => item.kind))].join(",");
+    }
+
+    function seedParticles() {
+      clearLayer(particleLayer);
+      particles.length = 0;
+      const count = reducedMotion ? 12 : mobile ? 24 : 52;
+      for (let index = 0; index < count; index += 1) {
+        const hash = core.hashString(`eco-particle-${index}`);
+        const radius = 0.6 + (hash % 22) / 10;
+        const graphic = new PIXI.Graphics().circle(0, 0, radius)
+          .fill({ color: index % 7 === 0 ? VIOLET : CYAN, alpha: radius > 2 ? 0.13 : 0.28 });
+        const particle = {
+          drift: ((hash >>> 8) % 12) / 10,
+          graphic,
+          phase: (hash % 628) / 100,
+          speed: 5 + ((hash >>> 21) % 18),
+          x: ((hash >>> 3) % 1000) / 1000 * width,
+          y: ((hash >>> 13) % 1000) / 1000 * height,
+        };
+        graphic.position.set(particle.x, particle.y);
+        particles.push(particle);
+        particleLayer.addChild(graphic);
+      }
+    }
+
+    function rebuildFish() {
+      const previousStates = new Map(states);
+      clearLayer(fishLayer);
+      views.clear();
+      states.clear();
+      fish.forEach((item) => {
+        const view = createGlassFish(PIXI, item);
+        const state = previousStates.get(item.id) || createMotionState(item, metrics.width, metrics.height);
+        state.x = clamp(state.x, 28, metrics.width - 28);
+        state.y = clamp(state.y, 28, metrics.height - 28);
+        state.patrolY = clamp(state.patrolY, metrics.height * 0.14, metrics.height * 0.82);
+        view.container.position.set(state.x, state.y);
+        view.container.zIndex = Math.round(state.traits.depth * 100);
+        views.set(item.id, view);
+        states.set(item.id, state);
+        fishLayer.addChild(view.container);
+      });
+    }
+
+    function applyCamera() {
+      farLayer.position.set(-camera.x * 0.24, -camera.y * 0.18);
+      midLayer.position.set(-camera.x * 0.63, -camera.y * 0.58);
+      wildlifeLayer.position.set(-camera.x * 0.82, -camera.y * 0.78);
+      fishLayer.position.set(-camera.x, -camera.y);
+      frontLayer.position.set(-camera.x * 1.04, -camera.y * 1.02);
+      const cameraX = String(Math.round(camera.x));
+      const cameraY = String(Math.round(camera.y));
+      if (host.dataset.cameraX !== cameraX) host.dataset.cameraX = cameraX;
+      if (host.dataset.cameraY !== cameraY) host.dataset.cameraY = cameraY;
+      host.dataset.worldWidth = String(Math.round(metrics.width));
+      host.dataset.worldHeight = String(Math.round(metrics.height));
+      host.dataset.environmentCount = String(environment.far.length + environment.mid.length + environment.front.length);
+    }
+
+    function updateCamera(dt) {
+      const maxX = Math.max(0, metrics.width - width);
+      const maxY = Math.max(0, metrics.height - height);
+      if (!gesture || gesture.type !== "camera") {
+        if (reducedMotion) {
+          camera.vx = 0;
+          camera.vy = 0;
+        } else {
+          camera.x += camera.vx * dt;
+          camera.y += camera.vy * dt;
+          const damping = Math.pow(0.9, dt * 60);
+          camera.vx *= damping;
+          camera.vy *= damping;
+        }
+      }
+      const targetX = clamp(camera.x, 0, maxX);
+      const targetY = clamp(camera.y, 0, maxY);
+      if (!gesture || gesture.type !== "camera") {
+        camera.x = lerp(camera.x, targetX, Math.min(1, dt * 8.5));
+        camera.y = lerp(camera.y, targetY, Math.min(1, dt * 8.5));
+      }
+      camera.x = clamp(camera.x, -OVERSCROLL, maxX + OVERSCROLL);
+      camera.y = clamp(camera.y, -OVERSCROLL, maxY + OVERSCROLL);
+    }
+
+    function update(ticker) {
+      if (destroyed || document.hidden) return;
+      const dt = Math.min(ticker.deltaMS, 45) / 1000;
+      elapsed += dt;
+      updateCamera(dt);
+      updateFishMotion({
+        camera,
+        dt,
+        elapsed,
+        fish,
+        mobile,
+        obstacles: environment.obstacles,
+        reducedMotion,
+        selectedId,
+        states,
+        viewportHeight: height,
+        viewportWidth: width,
+        worldHeight: metrics.height,
+        worldWidth: metrics.width,
+      });
+
+      plants.forEach(({ display, item }) => {
+        display.rotation = Math.sin(elapsed * (reducedMotion ? 0.16 : 0.42) + item.phase) * item.sway * (reducedMotion ? 0.22 : 1);
+      });
+
+      wildlifeViews.forEach((view) => {
+        const pose = wildlifePose(view.item, elapsed, metrics.width, metrics.height, reducedMotion);
+        const direction = view.item.direction || 1;
+        const scale = view.item.size * pose.pulse;
+        view.container.position.set(pose.x, pose.y);
+        view.container.rotation = pose.rotation;
+        view.container.scale.set(scale * direction, scale);
+        if (view.kind === "jelly") {
+          view.detail.scale.y = 0.9 + Math.sin(elapsed * 0.82 + view.item.phase) * (reducedMotion ? 0.015 : 0.08);
+        } else if (view.kind === "ray") {
+          view.detail.scale.y = 0.9 + Math.sin(elapsed * 0.72 + view.item.phase) * (reducedMotion ? 0.02 : 0.16);
+        } else if (view.kind === "school") {
+          view.detail.forEach((member, index) => {
+            member.y = member.ecologyBaseY + Math.sin(elapsed * 1.1 + view.item.phase + index * 0.8) * (reducedMotion ? 0.35 : 2.4);
+          });
+        } else {
+          view.detail.rotation = Math.sin(elapsed * 1.5 + view.item.phase) * (reducedMotion ? 0.015 : 0.12);
+        }
+      });
+
+      particles.forEach((particle) => {
+        particle.y -= particle.speed * dt;
+        particle.x += Math.sin(elapsed * 0.44 + particle.phase) * particle.drift * dt;
+        if (particle.y < -8) {
+          particle.y = height + 8;
+          particle.x = (particle.x + width * 0.31) % width;
+        }
+        particle.graphic.position.set(particle.x, particle.y);
+      });
+
+      fish.forEach((item) => {
+        const view = views.get(item.id);
+        const state = states.get(item.id);
+        if (!view || !state) return;
+        const isSelected = item.id === selectedId;
+        if (isSelected) {
+          const selectedX = String(Math.round(state.x - camera.x));
+          const selectedY = String(Math.round(state.y - camera.y));
+          if (host.dataset.selectedFishX !== selectedX) host.dataset.selectedFishX = selectedX;
+          if (host.dataset.selectedFishY !== selectedY) host.dataset.selectedFishY = selectedY;
+          host.dataset.selectedFishId = item.id;
+        }
+        const depthScale = 0.62 + state.traits.depth * 0.54;
+        const velocityRatio = clamp(Math.hypot(state.vx, state.vy) / Math.max(state.baseSpeed, 1), 0.25, 1.8);
+        const dragScale = state.dragging ? 1.13 : 1;
+        const scale = view.baseScale * depthScale * dragScale;
+        view.container.position.set(state.x, state.y);
+        view.container.scale.set(scale * (state.visualDirection < 0 ? -1 : 1), scale);
+        view.container.rotation = clamp(state.vy / Math.max(Math.abs(state.vx), 20) * 0.16, -0.2, 0.2) * (state.visualDirection < 0 ? -1 : 1);
+        view.container.alpha = selectedId && !isSelected ? 0.48 : 0.74 + state.traits.depth * 0.26;
+        view.tail.rotation = Math.sin(elapsed * (2.4 + item.speed * 1.7) + state.phase) * state.traits.finAmplitude * (0.38 + velocityRatio * 0.34);
+        view.fins.rotation = Math.sin(elapsed * 1.35 + state.phase) * state.traits.finAmplitude * 0.14;
+        view.aura.alpha = state.dragging ? 1 : isSelected ? 0.72 : 0.32;
+      });
+      applyCamera();
+    }
+
+    function screenPoint(event) {
+      const bounds = host.getBoundingClientRect();
+      return { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
+    }
+
+    function fishAtPoint(point) {
+      const worldX = point.x + camera.x;
+      const worldY = point.y + camera.y;
+      const candidates = [...fish].sort((a, b) => core.deriveVisualTraits(b.seed).depth - core.deriveVisualTraits(a.seed).depth);
+      return candidates.find((item) => {
+        const state = states.get(item.id);
+        if (!state) return false;
+        const radius = 68 * item.size * (0.62 + state.traits.depth * 0.54);
+        return Math.hypot(state.x - worldX, state.y - worldY) <= radius;
+      }) || null;
+    }
+
+    function handlePointerDown(event) {
+      if (event.button !== 0 || gesture) return;
+      const point = screenPoint(event);
+      const hit = fishAtPoint(point);
+      const now = Date.now();
+      gesture = {
+        fishId: hit?.id || null,
+        lastTime: now,
+        lastX: point.x,
+        lastY: point.y,
+        moved: false,
+        pointerId: event.pointerId,
+        startX: point.x,
+        startY: point.y,
+        type: hit ? "fish" : "camera",
+      };
+      if (hit) {
+        const state = states.get(hit.id);
+        state.dragOffsetX = state.x - (point.x + camera.x);
+        state.dragOffsetY = state.y - (point.y + camera.y);
+        state.releaseTimer = 0;
+        state.dragging = true;
+        state.vx = 0;
+        state.vy = 0;
+      } else {
+        camera.vx = 0;
+        camera.vy = 0;
+      }
+      host.setPointerCapture(event.pointerId);
+      interactionTarget.focus({ preventScroll: true });
+      event.preventDefault();
+    }
+
+    function handlePointerMove(event) {
+      if (!gesture || gesture.pointerId !== event.pointerId) return;
+      const point = screenPoint(event);
+      const totalDistance = Math.hypot(point.x - gesture.startX, point.y - gesture.startY);
+      if (!gesture.moved && totalDistance >= DRAG_THRESHOLD) {
+        gesture.moved = true;
+        host.dataset.interaction = gesture.type === "fish" ? "dragging-fish" : "panning";
+      }
+      const now = Date.now();
+      const dt = Math.max(16, now - gesture.lastTime) / 1000;
+      const dx = point.x - gesture.lastX;
+      const dy = point.y - gesture.lastY;
+      if (gesture.moved) {
+        if (gesture.type === "camera") {
+          camera.x -= dx;
+          camera.y -= dy;
+          camera.vx = clamp(-dx / dt, -900, 900);
+          camera.vy = clamp(-dy / dt, -900, 900);
+        } else {
+          const state = states.get(gesture.fishId);
+          if (state) {
+            state.x = clamp(point.x + camera.x + state.dragOffsetX, 28, metrics.width - 28);
+            state.y = clamp(point.y + camera.y + state.dragOffsetY, 28, metrics.height - 28);
+            state.vx = clamp(dx / dt, -780, 780);
+            state.vy = clamp(dy / dt, -780, 780);
+            if (Math.abs(state.vx) > 2) state.visualDirection = state.vx < 0 ? -1 : 1;
+          }
+        }
+      }
+      gesture.lastX = point.x;
+      gesture.lastY = point.y;
+      gesture.lastTime = now;
+      event.preventDefault();
+    }
+
+    function finishGesture(event, cancelled = false) {
+      if (!gesture || gesture.pointerId !== event.pointerId) return;
+      const finished = gesture;
+      host.dataset.lastGesture = finished.type;
+      host.dataset.lastGestureMoved = String(finished.moved && !cancelled);
+      if (finished.type === "fish") host.dataset.lastDraggedFish = finished.fishId;
+      if (finished.type === "fish") {
+        const state = states.get(finished.fishId);
+        if (state) {
+          state.dragging = false;
+          if (finished.moved && !cancelled) {
+            if (reducedMotion) {
+              state.vx = state.direction * state.baseSpeed * 0.35;
+              state.vy = 0;
+            }
+            state.releaseTimer = reducedMotion ? 0 : 0.9;
+            state.patrolY = clamp(state.y, metrics.height * 0.14, metrics.height * 0.82);
+          } else {
+            state.vx = state.direction * state.baseSpeed * 0.55;
+            state.vy = 0;
+          }
+        }
+        if (!finished.moved && !cancelled) onSelect(finished.fishId);
+      } else if (reducedMotion) {
+        camera.vx = 0;
+        camera.vy = 0;
+      }
+      gesture = null;
+      delete host.dataset.interaction;
+      if (host.hasPointerCapture(event.pointerId)) host.releasePointerCapture(event.pointerId);
+      event.preventDefault();
+    }
+
+    function handleKeyDown(event) {
+      const amount = event.shiftKey ? 160 : 64;
+      const moves = {
+        ArrowDown: [0, amount],
+        ArrowLeft: [-amount, 0],
+        ArrowRight: [amount, 0],
+        ArrowUp: [0, -amount],
+      };
+      const move = moves[event.key];
+      if (!move) return;
+      panBy(move[0], move[1]);
+      event.preventDefault();
+    }
+
+    function panBy(dx, dy) {
+      const maxX = Math.max(0, metrics.width - width);
+      const maxY = Math.max(0, metrics.height - height);
+      camera.x = clamp(camera.x + dx, 0, maxX);
+      camera.y = clamp(camera.y + dy, 0, maxY);
+      camera.vx = 0;
+      camera.vy = 0;
+      applyCamera();
+    }
+
+    function resize() {
+      if (destroyed) return;
+      const nextWidth = Math.max(host.clientWidth, 1);
+      const nextHeight = Math.max(host.clientHeight, 1);
+      const nextMetrics = worldMetrics(nextWidth, nextHeight);
+      const cameraRatioX = camera.x / Math.max(metrics.width - width, 1);
+      const cameraRatioY = camera.y / Math.max(metrics.height - height, 1);
+      const worldRatioX = nextMetrics.width / metrics.width;
+      const worldRatioY = nextMetrics.height / metrics.height;
+      states.forEach((state) => {
+        state.x *= worldRatioX;
+        state.y *= worldRatioY;
+        state.patrolY *= worldRatioY;
+      });
+      width = nextWidth;
+      height = nextHeight;
+      metrics = nextMetrics;
+      camera.x = clamp(cameraRatioX * Math.max(metrics.width - width, 0), 0, Math.max(metrics.width - width, 0));
+      camera.y = clamp(cameraRatioY * Math.max(metrics.height - height, 0), 0, Math.max(metrics.height - height, 0));
+      environment = buildEnvironmentData(metrics.width, metrics.height, isMobileViewport());
+      wildlife = buildWildlifeData(metrics.width, metrics.height, isMobileViewport());
+      host.dataset.worldWidth = String(Math.round(metrics.width));
+      host.dataset.worldHeight = String(Math.round(metrics.height));
+      host.dataset.environmentCount = String(environment.far.length + environment.mid.length + environment.front.length);
+      app.renderer.resize(width, height);
+      drawBackdrop();
+      buildEnvironment();
+      buildWildlife();
+      seedParticles();
+      applyCamera();
+    }
+
+    function setFish(nextFish, nextSelectedId) {
+      fish = Array.isArray(nextFish) ? nextFish.slice(0, 12) : [];
+      selectedId = nextSelectedId || null;
+      rebuildFish();
+    }
+
+    function focusFish(id) {
+      selectedId = id || null;
+      const state = states.get(selectedId);
+      if (!state) return;
+      const observationY = height * (isMobileViewport() ? 0.34 : 0.52);
+      camera.x = clamp(state.x - width * 0.56, 0, Math.max(metrics.width - width, 0));
+      camera.y = clamp(state.y - observationY, 0, Math.max(metrics.height - height, 0));
+      if (isMobileViewport()) {
+        state.y = clamp(camera.y + observationY, 28, metrics.height - 28);
+        state.patrolY = state.y;
+      }
+      camera.vx = 0;
+      camera.vy = 0;
+      applyCamera();
+    }
+
+    function pauseWhenHidden() {
+      if (document.hidden) app.ticker.stop();
+      else app.ticker.start();
+    }
+
+    function contextLost(event) {
+      event.preventDefault();
+      onContextLost();
+    }
+
+    function destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      host.removeEventListener("pointerdown", handlePointerDown);
+      host.removeEventListener("pointermove", handlePointerMove);
+      host.removeEventListener("pointerup", finishGesture);
+      host.removeEventListener("pointercancel", handlePointerCancel);
+      interactionTarget.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("visibilitychange", pauseWhenHidden);
+      globalObject.removeEventListener("resize", resize);
+      app.canvas.removeEventListener("webglcontextlost", contextLost);
+      app.destroy(true, { children: true });
+    }
+
+    function handlePointerCancel(event) {
+      finishGesture(event, true);
+    }
+
+    drawBackdrop();
+    buildEnvironment();
+    buildWildlife();
+    seedParticles();
+    rebuildFish();
+    applyCamera();
+    host.addEventListener("pointerdown", handlePointerDown);
+    host.addEventListener("pointermove", handlePointerMove);
+    host.addEventListener("pointerup", finishGesture);
+    host.addEventListener("pointercancel", handlePointerCancel);
+    interactionTarget.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("visibilitychange", pauseWhenHidden);
+    globalObject.addEventListener("resize", resize, { passive: true });
+    app.canvas.addEventListener("webglcontextlost", contextLost);
+    app.ticker.add(update);
+
+    return { destroy, focusFish, mode: "webgl", panBy, resize, setFish };
+  }
+
+  function createCanvasRenderer(options) {
+    const { host, onSelect, reducedMotion } = options;
+    const interactionTarget = host.closest(".aquarium-panel") || host;
+    const canvas = document.createElement("canvas");
+    canvas.className = "aquarium-surface fallback-canvas";
+    canvas.setAttribute("aria-hidden", "true");
+    const context = canvas.getContext("2d", { alpha: false });
+    if (!context) throw new Error("Canvas 2D ä¸å¯ç”¨");
+    host.replaceChildren(canvas);
+
+    let fish = (options.fish || []).slice(0, 12);
+    let selectedId = options.selectedId || null;
+    let width = 1;
+    let height = 1;
+    let dpr = 1;
+    let metrics = worldMetrics(width, height);
+    let environment = buildEnvironmentData(metrics.width, metrics.height, isMobileViewport());
+    let wildlife = buildWildlifeData(metrics.width, metrics.height, isMobileViewport());
+    let lastFrame = 0;
+    let elapsed = 0;
+    let frameId = 0;
+    let destroyed = false;
+    let gesture = null;
+    const camera = { vx: 0, vy: 0, x: 0, y: 0 };
+    const states = new Map();
+    const bubbles = Array.from({ length: reducedMotion ? 10 : isMobileViewport() ? 20 : 38 }, (_, index) => {
+      const hash = core.hashString(`fallback-bubble-${index}`);
+      return {
+        phase: (hash % 628) / 100,
+        r: 0.7 + (hash % 24) / 10,
+        speed: 0.004 + ((hash >>> 21) % 14) / 1000,
+        x: ((hash >>> 4) % 1000) / 1000,
+        y: ((hash >>> 14) % 1000) / 1000,
+      };
+    });
+
+    function syncStates() {
+      const validIds = new Set(fish.map((item) => item.id));
+      states.forEach((_, id) => {
+        if (!validIds.has(id)) states.delete(id);
+      });
+      fish.forEach((item) => {
+        if (!states.has(item.id)) states.set(item.id, createMotionState(item, metrics.width, metrics.height));
+      });
+    }
+
+    function resize() {
+      const previousWidth = width;
+      const previousHeight = height;
+      const previousMetrics = metrics;
+      width = Math.max(host.clientWidth, 1);
+      height = Math.max(host.clientHeight, 1);
+      metrics = worldMetrics(width, height);
+      dpr = Math.min(globalObject.devicePixelRatio || 1, isMobileViewport() ? 1.5 : 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      states.forEach((state) => {
+        state.x *= metrics.width / Math.max(previousMetrics.width, 1);
+        state.y *= metrics.height / Math.max(previousMetrics.height, 1);
+        state.patrolY *= metrics.height / Math.max(previousMetrics.height, 1);
+      });
+      camera.x *= Math.max(metrics.width - width, 1) / Math.max(previousMetrics.width - previousWidth, 1);
+      camera.y *= Math.max(metrics.height - height, 1) / Math.max(previousMetrics.height - previousHeight, 1);
+      camera.x = clamp(camera.x || (metrics.width - width) * 0.5, 0, Math.max(metrics.width - width, 0));
+      camera.y = clamp(camera.y || (metrics.height - height) * 0.5, 0, Math.max(metrics.height - height, 0));
+      environment = buildEnvironmentData(metrics.width, metrics.height, isMobileViewport());
+      wildlife = buildWildlifeData(metrics.width, metrics.height, isMobileViewport());
+      host.dataset.worldWidth = String(Math.round(metrics.width));
+      host.dataset.worldHeight = String(Math.round(metrics.height));
+      host.dataset.environmentCount = String(environment.far.length + environment.mid.length + environment.front.length);
+      host.dataset.wildlifeCount = String(wildlife.length);
+      host.dataset.wildlifeKinds = [...new Set(wildlife.map((item) => item.kind))].join(",");
+    }
+
+    function updateCamera(dt) {
+      const maxX = Math.max(0, metrics.width - width);
+      const maxY = Math.max(0, metrics.height - height);
+      if (!gesture || gesture.type !== "camera") {
+        if (reducedMotion) {
+          camera.vx = 0;
+          camera.vy = 0;
+        } else {
+          camera.x += camera.vx * dt;
+          camera.y += camera.vy * dt;
+          const damping = Math.pow(0.9, dt * 60);
+          camera.vx *= damping;
+          camera.vy *= damping;
+        }
+        camera.x = lerp(camera.x, clamp(camera.x, 0, maxX), Math.min(1, dt * 8.5));
+        camera.y = lerp(camera.y, clamp(camera.y, 0, maxY), Math.min(1, dt * 8.5));
+      }
+      camera.x = clamp(camera.x, -OVERSCROLL, maxX + OVERSCROLL);
+      camera.y = clamp(camera.y, -OVERSCROLL, maxY + OVERSCROLL);
+    }
+
+    function polygon(points, fill, stroke, alpha = 1) {
+      context.beginPath();
+      context.moveTo(points[0][0], points[0][1]);
+      points.slice(1).forEach(([x, y]) => context.lineTo(x, y));
+      context.closePath();
+      context.globalAlpha = alpha;
+      context.fillStyle = fill;
+      context.fill();
+      if (stroke) {
+        context.strokeStyle = stroke;
+        context.lineWidth = 0.8;
+        context.stroke();
+      }
+      context.globalAlpha = 1;
+    }
+
+    function drawKelp(item, parallax) {
+      const x = item.x - camera.x * parallax;
+      const y = item.y - camera.y * parallax;
+      const sway = Math.sin(elapsed * (reducedMotion ? 0.16 : 0.42) + item.phase) * item.height * item.sway * (reducedMotion ? 0.2 : 1);
+      context.globalAlpha = item.alpha;
+      context.strokeStyle = `#${item.color.toString(16).padStart(6, "0")}`;
+      context.lineWidth = item.width;
+      context.lineCap = "round";
+      context.beginPath();
+      context.moveTo(x, y);
+      context.bezierCurveTo(x - sway * 0.3, y - item.height * 0.34, x + sway * 0.6, y - item.height * 0.7, x + sway, y - item.height);
+      context.stroke();
+      context.globalAlpha = 1;
+    }
+
+    function drawRock(item, parallax) {
+      const x = item.x - camera.x * parallax;
+      const y = item.y - camera.y * parallax;
+      context.save();
+      context.translate(x, y);
+      context.scale(item.skew, 1);
+      const color = `#${item.color.toString(16).padStart(6, "0")}`;
+      polygon([[-item.radius, 0], [-item.radius * 0.65, -item.radius * 0.55], [-item.radius * 0.12, -item.radius * 0.8], [item.radius * 0.62, -item.radius * 0.58], [item.radius, 0]], color, "#3d5559", item.alpha);
+      context.restore();
+    }
+
+    function drawCoral(item, parallax) {
+      const x = item.x - camera.x * parallax;
+      const y = item.y - camera.y * parallax;
+      context.globalAlpha = item.alpha;
+      context.strokeStyle = `#${item.color.toString(16).padStart(6, "0")}`;
+      context.lineWidth = 3;
+      context.lineCap = "round";
+      context.beginPath();
+      context.moveTo(x, y);
+      context.lineTo(x, y - item.height);
+      context.moveTo(x, y - item.height * 0.42);
+      context.lineTo(x - item.width * 0.5, y - item.height * 0.72);
+      context.moveTo(x, y - item.height * 0.58);
+      context.lineTo(x + item.width * 0.43, y - item.height * 0.84);
+      context.stroke();
+      context.globalAlpha = 1;
+    }
+
+    function drawEnvironmentLayer(items, parallax, groundRatio, groundColor) {
+      const groundY = metrics.height * groundRatio - camera.y * parallax;
+      context.fillStyle = groundColor;
+      context.fillRect(-camera.x * parallax, groundY, metrics.width, metrics.height - groundY + 100);
+      items.forEach((item) => {
+        if (item.kind === "kelp") drawKelp(item, parallax);
+        else if (item.kind === "coral") drawCoral(item, parallax);
+        else drawRock(item, parallax);
+      });
+    }
+
+    function drawWildlife() {
+      wildlife.forEach((item) => {
+        const pose = wildlifePose(item, elapsed, metrics.width, metrics.height, reducedMotion);
+        const x = pose.x - camera.x * 0.82;
+        const y = pose.y - camera.y * 0.78;
+        const direction = item.direction || 1;
+        context.save();
+        context.translate(x, y);
+        context.rotate(pose.rotation);
+        context.scale(item.size * pose.pulse * direction, item.size * pose.pulse);
+        context.lineCap = "round";
+        context.lineJoin = "round";
+
+        if (item.kind === "jelly") {
+          context.shadowColor = "rgba(141,125,255,.16)";
+          context.shadowBlur = 15;
+          polygon([[-38, 0], [-32, -19], [-17, -33], [0, -39], [17, -33], [32, -19], [38, 0], [19, 7], [0, 3], [-19, 7]], "rgba(184,246,238,.14)", "rgba(244,241,234,.42)", item.alpha + 0.18);
+          context.shadowBlur = 0;
+          [-22, -8, 8, 22].forEach((offset, index) => {
+            const length = 42 + (index % 2) * 16;
+            const bend = index % 2 ? 9 : -9;
+            context.beginPath();
+            context.moveTo(offset, 5);
+            context.bezierCurveTo(offset + bend, 18, offset - bend, length * 0.7, offset + bend * 0.5, length);
+            context.strokeStyle = index % 2 ? "rgba(141,125,255,.28)" : "rgba(101,241,225,.28)";
+            context.lineWidth = 0.8;
+            context.stroke();
+          });
+        } else if (item.kind === "ray") {
+          context.beginPath();
+          context.moveTo(-35, 0);
+          context.bezierCurveTo(-72, 6, -106, -12, -146, 2);
+          context.strokeStyle = "rgba(101,241,225,.24)";
+          context.lineWidth = 0.8;
+          context.stroke();
+          context.scale(1, 0.9 + Math.sin(elapsed * 0.72 + item.phase) * (reducedMotion ? 0.02 : 0.16));
+          polygon([[-42, 0], [-13, -17], [0, -31], [13, -17], [47, 0], [13, 13], [0, 21], [-13, 13]], "rgba(124,199,192,.17)", "rgba(244,241,234,.28)", item.alpha + 0.22);
+        } else if (item.kind === "school") {
+          for (let index = 0; index < item.count; index += 1) {
+            const row = index % 3;
+            const memberX = index * 22 - item.count * 11;
+            const memberY = (row - 1) * 14 + (index % 2 ? 4 : -3) + Math.sin(elapsed * 1.1 + item.phase + index * 0.8) * (reducedMotion ? 0.35 : 2.4);
+            context.save();
+            context.translate(memberX, memberY);
+            context.scale(0.72 + (index % 4) * 0.08, 0.72 + (index % 4) * 0.08);
+            polygon([[-8, 0], [-15, -5], [-13, 0], [-15, 5]], index % 2 ? "#8d7dff" : "#65f1e1", null, item.alpha * 0.48);
+            polygon([[-8, 0], [0, -4], [9, 0], [0, 4]], "#f4f1ea", null, item.alpha * 0.42);
+            context.restore();
+          }
+        } else {
+          context.beginPath();
+          context.moveTo(2, -32);
+          context.bezierCurveTo(-12, -23, -10, 2, 1, 13);
+          context.bezierCurveTo(12, 24, 8, 39, -5, 42);
+          context.bezierCurveTo(-18, 45, -19, 34, -11, 30);
+          context.strokeStyle = "rgba(101,241,225,.38)";
+          context.lineWidth = 4.2;
+          context.stroke();
+          context.beginPath();
+          context.arc(4, -35, 10, 0, TAU);
+          context.fillStyle = "rgba(143,200,180,.28)";
+          context.fill();
+          context.beginPath();
+          context.moveTo(10, -37);
+          context.lineTo(23, -33);
+          context.strokeStyle = "rgba(244,241,234,.5)";
+          context.lineWidth = 1;
+          context.stroke();
+        }
+        context.restore();
+      });
+    }
+
+    function drawFish(item, state) {
+      const selected = item.id === selectedId;
+      const depthScale = 0.62 + state.traits.depth * 0.54;
+      const scale = item.size * depthScale * (state.dragging ? 1.14 : 1);
+      const flip = state.visualDirection < 0 ? -1 : 1;
+      const x = state.x - camera.x;
+      const y = state.y - camera.y;
+      context.save();
+      context.translate(x, y);
+      context.rotate(clamp(state.vy / Math.max(Math.abs(state.vx), 20) * 0.16, -0.2, 0.2) * (flip < 0 ? -1 : 1));
+      context.scale(scale * flip, scale);
+      context.globalAlpha = selectedId && !selected ? 0.48 : 0.92;
+      context.shadowColor = state.dragging || selected ? item.primary : "transparent";
+      context.shadowBlur = state.dragging ? 24 : selected ? 15 : 0;
+      const tailWave = Math.sin(elapsed * (2.4 + item.speed) + state.phase) * 8;
+      polygon([[-44, 0], [-76, -23 + tailWave], [-66, 0]], item.secondary, "#8d7dff", 0.24);
+      polygon([[-44, 0], [-66, 0], [-76, 23 - tailWave]], item.primary, "#65f1e1", 0.2);
+      context.beginPath();
+      context.ellipse(0, 0, 48, 19 + item.body * 2, 0, 0, TAU);
+      context.fillStyle = `${item.primary}38`;
+      context.fill();
+      context.strokeStyle = "rgba(244,241,234,.72)";
+      context.lineWidth = 1;
+      context.stroke();
+      polygon([[-46, 0], [-15, -18], [2, 0], [-13, 18]], item.secondary, null, 0.23);
+      polygon([[-15, -18], [22, -14], [2, 0]], item.primary, null, 0.34);
+      polygon([[2, 0], [22, -14], [47, 0], [18, 5]], "#f4f1ea", null, 0.12);
+      context.globalAlpha = 1;
+      context.fillStyle = "#f4f1ea";
+      context.beginPath();
+      context.arc(30, -3, 3.2, 0, TAU);
+      context.fill();
+      context.fillStyle = "#05070b";
+      context.beginPath();
+      context.arc(31, -3, 1.1, 0, TAU);
+      context.fill();
+      context.restore();
+    }
+
+    function render(timestamp) {
+      if (destroyed) return;
+      frameId = globalObject.requestAnimationFrame(render);
+      if (document.hidden) return;
+      const frameInterval = 1000 / (isMobileViewport() ? 40 : 60);
+      if (timestamp - lastFrame < frameInterval) return;
+      const dt = Math.min(timestamp - lastFrame || 16.67, 45) / 1000;
+      lastFrame = timestamp;
+      elapsed += dt;
+      updateCamera(dt);
+      const cameraX = String(Math.round(camera.x));
+      const cameraY = String(Math.round(camera.y));
+      if (host.dataset.cameraX !== cameraX) host.dataset.cameraX = cameraX;
+      if (host.dataset.cameraY !== cameraY) host.dataset.cameraY = cameraY;
+      updateFishMotion({
+        camera,
+        dt,
+        elapsed,
+        fish,
+        mobile: isMobileViewport(),
+        obstacles: environment.obstacles,
+        reducedMotion,
+        selectedId,
+        states,
+        viewportHeight: height,
+        viewportWidth: width,
+        worldHeight: metrics.height,
+        worldWidth: metrics.width,
+      });
+
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const gradient = context.createRadialGradient(width * 0.68, height * 0.1, 0, width * 0.5, height * 0.52, width * 0.9);
+      gradient.addColorStop(0, "#123643");
+      gradient.addColorStop(0.42, "#081923");
+      gradient.addColorStop(1, "#03090d");
+      context.fillStyle = gradient;
+      context.fillRect(0, 0, width, height);
+      drawEnvironmentLayer(environment.far, 0.24, 0.9, "#07161b");
+      drawEnvironmentLayer(environment.mid, 0.63, 0.94, "#071115");
+      drawWildlife();
+      fish.forEach((item) => {
+        const state = states.get(item.id);
+        if (!state) return;
+        if (item.id === selectedId) {
+          const selectedX = String(Math.round(state.x - camera.x));
+          const selectedY = String(Math.round(state.y - camera.y));
+          if (host.dataset.selectedFishX !== selectedX) host.dataset.selectedFishX = selectedX;
+          if (host.dataset.selectedFishY !== selectedY) host.dataset.selectedFishY = selectedY;
+          host.dataset.selectedFishId = item.id;
+        }
+        drawFish(item, state);
+      });
+      drawEnvironmentLayer(environment.front, 1.04, 0.975, "#03090c");
+
+      bubbles.forEach((bubble) => {
+        bubble.y -= bubble.speed * dt * 60;
+        if (bubble.y < -0.03) bubble.y = 1.03;
+        context.globalAlpha = 0.16;
+        context.fillStyle = bubble.r > 2 ? "#8d7dff" : "#65f1e1";
+        context.beginPath();
+        context.arc(bubble.x * width + Math.sin(elapsed + bubble.phase) * 7, bubble.y * height, bubble.r, 0, TAU);
+        context.fill();
+      });
+      context.globalAlpha = 1;
+    }
+
+    function screenPoint(event) {
+      const bounds = canvas.getBoundingClientRect();
+      return { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
+    }
+
+    function fishAtPoint(point) {
+      const worldX = point.x + camera.x;
+      const worldY = point.y + camera.y;
+      return [...fish].reverse().find((item) => {
+        const state = states.get(item.id);
+        return state && Math.hypot(state.x - worldX, state.y - worldY) < 70 * item.size;
+      }) || null;
+    }
+
+    function handlePointerDown(event) {
+      if (event.button !== 0 || gesture) return;
+      const point = screenPoint(event);
+      const hit = fishAtPoint(point);
+      gesture = {
+        fishId: hit?.id || null,
+        lastTime: Date.now(),
+        lastX: point.x,
+        lastY: point.y,
+        moved: false,
+        pointerId: event.pointerId,
+        startX: point.x,
+        startY: point.y,
+        type: hit ? "fish" : "camera",
+      };
+      if (hit) {
+        const state = states.get(hit.id);
+        state.dragOffsetX = state.x - (point.x + camera.x);
+        state.dragOffsetY = state.y - (point.y + camera.y);
+        state.dragging = true;
+        state.releaseTimer = 0;
+        state.vx = 0;
+        state.vy = 0;
+      } else {
+        camera.vx = 0;
+        camera.vy = 0;
+      }
+      canvas.setPointerCapture(event.pointerId);
+      interactionTarget.focus({ preventScroll: true });
+      event.preventDefault();
+    }
+
+    function handlePointerMove(event) {
+      if (!gesture || gesture.pointerId !== event.pointerId) return;
+      const point = screenPoint(event);
+      if (!gesture.moved && Math.hypot(point.x - gesture.startX, point.y - gesture.startY) >= DRAG_THRESHOLD) {
+        gesture.moved = true;
+        host.dataset.interaction = gesture.type === "fish" ? "dragging-fish" : "panning";
+      }
+      const now = Date.now();
+      const dt = Math.max(16, now - gesture.lastTime) / 1000;
+      const dx = point.x - gesture.lastX;
+      const dy = point.y - gesture.lastY;
+      if (gesture.moved) {
+        if (gesture.type === "camera") {
+          camera.x -= dx;
+          camera.y -= dy;
+          camera.vx = clamp(-dx / dt, -900, 900);
+          camera.vy = clamp(-dy / dt, -900, 900);
+        } else {
+          const state = states.get(gesture.fishId);
+          if (state) {
+            state.x = clamp(point.x + camera.x + state.dragOffsetX, 28, metrics.width - 28);
+            state.y = clamp(point.y + camera.y + state.dragOffsetY, 28, metrics.height - 28);
+            state.vx = clamp(dx / dt, -780, 780);
+            state.vy = clamp(dy / dt, -780, 780);
+            if (Math.abs(state.vx) > 2) state.visualDirection = state.vx < 0 ? -1 : 1;
+          }
+        }
+      }
+      gesture.lastX = point.x;
+      gesture.lastY = point.y;
+      gesture.lastTime = now;
+      event.preventDefault();
+    }
+
+    function finishGesture(event, cancelled = false) {
+      if (!gesture || gesture.pointerId !== event.pointerId) return;
+      const finished = gesture;
+      host.dataset.lastGesture = finished.type;
+      host.dataset.lastGestureMoved = String(finished.moved && !cancelled);
+      if (finished.type === "fish") host.dataset.lastDraggedFish = finished.fishId;
+      if (finished.type === "fish") {
+        const state = states.get(finished.fishId);
+        if (state) {
+          state.dragging = false;
+          state.releaseTimer = finished.moved && !reducedMotion ? 0.9 : 0;
+          state.patrolY = clamp(state.y, metrics.height * 0.14, metrics.height * 0.82);
+        }
+        if (!finished.moved && !cancelled) onSelect(finished.fishId);
+      } else if (reducedMotion) {
+        camera.vx = 0;
+        camera.vy = 0;
+      }
+      gesture = null;
+      delete host.dataset.interaction;
+      if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
+      event.preventDefault();
+    }
+
+    function handlePointerCancel(event) {
+      finishGesture(event, true);
+    }
+
+    function panBy(dx, dy) {
+      camera.x = clamp(camera.x + dx, 0, Math.max(metrics.width - width, 0));
+      camera.y = clamp(camera.y + dy, 0, Math.max(metrics.height - height, 0));
+      camera.vx = 0;
+      camera.vy = 0;
+    }
+
+    function handleKeyDown(event) {
+      const amount = event.shiftKey ? 160 : 64;
+      const moves = { ArrowDown: [0, amount], ArrowLeft: [-amount, 0], ArrowRight: [amount, 0], ArrowUp: [0, -amount] };
+      if (!moves[event.key]) return;
+      panBy(...moves[event.key]);
+      event.preventDefault();
+    }
+
+    function setFish(nextFish, nextSelectedId) {
+      fish = Array.isArray(nextFish) ? nextFish.slice(0, 12) : [];
+      selectedId = nextSelectedId || null;
+      syncStates();
+    }
+
+    function focusFish(id) {
+      selectedId = id || null;
+      const state = states.get(selectedId);
+      if (!state) return;
+      const observationY = height * (isMobileViewport() ? 0.34 : 0.52);
+      camera.x = clamp(state.x - width * 0.56, 0, Math.max(metrics.width - width, 0));
+      camera.y = clamp(state.y - observationY, 0, Math.max(metrics.height - height, 0));
+      if (isMobileViewport()) {
+        state.y = clamp(camera.y + observationY, 28, metrics.height - 28);
+        state.patrolY = state.y;
+      }
+      camera.vx = 0;
+      camera.vy = 0;
+    }
+
+    function destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      globalObject.cancelAnimationFrame(frameId);
+      globalObject.removeEventListener("resize", resize);
+      canvas.removeEventListener("pointerdown", handlePointerDown);
+      canvas.removeEventListener("pointermove", handlePointerMove);
+      canvas.removeEventListener("pointerup", finishGesture);
+      canvas.removeEventListener("pointercancel", handlePointerCancel);
+      interactionTarget.removeEventListener("keydown", handleKeyDown);
+      canvas.remove();
+    }
+
+    resize();
+    camera.x = (metrics.width - width) * 0.5;
+    camera.y = (metrics.height - height) * 0.5;
+    syncStates();
+    globalObject.addEventListener("resize", resize, { passive: true });
+    canvas.addEventListener("pointerdown", handlePointerDown);
+    canvas.addEventListener("pointermove", handlePointerMove);
+    canvas.addEventListener("pointerup", finishGesture);
+    canvas.addEventListener("pointercancel", handlePointerCancel);
+    interactionTarget.addEventListener("keydown", handleKeyDown);
+    frameId = globalObject.requestAnimationFrame(render);
+    return { destroy, focusFish, mode: "canvas", panBy, resize, setFish };
+  }
+
+  async function mount(options) {
+    if (!options || !options.host) throw new TypeError("AquariumScene.mount éœ€è¦ host å…ƒç´ ");
+    const normalized = {
+      fish: Array.isArray(options.fish) ? options.fish.slice(0, 12) : [],
+      forceCanvas: Boolean(options.forceCanvas),
+      host: options.host,
+      onSelect: typeof options.onSelect === "function" ? options.onSelect : () => {},
+      reducedMotion: Boolean(options.reducedMotion),
+      selectedId: options.selectedId || null,
+    };
+
+    let active = null;
+    let destroyed = false;
+    let fallbackReason = "";
+
+    function announceMode() {
+      normalized.host.dispatchEvent(new CustomEvent("aquariummodechange", {
+        detail: { mode: active.mode, reason: fallbackReason },
+      }));
+    }
+
+    function switchToFallback(reason) {
+      if (destroyed || (active && active.mode === "canvas")) return;
+      fallbackReason = reason || "fallback";
+      if (active) active.destroy();
+      active = createCanvasRenderer(normalized);
+      announceMode();
+    }
+
+    if (normalized.forceCanvas) {
+      fallbackReason = "forced-canvas";
+      active = createCanvasRenderer(normalized);
+      announceMode();
+    } else try {
+      const pixiPromise = createPixiRenderer(normalized, () => switchToFallback("context-lost"));
+      let timeoutId = 0;
+      const winner = await Promise.race([
+        pixiPromise.then((renderer) => ({ renderer, timedOut: false })),
+        new Promise((resolve) => {
+          timeoutId = globalObject.setTimeout(() => resolve({ renderer: null, timedOut: true }), 4000);
+        }),
+      ]);
+      globalObject.clearTimeout(timeoutId);
+      if (winner.timedOut) {
+        fallbackReason = "WebGL åˆå§‹åŒ–è¶…æ—¶";
+        active = createCanvasRenderer(normalized);
+        announceMode();
+        pixiPromise.then((lateRenderer) => {
+          lateRenderer.destroy();
+          if (destroyed || !active || active.mode !== "canvas") return;
+          active.destroy();
+          active = createCanvasRenderer(normalized);
+          announceMode();
+        }).catch(() => {});
+      } else {
+        active = winner.renderer;
+        announceMode();
+      }
+    } catch (error) {
+      fallbackReason = error instanceof Error ? error.message : "WebGL åˆå§‹åŒ–å¤±è´¥";
+      active = createCanvasRenderer(normalized);
+      announceMode();
+    }
+
+    return {
+      destroy() {
+        destroyed = true;
+        if (active) active.destroy();
+      },
+      focusFish(id) {
+        normalized.selectedId = id || null;
+        if (active) active.focusFish(normalized.selectedId);
+      },
+      get mode() {
+        return active ? active.mode : "pending";
+      },
+      panBy(dx, dy) {
+        if (active) active.panBy(dx, dy);
+      },
+      resize() {
+        if (active) active.resize();
+      },
+      setFish(nextFish, selectedId) {
+        normalized.fish = Array.isArray(nextFish) ? nextFish.slice(0, 12) : [];
+        normalized.selectedId = selectedId || null;
+        if (active) active.setFish(normalized.fish, normalized.selectedId);
+      },
+    };
+  }
+
+  globalObject.AquariumScene = { deriveAmbientWildlife: buildWildlifeData, mount };
+})(globalThis);
