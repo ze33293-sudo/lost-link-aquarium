@@ -809,6 +809,7 @@
 
     const backdrop = new PIXI.Graphics();
     const rayLayer = new PIXI.Graphics();
+    const waterBaseLayer = new PIXI.Container();
     const farLayer = new PIXI.Container();
     const midLayer = new PIXI.Container();
     const wildlifeLayer = new PIXI.Container();
@@ -817,6 +818,7 @@
     const frontLayer = new PIXI.Container();
     const particleLayer = new PIXI.Container();
     const rippleLayer = new PIXI.Graphics();
+    const waterOverlayLayer = new PIXI.Container();
     backdrop.zIndex = 0;
     rayLayer.zIndex = 1;
     farLayer.zIndex = 2;
@@ -827,8 +829,15 @@
     frontLayer.zIndex = 5;
     particleLayer.zIndex = 6;
     rippleLayer.zIndex = 7;
+    waterBaseLayer.zIndex = 0;
+    waterOverlayLayer.zIndex = 2;
+    waterBaseLayer.sortableChildren = true;
+    waterOverlayLayer.sortableChildren = true;
     fishLayer.sortableChildren = true;
-    app.stage.addChild(backdrop, rayLayer, farLayer, midLayer, wildlifeLayer, fishLayer, foodLayer, frontLayer, particleLayer, rippleLayer);
+    fishLayer.zIndex = 1;
+    waterBaseLayer.addChild(backdrop, rayLayer, farLayer, midLayer, wildlifeLayer);
+    waterOverlayLayer.addChild(foodLayer, frontLayer, particleLayer, rippleLayer);
+    app.stage.addChild(waterBaseLayer, fishLayer, waterOverlayLayer);
 
     let fish = options.fish || [];
     let selectedId = options.selectedId || null;
@@ -886,8 +895,11 @@
           scale: { x: mobile ? 2.6 : 4.2, y: mobile ? 2.1 : 3.4 },
           sprite: displacementSprite,
         });
-        app.stage.filterArea = new PIXI.Rectangle(0, 0, width, height);
-        app.stage.filters = [displacementFilter];
+        const filterArea = new PIXI.Rectangle(0, 0, width, height);
+        waterBaseLayer.filterArea = filterArea;
+        waterOverlayLayer.filterArea = filterArea;
+        waterBaseLayer.filters = [displacementFilter];
+        waterOverlayLayer.filters = [displacementFilter];
       } catch {
         displacementFilter = null;
       }
@@ -1456,7 +1468,11 @@
         displacementSprite.width = width;
         displacementSprite.height = height;
       }
-      if (app.stage.filterArea) app.stage.filterArea = new PIXI.Rectangle(0, 0, width, height);
+      if (displacementFilter) {
+        const filterArea = new PIXI.Rectangle(0, 0, width, height);
+        waterBaseLayer.filterArea = filterArea;
+        waterOverlayLayer.filterArea = filterArea;
+      }
       drawBackdrop();
       buildEnvironment();
       buildWildlife();
