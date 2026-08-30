@@ -4,7 +4,6 @@
   const { createFish } = globalThis.AquariumCore;
   const STORAGE_KEY = "404-aquarium-learning-fish-v2";
   const SIDEBAR_KEY = "404-aquarium-sidebar-collapsed-v1";
-  const INTRO_KEY = "404-aquarium-intro-seen-v1";
   const MAX_FISH = 12;
   const EXAMPLES = [
     "https://example.com/forgotten-page?id=42#secret",
@@ -378,26 +377,9 @@
     ], { duration: 1320, delay: 390, easing: "cubic-bezier(.32,.02,.22,1)", fill: "forwards" });
   }
 
-  function markIntroSeen() {
-    try {
-      sessionStorage.setItem(INTRO_KEY, "1");
-    } catch {
-      // Session storage may be unavailable in hardened browser contexts.
-    }
-  }
-
-  function hasSeenIntro() {
-    try {
-      return sessionStorage.getItem(INTRO_KEY) === "1";
-    } catch {
-      return false;
-    }
-  }
-
   function finishIntro({ fast = false, immediate = false } = {}) {
     if (introFinished) return;
     introFinished = true;
-    markIntroSeen();
     document.body.classList.remove("is-booting");
     document.body.classList.add("intro-complete");
     elements.preloader.classList.add("is-leaving");
@@ -447,7 +429,7 @@
   }
 
   async function bootstrap() {
-    const showFullIntro = !reducedMotion && !hasSeenIntro();
+    const showFullIntro = !reducedMotion;
     const startedAt = performance.now();
     applySidebarState(compactLandscape.matches ? true : loadSidebarPreference());
     renderInterface();
